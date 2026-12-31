@@ -45,16 +45,27 @@ section{position:relative;overflow-x:clip}
 h2 .by{display:block;margin-top:8px;font-weight:400}
 
 /* 表紙 */
-#top{--m:min(80svh,48vw);--s:calc(var(--m)*.487);height:100svh;min-height:540px;overflow:clip}
+#top{--m:min(73svh,46vw);--s:calc(var(--m)*.487);height:calc(100svh - 44px);min-height:540px;overflow:clip}
 #top header{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:14px var(--g);font-weight:700}
 #top header a{display:inline-block;padding-block:10px;margin-left:22px}
-#top h1{position:absolute;right:calc(var(--g) - .04em);top:50%;translate:0 calc(-50% - .094em);display:grid;grid-template-columns:repeat(2,1fr);font-size:var(--s);line-height:.97}
+#top h1{position:absolute;z-index:1;right:calc(var(--g) - .04em);top:50%;translate:0 calc(-50% - .094em);display:grid;grid-template-columns:repeat(2,1fr);font-size:var(--s);line-height:.97}
 #top [data-pose]{height:var(--m);left:calc((100vw - var(--s)*2)*.5);top:51%;translate:-50% -50%}
-#top p{position:absolute;left:var(--g);bottom:var(--g);white-space:nowrap}
+/* 落ちていく風。坊主のまわりを下から上へ流れる */
+#top i{position:absolute;top:0;left:var(--x);width:2px;height:var(--h);border-radius:1px;background:#fff;opacity:0;animation:wind var(--t) linear var(--d) infinite}
+@keyframes wind{0%{transform:translateY(90svh);opacity:0}25%,70%{opacity:.5}100%{transform:translateY(-45svh);opacity:0}}
+#top i:nth-child(1){--x:-6%;--h:15%;--t:2.3s;--d:-0.2s}
+#top i:nth-child(2){--x:8%;--h:24%;--t:1.7s;--d:-1.1s}
+#top i:nth-child(3){--x:21%;--h:12%;--t:2.6s;--d:-1.9s}
+#top i:nth-child(4){--x:38%;--h:18%;--t:2.0s;--d:-0.6s}
+#top i:nth-child(5){--x:61%;--h:14%;--t:2.4s;--d:-1.5s}
+#top i:nth-child(6){--x:77%;--h:26%;--t:1.6s;--d:-0.3s}
+#top i:nth-child(7){--x:91%;--h:13%;--t:2.2s;--d:-0.9s}
+#top i:nth-child(8){--x:106%;--h:19%;--t:1.9s;--d:-1.6s}
+#top p{z-index:1;position:absolute;left:var(--g);bottom:var(--g);white-space:nowrap}
 
 /* VR */
 #vr{background:#fff;padding:clamp(28px,4vw,64px) var(--g) clamp(64px,8vw,130px)}
-.lens{--w:min(58vw,(100svh - 230px)*2.02);position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--w);gap:var(--g)}
+.lens{--w:clamp(44vw,(100svh - 230px)*2.02,58vw);position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--w);gap:var(--g)}
 .lens::before{content:"";position:absolute;right:calc(var(--g)*-1);width:calc(var(--g) + 6vw);top:26%;height:27%;background:var(--sumi)}
 .visor{display:block;position:relative;width:100%;height:max-content}
 .visor .out{position:relative;display:block;background:var(--sumi);clip-path:url(#goggle);aspect-ratio:2.02;padding:2.4%}
@@ -65,7 +76,7 @@ h2 .by{display:block;margin-top:8px;font-weight:400}
 #vr>.t+.many{margin-top:0}
 .many+.t{margin-top:clamp(72px,9vw,150px)}
 .lens .v{writing-mode:horizontal-tb;gap:6px}
-#vr [data-pose]{height:calc(var(--w)*.345);left:calc((100% - var(--w) - var(--g))*.58);bottom:0;translate:-50% 0}
+#vr [data-pose]{height:min(var(--w)*.345,var(--w)*.495 - 88px);left:calc((100% - var(--w) - var(--g))*.58);bottom:0;translate:-50% 0}
 .prize{display:flex;flex-wrap:wrap;gap:18px clamp(28px,4vw,64px);margin-top:34px;font-size:15px}
 .prize a{text-decoration:none}
 .prize span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
@@ -93,9 +104,9 @@ img[src$="bfes2.jpg"]{object-position:50% 12%}
 #tickets .by{display:block;margin-top:4px}
 
 /* 映像 */
-#film{background:var(--hada);height:max(100svh,58vw);min-height:560px;overflow:clip}
-#film>.t{position:absolute;inset-inline:var(--g);top:clamp(24px,3.4vw,54px)}
-#film .sit{position:absolute;left:-4vw;right:-4vw;bottom:clamp(40px,7vw,110px);rotate:-3.2deg}
+#film{background:var(--hada);padding:15vw 0 7vw;overflow:clip}
+#film>.t{position:absolute;inset-inline:var(--g) 24vw;top:clamp(24px,3.4vw,54px)}
+#film .sit{position:relative;margin-inline:-4vw;rotate:3.2deg}
 .strip{display:flex;gap:14px;padding:40px calc(4vw + var(--g)) 36px;background:var(--sumi);color:var(--kesa);position:relative}
 .strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:18px;background:repeating-linear-gradient(90deg,var(--hada) 0 24px,transparent 24px 48px)}
 .strip::before{top:11px}.strip::after{bottom:11px}
@@ -103,7 +114,7 @@ img[src$="bfes2.jpg"]{object-position:50% 12%}
 .strip .pic{display:block;aspect-ratio:3/2;overflow:hidden}
 .strip .n{padding:7px 2px 0;font-size:clamp(16px,1.4vw,21px)}
 .strip .by{display:block;padding:2px 2px 3px}
-#film [data-pose]{height:min(23vw,42svh);left:17vw;bottom:calc(100% - 4.4vw)}
+#film [data-pose]{height:18vw;right:12vw;bottom:calc(100% - 3.4vw)}
 
 /* ブラウザ */
 #web{--w:min(65vw,calc((100svh - 150px)*1.7));background:var(--kesa);height:100svh;min-height:540px;overflow:clip}
@@ -153,10 +164,10 @@ img[src$="bfes2.jpg"]{object-position:50% 12%}
 #raireki [data-pose]{height:min(21vw,44svh);left:calc(var(--g)*.35);top:clamp(130px,26svh,240px)}
 
 /* 終わり */
-#end{--f:min(11vw,19svh);--m:min(40svh,25vw);--w:min(420px,100vw - var(--g)*2);background:var(--kesa);height:100svh;min-height:540px;overflow:clip}
-#end::after{content:"";position:absolute;inset:54% 0 0;background:var(--sumi)}
+#end{--b:max(46svh,360px);--y:max(54svh,240px);--f:min(11vw,var(--y)*.352);--m:min(25vw,var(--y)*.74);--w:min(420px,100vw - var(--g)*2);background:var(--kesa);height:calc(var(--y) + var(--b));overflow:clip}
+#end::after{content:"";position:absolute;inset:var(--y) 0 0;background:var(--sumi)}
 /* 最後の言葉は積み木。x は幅に対する %、y は地面からの高さ、z は大きさ、r は傾き */
-.say{position:absolute;inset:0 0 46%;font-weight:500;line-height:1}
+.say{position:absolute;inset:0 0 var(--b);font-weight:500;line-height:1}
 .say i{position:absolute;left:calc(var(--x)*1%);bottom:calc(var(--y)*var(--f));font-size:calc(var(--z)*var(--f));margin-bottom:var(--b,0);rotate:calc(var(--r)*1deg);transform-origin:50% 92%;font-style:normal}
 .say i:nth-child(1){--x:26.4;--y:1.14;--z:1.05;--r:-9}
 .say i:nth-child(2){--x:37.8;--y:1.05;--z:0.86;--r:7}
@@ -171,7 +182,7 @@ img[src$="bfes2.jpg"]{object-position:50% 12%}
 .say i:nth-child(11){--x:73.2;--y:0;--z:1.02;--r:-9}
 .say i:nth-child(12){--x:83.6;--y:0;--z:1.18;--r:6}
 .say i:nth-child(7){left:calc(var(--g)*.5 + var(--m)*.86)}
-#end [data-pose]{height:var(--m);left:calc(var(--g)*.5);bottom:46%}
+#end [data-pose]{height:var(--m);left:calc(var(--g)*.5);bottom:var(--b)}
 #end>div:last-child{position:absolute;z-index:1;right:var(--g);bottom:calc(var(--g)*.6);width:var(--w);color:#fff}
 #end .t{margin-bottom:10px}
 #end a{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:44px;border-top:1px solid #4a4643;text-decoration:none}
@@ -191,11 +202,11 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
 @media(max-width:700px){
   .t{font-size:clamp(30px,9vw,44px)}
   .n{font-size:17px}
-  #top{--s:46vw}
+  #top{--s:min(46vw,45svh)}
   #top header{justify-content:flex-end;padding-block:4px}
   #top header span{display:none}
   #top h1{right:4vw;top:54px;translate:none}
-  #top [data-pose]{height:min(92vw,100svh - 92vw - 62px);left:auto;right:4vw;top:auto;bottom:10px;translate:none}
+  #top [data-pose]{height:min(92vw,max(130px,100svh - var(--s)*2 - 106px));left:auto;right:4vw;top:auto;bottom:10px;translate:none}
   #top p{left:16px;bottom:22px;font-size:13px}
   #top p span{display:block}
   #top p br{display:none}
@@ -213,14 +224,15 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
   #live{padding-bottom:56vw}
   #live svg{width:220%;left:-60%}
   #live [data-pose]{height:54vw;right:2vw;bottom:-2vw}
-  #film{height:auto;min-height:0;padding:58vw 0 56px}
-  #film .sit{position:relative;left:auto;right:auto;bottom:auto;width:86vw;margin:0 auto;rotate:-2deg}
+  #film{padding:38vw 0 56px}
+  #film>.t{right:46vw}
+  #film .sit{width:86vw;margin:0 auto;rotate:2deg}
   .strip{flex-direction:column;gap:6px;padding:14px 40px}
   .strip::before,.strip::after{width:18px;height:auto;top:0;bottom:0;background:repeating-linear-gradient(0deg,var(--hada) 0 20px,transparent 20px 40px)}
   .strip::before{left:11px;right:auto}.strip::after{right:11px;left:auto}
   .strip .pic{aspect-ratio:16/9}
-  #film [data-pose]{height:48vw;left:6vw;bottom:calc(100% - 7vw)}
-  #web{--w:calc(100vw - 32px)}
+  #film [data-pose]{height:40vw;right:4vw;bottom:calc(100% - 6vw)}
+  #web{min-height:calc(162vw + 160px);--w:calc(100vw - 32px)}
   #web .v{top:auto;bottom:max(28px,5svh);left:16px}
   .win{top:auto;bottom:calc(max(28px,5svh) + 104px);translate:none}
   .win .pic{aspect-ratio:1}
@@ -240,7 +252,7 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
   .year{grid-template-columns:1fr;gap:12px;padding:22px 16px}
   .year b{font-size:16px}
   #raireki [data-pose]{height:46vw;left:auto;right:8vw;top:44px}
-  #end{--f:min(19vw,8.8svh);--m:min(46vw,22svh)}
+  #end{--b:max(46svh,310px);--y:max(54svh,300px);--f:min(19vw,var(--y)*.163);--m:min(46vw,var(--y)*.407)}
   #end [data-pose]{left:0}
   .say i:nth-child(1){--x:5;--y:4.05;--z:1.4;--r:-9}
   .say i:nth-child(2){--x:37;--y:4.22;--z:1.2;--r:8}
@@ -257,7 +269,7 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
   .say i:nth-child(7){left:calc(var(--x)*1%)}
   .say i:nth-child(10){left:calc(var(--m)*.86)}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#live g.p{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#live g.p{animation:none}#top i{display:none}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
@@ -272,7 +284,7 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
   <header><span>mikkabouzu</span><a href="#end">連絡先</a></header>
   <h1 class="t" aria-label="三日坊主"><span>三</span><span>日</span><span>坊</span><span>主</span></h1>
   <p><span>VR 空間制作　</span><span>VR 演出　</span><span>モデリング　</span><span>VJ</span><br><span>ソーシャルライフ</span><span>キャラクター</span></p>
-  <div data-pose="fall"></div>
+  <div data-pose="fall"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </section>
 
 <section id="vr"><h2 class="t bar">VR <small>Work</small></h2>
@@ -466,6 +478,6 @@ dlg.onclose=()=>$('.pic',dlg).replaceChildren();
 $('#close').onclick=()=>dlg.close();
 }
 </script>
-<script type="module" src="bouzu.js?v=5db8a263"></script>
+<script type="module" src="bouzu.js?v=9f0b49fc"></script>
 </body>
 </html>
