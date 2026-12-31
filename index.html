@@ -9,12 +9,12 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@mikkabouzu777">
 <link rel="icon" href="m/icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@800&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
 *{box-sizing:border-box;min-width:0}
 :root{--kesa:#f6a51c;--shu:#e4502b;--sumi:#141211;--hada:#f1cd9c;--yami:#1d1210;--g:clamp(16px,3.2vw,52px);--col:clamp(104px,12.5vw,190px)}
 html{scroll-behavior:smooth}
-body{position:relative;margin:0;font:500 16px/1.5 "Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-feature-settings:"palt";color-scheme:light;background:var(--kesa);color:var(--sumi);overflow-x:clip}
+body{position:relative;margin:0;font:400 16px/1.5 "Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-feature-settings:"palt";color-scheme:light;background:var(--kesa);color:var(--sumi);overflow-x:clip}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:start}
 a{color:inherit;text-underline-offset:4px}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
@@ -28,14 +28,15 @@ section{position:relative;overflow-x:clip}
 [data-pose]{position:absolute;aspect-ratio:.8;pointer-events:none}
 
 /* 題名。大きい題は縦書き、並ぶ作品は横書き */
-.t,.n{font-weight:700}
-#top .t{font-family:"Kaisei Tokumin","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:800}
-.t{font-size:clamp(34px,4.3vw,66px);line-height:1.12;letter-spacing:.02em}
+.t,.n{font-weight:500}
+#top{font-weight:500}
+#top .t{font-family:"Kaisei Tokumin","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:800;letter-spacing:.02em}
+.t{font-size:clamp(34px,4.3vw,66px);line-height:1.12}
 .n{display:block;font-size:clamp(17px,1.6vw,23px);line-height:1.35;word-break:auto-phrase}
 .by{font-size:14px;line-height:1.5;word-break:auto-phrase}
 .v{writing-mode:vertical-rl;display:flex;flex-direction:column;gap:10px;width:max-content}
 .v .by{padding-top:.4em}
-h2 .by{display:block;margin-top:8px;font-weight:500;letter-spacing:0}
+h2 .by{display:block;margin-top:8px;font-weight:400}
 
 /* 表紙 */
 #top{--s:min(43.5svh,25vw);height:100svh;min-height:540px;overflow:clip}
@@ -81,7 +82,7 @@ img[src$="bfes2.jpg"]{object-position:50% 12%}
 #tickets .stub::before,#tickets .stub::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--yami)}
 #tickets .stub::before{left:-12px}#tickets .stub::after{right:-12px}
 #tickets .stub>span{flex:1 1 0}
-#tickets .t{flex:none;align-self:end;letter-spacing:0;font-size:clamp(26px,2.5vw,38px);line-height:1}
+#tickets .t{flex:none;align-self:end;font-size:clamp(26px,2.5vw,38px);line-height:1}
 #tickets .by{display:block;margin-top:4px}
 
 /* 映像 */
@@ -138,7 +139,7 @@ img[src$="bfes2.jpg"]{object-position:50% 12%}
 .year:nth-child(even){background:#efeeeb}
 .year h3{margin:0;font-size:clamp(30px,3vw,46px);line-height:1.15;font-feature-settings:normal}
 .year ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:20px 28px}
-.year b{display:block;font-weight:700;font-size:17px;line-height:1.45;word-break:auto-phrase}
+.year b{display:block;font-weight:500;font-size:17px;line-height:1.45;word-break:auto-phrase}
 .year i{font-style:normal;white-space:nowrap}
 .year small{display:block;word-break:auto-phrase;margin-top:2px;font-size:14px;color:#5b5653}
 #raireki [data-pose]{height:min(21vw,44svh);left:calc(var(--g)*.35);top:clamp(130px,26svh,240px)}
@@ -151,7 +152,7 @@ img[src$="bfes2.jpg"]{object-position:50% 12%}
 #end>div:last-child{position:absolute;z-index:1;right:var(--g);bottom:calc(var(--g)*.6);width:min(420px,100vw - var(--g)*2);color:#fff}
 #end .t{margin-bottom:10px}
 #end a{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:44px;border-top:1px solid #4a4643;text-decoration:none}
-#end b{font-weight:700;font-size:17px;font-feature-settings:normal;font-kerning:none}
+#end b{font-weight:500;font-size:17px;font-feature-settings:normal;font-kerning:none}
 #end a:hover b{text-decoration:underline;text-underline-offset:5px}
 
 dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#000;color:#fff}
