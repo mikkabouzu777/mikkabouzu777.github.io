@@ -38,7 +38,6 @@ section{position:relative;overflow-x:clip}
 .q{font-style:normal}
 .v{writing-mode:vertical-rl;display:flex;flex-direction:column;gap:10px;width:max-content}
 .v .by{padding-top:.4em}
-@media(min-width:701px){#web .v>*{margin-left:0!important}}
 .bar{display:flex;align-items:center;gap:.35em}
 .bar::after{content:"";flex:1;height:1.5px;background:currentColor}
 .bar small{order:1;font-size:.5em}
@@ -116,15 +115,6 @@ img[src$="bfes2.jpg"]{object-position:50% 12%}
 .strip .by{display:block;padding:2px 2px 3px}
 #film [data-pose]{height:18vw;right:12vw;bottom:calc(100% - 3.4vw)}
 
-/* ブラウザ */
-#web{--w:min(65vw,calc((100svh - 150px)*1.7));background:var(--kesa);height:100svh;min-height:540px;overflow:clip}
-#web .v{position:absolute;left:var(--g);top:clamp(28px,4vw,64px)}
-.win{position:absolute;right:var(--g);top:50%;translate:0 -50%;display:block;width:var(--w);background:#fff;color:var(--sumi);border:3px solid var(--sumi)}
-.win .top{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:3px solid var(--sumi);font-size:14px}
-.win i{width:13px;height:13px;border:2.5px solid var(--sumi);border-radius:50%;flex:none}
-.win .url{margin-left:8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.win .pic{display:block;aspect-ratio:16/9}
-#web [data-pose]{height:min(31vw,62svh);right:calc(var(--w) + var(--g) - 4vw);bottom:2svh}
 
 /* グッズは物干しの紐に掛ける */
 #goods{background:#fff;padding-top:clamp(28px,4vw,64px)}
@@ -215,7 +205,7 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
   #vr{padding-top:36px}
   .lens{display:block}
   .lens::before{top:27%;height:26%;left:-16px;right:-16px;width:auto}
-  .lens .v,#web .v{writing-mode:horizontal-tb;gap:2px;margin:16px 0 0}
+  .lens .v{writing-mode:horizontal-tb;gap:2px;margin:16px 0 0}
   #vr [data-pose]{height:50vw;left:auto;right:-3vw;bottom:-34vw;translate:none}
   .lens .v .by{max-width:60vw}
   .prize{margin:30vw 0 0;flex-direction:column;gap:14px}
@@ -234,11 +224,6 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
   .strip::before{left:11px;right:auto}.strip::after{right:11px;left:auto}
   .strip .pic{aspect-ratio:16/9}
   #film [data-pose]{height:40vw;right:4vw;bottom:calc(100% - 6vw)}
-  #web{min-height:calc(162vw + 160px);--w:calc(100vw - 32px)}
-  #web .v{top:auto;bottom:max(28px,5svh);left:16px}
-  .win{top:auto;bottom:calc(max(28px,5svh) + 104px);translate:none}
-  .win .pic{aspect-ratio:1}
-  #web [data-pose]{height:62vw;right:auto;left:6vw;bottom:calc(max(28px,5svh) + 104px + 100vw + 6px)}
   .ropes{grid-template-columns:1fr;row-gap:44px}
   .rope svg,.rope+.rope svg{left:calc(var(--g)*-1);width:calc(100% + var(--g)*2)}
   #goods [data-pose]{height:56vw}
@@ -338,12 +323,6 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
   </div></div>
 </section>
 
-<section id="web"><h2 class="hide">ブラウザで動く作品</h2>
-  <div class="v"><span class="t" data-for="niwa"></span><span class="by" data-by="niwa"></span></div>
-  <button class="win" data-id="niwa"><span class="top"><i></i><i></i><i></i><span class="url">mikkabouzu777.github.io/yoru-no-niwa</span></span><span class="pic"></span></button>
-  <div data-pose="point"></div>
-</section>
-
 <section id="goods"><h2 class="t">グッズ</h2>
   <div class="ropes">
     <div class="rope"><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q50 20 100 0"/></svg>
@@ -379,7 +358,7 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
   <a href="https://mikkabouzu.booth.pm/"><span>BOOTH</span><b>三日坊主がいる寺</b></a>
   <a href="https://note.com/mikkabouzu7/"><span>note</span><b>三日坊主</b></a></div></section>
 
-<dialog id="dlg" aria-labelledby="dlg-name"><div class="col"><div class="pic"></div><div class="line"><h2 class="t" id="dlg-name"></h2><p></p><a hidden>庭をひらく</a><button class="x" id="close">閉じる</button></div></div></dialog>
+<dialog id="dlg" aria-labelledby="dlg-name"><div class="col"><div class="pic"></div><div class="line"><h2 class="t" id="dlg-name"></h2><p></p><a hidden></a><button class="x" id="close">閉じる</button></div></div></dialog>
 
 <script>
 {
@@ -406,7 +385,6 @@ const W={
  matome:['きくお「よるとうげ」',2025,'監督、映像',{img:1,href:YT+'CDTDFKmPdSo',go:'YouTube で見る'}],
  voices:['0b4k3「voices」feat. kinu',2021,'MV 制作',{img:1,href:YT+'3LDoOAyyMsE',go:'YouTube で見る'}],
  ow:['obake「ow」',2020,'一部映像',{img:1,href:YT+'ponUbgB1Fuk',go:'YouTube で見る'}],
- niwa:['三日坊主 夜の庭',2026,'制作',{img:1,href:'https://mikkabouzu777.github.io/yoru-no-niwa/',go:'庭をひらく'}],
 };
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,$=(s,r=document)=>r.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const WIDE={yorutouge:1280};
@@ -480,6 +458,6 @@ dlg.onclose=()=>$('.pic',dlg).replaceChildren();
 $('#close').onclick=()=>dlg.close();
 }
 </script>
-<script type="module" src="bouzu.js?v=fd5d819f"></script>
+<script type="module" src="bouzu.js?v=9351cbd3"></script>
 </body>
 </html>
