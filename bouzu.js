@@ -25,6 +25,10 @@ const POSE={
   pray:t=>({root:[3+2*S(t*1.6),30,0,0],
     uaL:[0,-98,-26],uaR:[0,98,26],faL:[0,-62,4],faR:[0,62,-4],haL:[0,24,96],haR:[0,-24,-96],
     thL:[0,0,2],thR:[0,0,-2],shL:[0,0,0],shR:[0,0,0],face:[9+4*S(t*1.6),0,2*S(t*.8)]}),
+  /* 袖を広げてこちらを向く */
+  open:t=>({root:[0,-10,0,0],
+    uaL:[0,0,6+7*S(t*2.2)],uaR:[0,0,-6-7*S(t*2.2)],faL:[0,0,26+6*S(t*2.2-.6)],faR:[0,0,-26-6*S(t*2.2-.6)],
+    thL:[0,0,3],thR:[0,0,-3],shL:[0,0,0],shR:[0,0,0],face:[-2+2*S(t*2.2),5*S(t*.7),6*S(t*1.1)]}),
   /* 洗濯ばさみで頭のてっぺんを留められて揺れる。root の 5 つ目は横のずれで、留めた所を動かさない */
   hang:t=>{const a=7*S(t*1.7);return{root:[0,16,a,300*(1-Math.cos(a*D)),300*S(a*D)],
     uaL:[0,0,-62-a],uaR:[0,0,62-a],faL:[0,0,-6-a],faR:[0,0,6-a],
@@ -46,7 +50,7 @@ const key=new THREE.DirectionalLight(0xffffff,2.1);key.position.set(-.6,1,1.2);s
 const seats=[...document.querySelectorAll('[data-pose]')];
 let spot=[];
 function survey(){
-  spot=seats.map(s=>{const r=s.getBoundingClientRect();return{x:r.left+scrollX+r.width/2,y:r.top+scrollY+r.height/2,h:r.height,p:s.dataset.pose}});
+  spot=seats.map(s=>{const r=s.getBoundingClientRect();return{x:r.left+scrollX+r.width/2,y:r.top+scrollY+r.height/2,h:r.height,p:innerWidth<=700&&s.dataset.narrow||s.dataset.pose}});
   const px=Math.round(Math.min(1200,BOX*Math.max(...spot.map(s=>s.h))/UNIT*Math.min(devicePixelRatio,2)));
   if(cv.width!==px)gl.setSize(px,px,false);
 }
@@ -107,7 +111,7 @@ const shut=face.morphTargetDictionary.close;
 let next=2;
 const blink=t=>{const d=t-next;if(d<0)return 0;if(d>.3){next=t+(Math.random()<.2?.12:2+Math.random()*4);return 0}
   return d<.08?step(0,.08,d):d<.12?1:1-step(.12,.3,d)};
-const MOUTH={fall:t=>[4,1],vr:t=>[2,.5+.5*S(t*.9)],live:t=>[0,Math.abs(S(t*4.2))],sit:t=>[1,.3],point:t=>[0,.5+.5*S(t*3)],pray:t=>[S(t*1.1)>0?0:4,.3+.7*Math.abs(S(t*5.2))],hang:t=>[1,.6],sleep:t=>[1,1]};
+const MOUTH={fall:t=>[4,1],vr:t=>[2,.5+.5*S(t*.9)],live:t=>[0,Math.abs(S(t*4.2))],sit:t=>[1,.3],point:t=>[0,.5+.5*S(t*3)],pray:t=>[S(t*1.1)>0?0:4,.3+.7*Math.abs(S(t*5.2))],open:t=>[1,.6],hang:t=>[1,.6],sleep:t=>[1,1]};
 
 const E=new THREE.Euler(), Q=new THREE.Quaternion(), U=new THREE.Quaternion();
 function pose(a,b,w,t){

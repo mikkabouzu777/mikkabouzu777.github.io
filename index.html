@@ -28,13 +28,14 @@ section{position:relative;overflow-x:clip}
 [data-pose]{position:absolute;aspect-ratio:.8;pointer-events:none}
 
 /* 題名。大きい題は縦書き、並ぶ作品は横書き */
-.t,.n{font-family:"Kaisei Tokumin","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:800}
+.t,.n{font-weight:700}
+#top .t{font-family:"Kaisei Tokumin","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:800}
 .t{font-size:clamp(34px,4.3vw,66px);line-height:1.12;letter-spacing:.02em}
 .n{display:block;font-size:clamp(17px,1.6vw,23px);line-height:1.35;word-break:auto-phrase}
 .by{font-size:14px;line-height:1.5;word-break:auto-phrase}
 .v{writing-mode:vertical-rl;display:flex;flex-direction:column;gap:10px;width:max-content}
 .v .by{padding-top:.4em}
-h2 .by{display:block;margin-top:8px;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:500;letter-spacing:0}
+h2 .by{display:block;margin-top:8px;font-weight:500;letter-spacing:0}
 
 /* 表紙 */
 #top{--s:min(43.5svh,25vw);height:100svh;min-height:540px;overflow:clip}
@@ -60,7 +61,6 @@ h2 .by{display:block;margin-top:8px;font-family:"Zen Kaku Gothic New",sans-serif
 #vr [data-pose]{height:min(23vw,48svh);right:calc(var(--col)*-.02);bottom:-4.6vw}
 .prize{display:flex;flex-wrap:wrap;gap:18px clamp(28px,4vw,64px);margin-top:26px;margin-right:calc(var(--col) + var(--g)*.7);font-size:15px}
 .prize a{text-decoration-thickness:1px}
-.prize .n{font-weight:800}
 .many{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,5vw,76px) clamp(20px,3.4vw,56px);align-items:start;margin-top:clamp(64px,9vw,150px)}
 .many .visor::before{content:"";position:absolute;left:-5%;right:-5%;top:27%;height:24%;background:var(--sumi)}
 .many .n{margin-top:12px}
@@ -213,7 +213,7 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
   .head{padding:0 16px;height:46vw}
   .year{grid-template-columns:1fr;gap:12px;padding:22px 16px}
   .year b{font-size:16px}
-  #raireki [data-pose]{height:46vw;left:auto;right:8vw;top:20px}
+  #raireki [data-pose]{height:46vw;left:auto;right:8vw;top:44px}
   #end{--s:72vw}
   #end .say{font-size:min(10vw,4.4svh);top:24px}
   #end [data-pose]{left:50%}
@@ -315,7 +315,7 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
     <div class="year"><h3 class="t">2019</h3><ul><li><div><b><a href="https://styly.cc/ja/awards_end/vrtotheart-winners-announcement/">VR to the ART　1st prize『kotonoki』、<i>3rd prize『life』</i></a></b><small>制作</small></div></li><li><div><b>Virtual YouTuber 終了</b></div></li></ul></div>
     <div class="year"><h3 class="t">2018</h3><ul><li><div><b>Virtual YouTuber 開始</b></div></li><li><div><b>三日坊主、誕生</b></div></li></ul></div>
   </div>
-  <div data-pose="pray"></div>
+  <div data-pose="pray" data-narrow="open"></div>
 </section>
 
 <section id="end"><p class="n say">永遠の三日目を</p><div data-pose="sleep"></div><div><h2 class="t">連絡先</h2>
@@ -342,7 +342,7 @@ const W={
  strangecave:['strange cave',2020,'ワールド制作',{href:X+'1248783872042520578',go:'X で全編を見る'}],
  endpoint:['end point',2020,'ワールド制作',{href:X+'1217778576193310722',go:'X で全編を見る'}],
  kotonoki:['kotonoki',2018,'ワールド制作',{img:1,href:VRC+'wrld_2a8b2421-d162-4e04-bd77-e721f3397edc',go:'VRChat でひらく'}],
- bfes2:['Mikkabouzu Festival 2025 Summer Edition -半信半疑-',2025,'主催',{img:1,href:YT+'d6XynzpP2_s',go:'YouTube で見る'}],
+ bfes2:['Mikkabouzu Festival 2025 Summer Edition -\u2060半信半疑-',2025,'主催',{img:1,href:YT+'d6XynzpP2_s',go:'YouTube で見る'}],
  bfes:['Mikkabouzu Festival 2025 -半信半疑-',2025,'主催',{img:1,href:YT+'kjqlKn4JySg',go:'YouTube で見る'}],
  ciel:['CIEL 1st VIRTUAL LIVE「空想劇-神椿市伍番街-」',2024,'一部空間制作、演出',{img:1}],
  toriena:['TORIENA VR特化ライブ',2022,'ディレクション',{img:1}],
@@ -399,6 +399,6 @@ dlg.onclose=()=>$('.pic',dlg).replaceChildren();
 $('#close').onclick=()=>dlg.close();
 }
 </script>
-<script type="module" src="bouzu.js?v=337b873b"></script>
+<script type="module" src="bouzu.js?v=ec84a059"></script>
 </body>
 </html>
