@@ -161,14 +161,14 @@ img[src$="bfes2.jpg"]{object-position:50% 12%}
 /* 終わり */
 #end{--m:min(27vw,62svh);background:var(--kesa);height:calc(var(--m) + clamp(70px,7vw,120px));overflow:clip}
 #end [data-pose],.post{--x:20vw;--low:clamp(20px,2.4vw,40px);height:var(--m);left:var(--x);translate:-50% 0;bottom:var(--low)}
-.post{position:absolute;height:calc(var(--m)*.6);left:calc(var(--x) + var(--m)*.45);transform-origin:46% 100%;overflow:visible}
+.post{position:absolute;height:calc(var(--m)*.512);left:calc(var(--x) + var(--m)*.36);transform-origin:54% 100%;overflow:visible}
 .flag{transform-box:fill-box;transform-origin:0 100%;transform:rotate(100deg);transition:transform .25s}
 .flag.up{transform:none}
+.wall{z-index:6}   /* 郵便受けの手前の壁。坊主の手は、この向こうへ入る */
 .lid{transform-box:fill-box;transform-origin:50% 100%;transition:transform .25s}
-.lid.open{transform:scaleY(-.45)}
-.inbox{visibility:hidden}.inbox.in{visibility:visible}
+.lid.open{transform:scaleY(-.5)}
 .slot{position:absolute;inset:0 0 auto;overflow:hidden}   /* 差し入れ口より下は隠れる */
-.mail{position:absolute;left:0;top:0;width:calc(var(--m)*.196);opacity:0}
+.mail{position:absolute;left:0;top:0;width:calc(var(--m)*.18);opacity:0}
 #end>div:last-child{position:absolute;z-index:1;left:47vw;right:var(--g);top:50%;translate:0 -50%}
 #end a{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:clamp(44px,4.4vw,66px);font-size:15px;border-top:1px solid #14121155;text-decoration:none}
 #end .t{font-size:clamp(17px,1.5vw,22px);margin-bottom:12px}
@@ -239,7 +239,7 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
   #end a{min-height:44px}
   #end b{font-size:16px}
   #end [data-pose],.post{--x:36vw;bottom:auto;top:20px}
-  .post{top:calc(20px + var(--m)*.4)}
+  .post{top:calc(20px + var(--m)*.488)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#live g.p{animation:none}#top i{display:none}}
 </style>
@@ -336,7 +336,8 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
   <div data-pose="pray" data-narrow="open"></div>
 </section>
 
-<section id="end"><svg class="post" viewBox="0 0 130 206" aria-hidden="true"><path fill="#7a4e2c" d="M53 96h14v110H53z"/><path class="flag" fill="#141211" d="M111 62V22h17v14h-12v26z"/><path fill="#e4502b" d="M8 104V50C8 24 30 6 60 6s52 18 52 44v54z"/><path fill="#b93a1a" d="M8 96h104v8H8z"/><rect fill="#3a1208" x="22" y="28" width="76" height="60" rx="4"/><g class="inbox"><rect fill="#fff" x="27" y="39" width="67" height="43" rx="3"/><path fill="none" stroke="#b9b1a4" stroke-width="2" d="M29 41l31 22 32-22"/></g><g class="lid"><rect fill="#e4502b" stroke="#b93a1a" stroke-width="4" x="22" y="28" width="76" height="60" rx="4"/><rect fill="#141211" x="26" y="40" width="69" height="9" rx="3"/><circle fill="#fff" cx="60" cy="72" r="4.5"/></g></svg>
+<section id="end"><svg class="post" viewBox="0 0 150 206" aria-hidden="true"><path fill="#7a4e2c" d="M74 100h14v106H74z"/><path fill="#b93a1a" d="M16 104V56c0-15 8-26 18-26s18 11 18 26v48z"/><path fill="#3a1208" d="M20 101V57c0-13 6-22 14-22s14 9 14 22v44z"/><path class="lid" fill="#e4502b" stroke="#b93a1a" stroke-width="3" d="M18 102V56c0-14 7-24 16-24s16 10 16 24v46z"/></svg>
+  <svg class="post wall" viewBox="0 0 150 206" aria-hidden="true"><path class="flag" fill="#141211" d="M104 74V34h18v14h-13v26z"/><path fill="#e4502b" d="M34 30h78c12 0 20 11 20 26v48H52V56c0-15-8-26-18-26z"/><path fill="#b93a1a" d="M52 97h80v7H52z"/><rect fill="#141211" x="46" y="29" width="72" height="6" rx="3"/></svg>
   <div class="slot" aria-hidden="true"><svg class="mail" viewBox="0 0 90 60"><rect fill="#fff" width="90" height="60" rx="4"/><path fill="none" stroke="#b9b1a4" stroke-width="3" stroke-linejoin="round" d="M3 4l42 32L87 4"/><circle fill="#e4502b" cx="45" cy="34" r="7"/></svg></div><div data-pose="wait"></div><div><h2 class="t">連絡先</h2>
   <a href="mailto:bmikkabouzu333@gmail.com"><span>メール</span><b>bmikkabouzu333@gmail.com</b></a>
   <a href="https://x.com/mikkabouzu777"><span>X</span><b>@mikkabouzu777</b></a>
@@ -439,6 +440,6 @@ dlg.onclose=()=>$('.pic',dlg).replaceChildren();
 $('#close').onclick=()=>dlg.close();
 }
 </script>
-<script type="module" src="bouzu.js?v=dab1d52f"></script>
+<script type="module" src="bouzu.js?v=9743eff2"></script>
 </body>
 </html>

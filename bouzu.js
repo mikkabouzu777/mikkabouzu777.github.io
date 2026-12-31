@@ -4,11 +4,12 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 const D=Math.PI/180, still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const S=Math.sin, lerp=(a,b,t)=>a+(b-a)*t, step=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 
-/* 手紙を待つ。一回りの秒と、届く時。届いてからの順: 跳ぶ→開けて取る→両手で持つ→封を開く→紙を引き出す→封筒をしまう→広げて読む→しまう */
-const LOOP=17.4, HIT=5.6;let clock=0;
-function wait(c){c%=LOOP;const T=c-HIT,on=(a,b,e=.45)=>step(a,a+e,T)*(1-step(b-e,b,T)),up=(a,b)=>step(a,b,T);
-  return{T,peek:on(-4.9,-2.9),away:on(-2.7,-1.1),see:on(-1.2,.2),joy:on(.1,1,.2),air:leap(T-.05),take:on(1,2.3,.4),holdL:on(1.65,11),holdR:on(1.8,10.25),pull:on(3,4.25,.55),hide:on(3.65,4.55,.42)+on(10.05,10.95,.42),
-    grab:up(1.5,1.72),shift:up(1.65,2.1),flap:up(2.45,2.95),free:up(2.98,3.06),spread:up(4.6,5.1)*(1-up(9.55,9.95)),read:on(5,8.7),glad:on(8.6,9.7,.3),swap:up(9.98,10.06)}}
+/* 手紙を待つ。一回りの秒と、届く時。T は届いてからの秒 */
+const LOOP=18.8, HIT=5.6;let clock=0;
+function wait(c){c%=LOOP;const T=c-HIT,on=(a,b,e=.45)=>step(a,a+e,T)*(1-step(b-e,b,T)),up=(a,b)=>step(a,b,T),hop=(a,s,h)=>leap((T-a)/s)*h;
+  return{T,peek:on(-4.9,-2.9),away:on(-2.7,-1.1),see:on(-1.2,.2),joy:on(.1,1,.2),air:hop(.05,1,1)+hop(1,.65,.6)+hop(2.75,.65,.6),face:up(1.18,1.42)*(1-up(2.93,3.17)),lean:on(1.55,2.7,.45),
+    grab:up(1.6,2)*(1-up(10.35,10.9)),pull:up(2.1,2.65),flap:up(3.45,3.85),slide:.055*up(3.55,3.85)+.12*up(4.28,4.75),rTo:up(3.85,4.25),ahead:up(4.72,4.9),front:up(4.9,5.2),lTo:up(5.12,5.55),mid:up(5.2,5.5),
+    spread:up(5.7,6.1)*(1-up(9.9,10.25)),thumbs:Math.max(on(5.58,6.22,.1),up(9.78,9.9)),read:on(6.1,9.2),glad:on(9.1,9.95,.25),shut:up(10.3,11),pray:up(10.95,11.35)*(1-up(12.3,12.8)),bow:on(11.1,12.4,.4)}}
 /* 一回跳ぶ: 沈む→跳ぶ→着地で沈む。足の裏からの高さ */
 function leap(t){return t<0||t>.95?0:t<.2?-.034*S(Math.PI/2*t/.2):t<.26?lerp(-.034,.0,(t-.2)/.06):t<.68?.13*S(Math.PI*(t-.26)/.42):-.036*S(Math.PI*(t-.68)/.27)}
 /* 足の裏を地面に付けたまま沈む（負）／足を垂らして浮く（正） */
@@ -40,13 +41,11 @@ const POSE={
   hang:t=>{const a=7*S(t*1.7);return{root:[0,16,a,300*(1-Math.cos(a*D)),300*S(a*D)],
     uaL:[0,0,-62-a],uaR:[0,0,62-a],faL:[0,0,-6-a],faR:[0,0,6-a],
     thL:[5*S(t*1.7-.8),0,4-a*.7],thR:[-5*S(t*1.7-.8),0,-4-a*.7],shL:[8,0,0],shR:[4,0,0],face:[6,10*S(t*.5),-a*.25]}},
-  /* 郵便受けの横で手紙を待ち、来たら読む。足は地面に付けたまま、腰から傾く */
-  wait:t=>{const {peek,away,see,joy,air,take,holdL,holdR,pull,hide,read,glad}=wait(clock),k=S(clock*2.2),q=(clock*.7)%1,line=read*(q<.8?lerp(10,-10,q/.8):lerp(-10,10,(q-.8)/.2)),idle=1-Math.max(joy,take,holdL);
-    return{root:[0,22,0,420*(air-.012*glad*(1-Math.cos(clock*9)))],...legs(air-.012*glad*(1-Math.cos(clock*9))),
-    waist:[7*peek+5*take+4*holdL-5*see*idle-4*joy,16*peek-16*away+16*take-7*hide,-11*peek+4*away-15*take+1.8*k*idle],
-    uaL:mix([0,-66,-44+1.5*k],[[0,0,32],joy],[[0,4,-3],take],[[0,-85,-20],holdL],[[0,-85,-46],pull*(1-Math.min(1,hide))],[[0,66,-50],hide]),uaR:mix([0,66,44-1.5*k],[[0,0,-32],joy],[[0,0,54],take],[[0,85,20],holdR],[[0,85,-6],pull]),
-    faL:mix([0,-60,0],[[0,0,16],joy],[[0,0,0],take],[[0,-25,0],holdL],[[0,58,0],hide]),faR:mix([0,60,0],[[0,0,-16],joy],[[0,0,0],take],[[0,25,0],holdR]),
-    face:[3+9*peek-4*away-12*see*idle-7*joy+7*take+14*holdL-14*glad,8*peek-26*away+16*see*idle+10*take*(1-holdL)+line,-3*peek+4*away+2*k*idle+5*S(clock*4.5)*glad]}}
+  /* 郵便受けの横で手紙を待ち、来たら読む。足は地面に付けたまま、腰から傾く。手は grasp() が物の端へ運ぶ */
+  wait:t=>{const {T,peek,away,see,joy,air,face,lean,read,glad,pray,bow}=wait(clock),k=S(clock*2.2),q=(clock*.7)%1,line=read*(q<.8?lerp(9,-9,q/.8):lerp(-9,9,(q-.8)/.2)),busy=step(1,1.5,T)*(1-step(12.3,12.8,T)),idle=1-Math.max(joy,busy),y=air-.012*glad*(1-Math.cos(clock*9));
+    return{root:[0,22+46*face,0,420*y],...legs(y),waist:[6*peek+20*lean-5*see*idle-4*joy+9*bow,14*peek-16*away,-9*peek+4*away+1.8*k*idle],
+    uaL:mix([0,-66,-40],[[0,0,32],joy]),uaR:mix([0,66,40],[[0,0,-32],joy]),faL:mix([0,-50,0],[[0,0,16],joy]),faR:mix([0,50,0],[[0,0,-16],joy]),
+    face:[3+8*peek-4*away-12*see*idle-7*joy-9*lean+11*busy*(1-lean)*(1-glad)-3*glad+8*bow,8*peek-26*away+16*see*idle-18*face+line,-3*peek+4*away+2*k*idle+5*S(clock*4.5)*glad]}}
 };
 const BONE={uaL:'upper_armL',uaR:'upper_armR',faL:'forearmL',faR:'forearmR',thL:'thighL',thR:'thighR',shL:'shinL',shR:'shinR',haL:'handL',haR:'handR',ftL:'footL',ftR:'footR',w1:'spine001',w2:'spine003',face:'face'}, FLAT=[0,0,0];
 
@@ -59,14 +58,14 @@ const key=new THREE.DirectionalLight(0xffffff,2.1);key.position.set(-.6,1,1.2);s
 
 /* 居場所はページの中の座標で持つ。坊主の絵はページに貼り付くので、スクロールしても揺れない */
 const seats=[...document.querySelectorAll('[data-pose]')];
-const letter=document.querySelector('.mail'),post=document.querySelector('.post');let home={x:0,y:0,sx:0,sy:0};   /* 最後のページの左上と、ポストの差し入れ口 */
+const letter=document.querySelector('.mail'),posts=[...document.querySelectorAll('.post')],post=posts[0];let home={x:0,y:0,sx:0,sy:0};   /* 最後のページの左上と、ポストの差し入れ口 */
 let spot=[];
 function survey(){
   spot=seats.map(s=>{const r=s.getBoundingClientRect();return{x:r.left+scrollX+r.width/2,y:r.top+scrollY+r.height/2,h:r.height,p:innerWidth<=700&&s.dataset.narrow||s.dataset.pose}});
   const px=Math.round(Math.min(1200,BOX*Math.max(...spot.map(s=>s.h))/UNIT*Math.min(devicePixelRatio,2)));
   if(cv.width!==px)gl.setSize(px,px,false);
   const e=post.parentElement.getBoundingClientRect(),q=post.parentElement.querySelector('[data-pose]').getBoundingClientRect();
-  home={x:e.left+scrollX,y:e.top+scrollY,w:e.width,sx:q.left+q.width/2-e.left+q.height*(.45+.6*.5/206),sy:q.bottom-e.top-q.height*.6*(206-43)/206};home.bx=home.sx;home.by=q.bottom-e.top-q.height*.6*(206-60)/206;letter.parentElement.style.height=home.sy+'px';
+  const m=q.height*.55/206,c=q.left+q.width/2-e.left+q.height*.35;home={x:e.left+scrollX,y:e.top+scrollY,w:e.width,sx:c+7*m,sy:q.bottom-e.top-174*m};letter.parentElement.style.height=home.sy+'px';
 }
 survey();new ResizeObserver(survey).observe(document.body);addEventListener('resize',survey);
 
@@ -112,28 +111,19 @@ const peg=new THREE.Group();
 for(const s of [1,-1]){const m=new THREE.Mesh(box(.012,.12,.05,.004),toon(0xe4502b));m.position.set(.062*s,0,-.025);peg.add(m)}
 carry('face',peg,[0,1.44,0]);
 
-/* 封筒と、二つ折りの便せん。封筒は背・便せん・前の順に重なり、便せんは内側からせり上がる */
-const sheetOf=(w,h,c)=>new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshToonMaterial({color:c,gradientMap:tones,side:THREE.DoubleSide}));
-const envl=new THREE.Group(),flap=new THREE.Group(),sheet=new THREE.Group(),lower=new THREE.Group();
-{const line=(g,x,y,w,a,z,c=0xb9b1a4,t=.006)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,t),new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide}));m.position.set(x,y,z);m.rotation.z=a;g.add(m)};
- const back=sheetOf(.28,.18,0xe4dccd),front=sheetOf(.28,.18,0xffffff);back.position.z=-.012;front.position.z=.012;envl.add(back,front,flap);
- for(const y of [.088,-.088])line(envl,0,y,.28,0,.0135);for(const x of [.138,-.138])line(envl,x,0,.18,90*D,.0135);
- const f=new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape([[-.14,0],[.14,0],[0,-.105]].map(p=>new THREE.Vector2(...p)))),new THREE.MeshToonMaterial({color:0xf3ece0,gradientMap:tones,side:THREE.DoubleSide}));flap.position.set(0,.09,.016);flap.add(f);
- line(flap,-.07,-.0525,.172,-36.9*D,.001);line(flap,.07,-.0525,.172,36.9*D,.001);
- const seal=new THREE.Mesh(new THREE.CircleGeometry(.019,24),new THREE.MeshBasicMaterial({color:0xe4502b,side:THREE.DoubleSide}));seal.position.set(0,-.088,.003);flap.add(seal);
- const page=g=>{const p=sheetOf(.25,.15,0xffffff);p.position.y=-.075;g.add(p);for(let i=0;i<3;i++)line(g,0,-.035-.042*i,.19,0,.002,0xc9c1b4,.007)};
- page(sheet);page(lower);lower.position.y=-.15;sheet.add(lower);for(const x of [.124,-.124]){line(sheet,x,-.075,.15,90*D,.002,0xd8d0c2,.004);line(lower,x,-.075,.15,90*D,.002,0xd8d0c2,.004)}line(lower,0,-.149,.25,0,.002,0xd8d0c2,.004);
- turn.add(envl,sheet)}
-/* 手の位置から封筒と便せんを置く。手より先に動かないので、必ず持って見える */
-const boxAt=new THREE.Vector3();
-function letterInHand(near){
-  const {T,grab,shift,flap:open,free,spread,hide,swap}=wait(clock),show=near>.98;envl.visible=show&&T>1.5&&T<4.12;sheet.visible=show&&T>2.45&&T<10.62;if(!envl.visible&&!sheet.visible)return;
-  turn.updateWorldMatrix(false,true);const [L,R]=arms.map(a=>turn.worldToLocal(a.palm[1].clone().applyMatrix4(a.palm[0].matrixWorld))),W=.128;
-  const inL=L.clone().add(V(hide<.5?lerp(lerp(0,-W,shift),.02,hide*2):lerp(.02,-.06,hide*2-1),-.05*hide,0)),e=turn.worldToLocal(boxAt.clone()).lerp(inL,grab),lean=lerp(0,16*D,shift);
-  envl.position.copy(e);envl.rotation.set(lean*(1-hide),70*D*hide,0);envl.scale.setScalar(1-step(3.98,4.12,T));flap.rotation.x=-Math.PI*.97*open;
-  const inR=R.clone().add(V(W,0,0)),rise=Math.max(0,R.y-L.y)*free/Math.cos(lean),p=T<9?e.clone().add(V(0,rise*Math.cos(lean),rise*S(lean))).lerp(inR,step(3.62,3.85,T)):inR.lerp(inL,swap),put=T>9?hide:0;
-  sheet.position.set(p.x,p.y+.075*Math.cos(lean),p.z+.075*S(lean));sheet.rotation.set(lean*(1-put),70*D*put,0);sheet.scale.setScalar(1-step(10.48,10.62,T));lower.rotation.x=Math.PI*.985*(1-spread)}
-
+/* 封筒と便せん。封筒は、相手に見える面・便せん・本人側の面の順に重なり、ふたは本人側から上へ開く。便せんは上下と左右に折れる */
+const paper=(w,h,c)=>new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshToonMaterial({color:c,gradientMap:tones,side:THREE.DoubleSide}));
+const EW=.25,EH=.165,PW=.125,PH=.15,envl=new THREE.Group(),flap=new THREE.Group(),sheet=new THREE.Group(),halves=[],lowers=[];
+{const line=(g,x,y,w,a,z,c=0xb9b1a4,t=.005)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,t),new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide}));m.position.set(x,y,z);m.rotation.z=a;g.add(m)};
+ const front=paper(EW,EH,0xffffff),back=paper(EW,EH,0xe9e2d5);front.position.z=.005;back.position.z=-.005;envl.add(front,back,flap);
+ for(const y of [1,-1])line(envl,0,y*EH/2,EW,0,.0056);for(const x of [1,-1])line(envl,x*EW/2,0,EH,90*D,.0056);
+ for(const [x,y,w] of [[-.035,.012,.1],[-.02,-.014,.13]])line(envl,x,y,w,0,.0058);const stamp=paper(.03,.036,0xe4502b);stamp.position.set(.095,.052,.0058);envl.add(stamp);
+ const f=new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape([[-EW/2,0],[EW/2,0],[0,-.1]].map(p=>new THREE.Vector2(...p)))),new THREE.MeshToonMaterial({color:0xf3ece0,gradientMap:tones,side:THREE.DoubleSide}));flap.position.set(0,EH/2,-.006);flap.add(f);
+ const a=Math.atan2(.1,EW/2),l=Math.hypot(.1,EW/2);for(const k of [1,-1])for(const z of [.0008,-.0008])line(flap,k*EW/4,-.05,l,k*a,z);
+ /* 便せんは四つの面。左右の面は中央の折り目、下の面は横の折り目で折れる */
+ for(const k of [1,-1]){const h=new THREE.Group(),lo=new THREE.Group(),page=(g,y)=>{const p=paper(PW,PH,0xffffff);p.position.set(k*PW/2,y,0);g.add(p);for(let i=0;i<3;i++)line(g,k*(PW/2-.008),y+.04-.042*i,PW-.016,0,.0012,0xc9c1b4,.006);line(g,k*PW,y,PH,90*D,.0012,0xd8d0c2,.003)};
+  page(h,0);lo.position.y=-PH/2;page(lo,-PH/2);line(lo,k*PW/2,-PH,PW,0,.0012,0xd8d0c2,.003);h.add(lo);sheet.add(h);halves.push(h);lowers.push(lo)}
+ envl.visible=sheet.visible=false;model.add(envl,sheet)}   /* 足元が原点 */
 let face;model.traverse(o=>{if(o.isMesh&&o.morphTargetInfluences)face=o});
 
 /* 腕・手・持ち物を、顔と体に入れない。頭の中心から見た向きごとに、表面までの長さを持っておく */
@@ -158,7 +148,7 @@ const girth=q=>{const y=(q.y-BY0)/(BY1-BY0)*BV-.5;if(y<-.5||y>BV-.5)return 0;con
  const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(q,true),96,.026,8,true),toon(0x1c1a19));goggles.add(m)}
 /* 当たりを見る点: [骨か物, 位置, 太さ] */
 const arms=['L','R'].map(s=>{const k=s==='L'?1:-1,fa=bind('forearm'+s),ha=bind('hand'+s),at=(o,x,y,z,r)=>[o.b,V(k*x,y,z).applyMatrix4(o.m),r];
-  return{side:k,up:bones['ua'+s].b,palm:at(ha,.5,.612,.03),own:[at(fa,.31,.62,.02,.05),at(fa,.37,.62,.025,.045),at(ha,.43,.62,.03,.035),at(ha,.5,.622,.03,.035),at(ha,.57,.616,.035,.02)],
+  return{side:k,up:bones['ua'+s].b,fa:bones['fa'+s],ha:bones['ha'+s],fingers:['f_index','f_middle','f_ring','f_pinky','thumb'].flatMap((n,m)=>[1,2,3].map(i=>{const b=model.getObjectByName(`${n}0${i}${s}`);return{b,i:i-1,n:m,rest:b.quaternion.clone(),up:inv.clone().multiply(b.parent.getWorldQuaternion(new THREE.Quaternion()))}})),palm:at(ha,.5,.612,.03),own:[at(fa,.31,.62,.02,.05),at(fa,.37,.62,.025,.045),at(ha,.43,.62,.03,.035),at(ha,.5,.622,.03,.035),at(ha,.57,.616,.035,.02)],
     sleeve:model.getObjectByName(`upper_arm${s}001`),cloth:[['002',.5,.05],['003',.4,.05],['003',.3,.05],['003',.22,.04]].map(([n,y,r])=>at(bind(`upper_arm${s}${n}`),.285,y,.035,r)),
     held:s==='L'?[[lamp.userData.l[0],[-.19,0,.19].map(y=>[lamp.userData.l[0],V(0,y,0),.03])]]
       :[[lamp.userData.l[1],[-.19,0,.19].map(y=>[lamp.userData.l[1],V(0,y,0),.03])]]}});
@@ -171,12 +161,62 @@ function ease(bone,size,inHead,inBody,side){let deep=.002;
   piv.setFromMatrixPosition(bone.matrixWorld);hitP.sub(piv);const l=hitP.length();ax.crossVectors(hitP,hitN);const s=ax.length()/l;if(s<.05)return false;
   RQ.setFromAxisAngle(ax.normalize(),Math.min(.4,deep*size/l/Math.max(.35,s)));bone.parent.getWorldQuaternion(PQ);
   bone.quaternion.premultiply(PQ).premultiply(RQ).premultiply(PQ.invert());bone.updateWorldMatrix(false,true);return true}
+/* 手の向き: 指の向きと、手のひらの向きから */
+const basis=new THREE.Matrix4(), aim=(k,f,p)=>{const x=f.clone().normalize().multiplyScalar(k),y=p.clone().addScaledVector(f,-p.dot(f)/f.lengthSq()).normalize().negate(),z=x.clone().cross(y);return new THREE.Quaternion().setFromRotationMatrix(basis.makeBasis(x,y,z))};
+/* 指の曲げ: 人差し指・中指・薬指・小指・親指の順に、付け根・中・先。HOOK は長さの違う指が、どれも紙の手前で曲がって先が触れる */
+const HOOK={1:[[0,-98,-6],[0,-105,-6],[0,-101,-6],[0,-92,-4],[-82,-6,0]],[-1]:[[0,-98,-6],[0,-96,-6],[0,-93,-6],[0,-92,-4],[-82,-6,0]]}, AWAY=[-168,-4,0], same=(f,t)=>[f,f,f,f,t], FLAT5=same([-2,-3,-2],[-6,4,4]), REST5=same([-14,-18,-12],[-24,-6,0]);
+/* 板の左右の端を持つ手。指は端の外を通って相手側へ回り、親指は本人側を押さえる。左右で指の長さが違うので、手首の置き場所も違う */
+const edgeGrip=(k,obj,half,y,z=.006)=>({p:V(k*(half+.015),y,z-(k>0?.085:.071)).applyQuaternion(obj.quaternion).add(obj.position),q:obj.quaternion.clone().multiply(aim(k,V(0,0,1),V(-k,0,0))),c:HOOK[k]});
+/* 持ち替え: 指を開き、手を外へ逃がして動かし、指を閉じる。親指は裏を滑らせる */
+const between=(a,b,w,out=0,open=0)=>{const m=open?step(.2,.8,w):w,o=open?step(0,.22,w)*(1-step(.78,1,w)):0;
+  return{e:lerp(a.e||0,b.e||0,w),p:a.p.clone().lerp(b.p,m).add(V(out*(open?o:4*w*(1-w)),0,0)),q:a.q.clone().slerp(b.q,m),c:a.c.map((f,i)=>f.map((v,j)=>lerp(v,b.c[i][j],m)*(i<4?1-open*o:1)))}};
+const Q1=new THREE.Quaternion(), Q2=new THREE.Quaternion(), modelQ=new THREE.Quaternion(), worldTurn=(b,q)=>{b.parent.getWorldQuaternion(PQ);b.quaternion.premultiply(PQ).premultiply(q).premultiply(PQ.invert());b.updateWorldMatrix(false,true)};
+const wpos=b=>V().setFromMatrixPosition(b.matrixWorld);
+/* 手首を p へ、手を q の向きへ。ひじは下と外へ曲がる。届かない分だけ腕を伸ばす */
+function reach(a,{p,q,c,e:fore=0},w){   /* fore: ひじを前へ出す */
+  const {up,fa,ha,side:k}=a;let S0=wpos(up),E0=wpos(fa.b),W0=wpos(ha.b),T=model.localToWorld(p.clone());T=W0.clone().lerp(T,w);
+  let l1=E0.distanceTo(S0),l2=W0.distanceTo(E0),d=T.distanceTo(S0);const s=Math.min(1.6,Math.max(1,d/((l1+l2)*.985)));a.stretch=s;
+  if(s>1){fa.b.position.multiplyScalar(s);ha.b.position.multiplyScalar(s);up.updateWorldMatrix(false,true);l1*=s;l2*=s;E0=wpos(fa.b)}
+  const dir=T.clone().sub(S0).normalize(),pole=V(k*(1.25-.15*fore),-.75-.35*fore,-.05+.65*fore).applyQuaternion(turn.getWorldQuaternion(Q1)).lerp(E0.clone().sub(S0).normalize(),1-w);pole.addScaledVector(dir,-pole.dot(dir)).normalize();
+  d=Math.min(d,(l1+l2)*.999);const x=(l1*l1-l2*l2+d*d)/(2*d),h=Math.sqrt(Math.max(0,l1*l1-x*x)),E1=S0.clone().addScaledVector(dir,x).addScaledVector(pole,h);
+  worldTurn(up,Q1.setFromUnitVectors(E0.sub(S0).normalize(),E1.clone().sub(S0).normalize()));
+  const e=wpos(fa.b);worldTurn(fa.b,Q1.setFromUnitVectors(wpos(ha.b).sub(e).normalize(),T.clone().sub(e).normalize()));
+  model.getWorldQuaternion(modelQ);const goal=ha.b.getWorldQuaternion(new THREE.Quaternion()).slerp(modelQ.clone().multiply(q).multiply(ha.up).multiply(ha.rest),w);
+  /* 手首のねじれを、前腕に半分わける */
+  const ax1=wpos(ha.b).sub(wpos(fa.b)).normalize(),side=(qw,o)=>{const v=V(0,0,1).applyQuaternion(qw.clone().multiply(o.up.clone().multiply(o.rest).invert()));return v.addScaledVector(ax1,-v.dot(ax1)).normalize()},v1=side(fa.b.getWorldQuaternion(Q2),fa),v2=side(goal,ha);
+  worldTurn(fa.b,Q1.setFromAxisAngle(ax1,.5*Math.atan2(v1.clone().cross(v2).dot(ax1),v1.dot(v2))));
+  ha.b.quaternion.copy(ha.b.parent.getWorldQuaternion(PQ).invert().multiply(goal));
+  for(const f of a.fingers){const z=c[f.n][f.i]*k*w;Q.setFromEuler(E.set(0,0,z*D));U.copy(f.up).invert();f.b.quaternion.copy(U).multiply(Q).multiply(f.up).multiply(f.rest)}
+  ha.b.updateWorldMatrix(false,true)}
+/* 手のひらを合わせる。指先を前へ倒し、手首を折らない */
+const PRAY=k=>({e:1,p:V(k*.021,.5,.262),q:aim(k,V(0,.34,.94),V(-k,0,0)),c:FLAT5});
+/* おなかに手を添える。体の曲げに付いていく */
+function belly(k){const m=model.matrixWorld.clone().invert().multiply(outB),q=new THREE.Quaternion().setFromRotationMatrix(m);return{p:V(k*.17,.5,.235).applyMatrix4(m),q:q.multiply(aim(k,V(-k*.72,-.62,.12),V(0,.1,-1))),c:REST5}}
+/* 封筒と便せんを動かし、手をその端へ運ぶ */
+function grasp(wWait,wPray){
+  for(const a of arms){a.stretch=1;for(const f of a.fingers)f.b.quaternion.copy(f.rest)}
+  if(wPray>.001)for(const a of arms)reach(a,PRAY(a.side),wPray);
+  envl.visible=sheet.visible=false;if(wWait<.001)return;
+  const {T,joy,grab,pull,flap:open,slide,rTo,ahead,front,lTo,mid,spread,thumbs,shut,pray}=wait(clock),lean=14*D*pull,n=V(0,-S(lean),Math.cos(lean)),u=V(0,Math.cos(lean),S(lean));
+  envl.position.set(0,lerp(.52,.45-.03*step(4.28,4.75,T),pull),lerp(.47,.315,pull));envl.rotation.set(lean,0,0);flap.rotation.x=Math.PI*.96*open;
+  const out=envl.position.clone().addScaledVector(u,slide),rd=V(0,.495,.335+.02*shut);sheet.position.copy(out).addScaledVector(n,.035*ahead).lerp(rd,front);sheet.rotation.set(lean,0,0);
+  const w=lerp(.9,1,step(4.35,4.7,T)),ps=step(.3,1,shut)*88*D;
+  /* 左右に閉じる時は、端を動かさず中央を本人側へ引く */
+  halves.forEach((h,i)=>{h.rotation.y=(i?1:-1)*ps;h.position.z=-PW*S(ps)});sheet.scale.set(w,1,1);for(const l of lowers)l.rotation.x=Math.PI*.985*(1-spread);
+  const near=wWait>.98;envl.visible=near&&T>1.5&&T<5.2;envl.scale.setScalar(1-.1*step(5.04,5.18,T));sheet.visible=near&&T>3.4&&T<10.98;
+  for(const a of arms){const k=a.side,half=PW*w*Math.cos(ps),onEnv=edgeGrip(k,envl,EW/2,k>0?-.01:.01),onSheet=edgeGrip(k,sheet,half,k>0?0:lerp(.045,0,mid),.0015);
+    let g=k>0?between(onEnv,onSheet,lTo,.035,.8):between(onEnv,onSheet,rTo,-.035,.8);
+    g.c=g.c.map((f,i)=>i<4?f:f.map((v,j)=>lerp(v,AWAY[j],thumbs)));if(shut>0)g.e=shut;if(shut>0)g.c=g.c.map((f,i)=>i<4?f.map((v,j)=>lerp(v,FLAT5[i][j],step(0,.3,shut))):shut<.3?[lerp(f[0],-366,step(.02,.3,shut)),f[1],f[2]]:FLAT5[4]);   /* 親指は外側を回して伸ばす */
+    g=T<8?between(belly(k),g,grab,k*.07,1):pray<.999||T<11.6?(T<11.6?between(g,PRAY(k),pray):between(belly(k),PRAY(k),pray,k*.055,.3)):PRAY(k);
+    reach(a,g,wWait*(1-joy))}}
 function clear(){
-  for(const a of arms)a.sleeve.quaternion.copy(a.hang??=a.sleeve.quaternion.clone());
+  for(const a of arms){a.sleeve.quaternion.copy(a.hang??=a.sleeve.quaternion.clone());a.fa.b.position.copy(a.f0??=a.fa.b.position.clone());a.ha.b.position.copy(a.h0??=a.ha.b.position.clone())}
   place.updateWorldMatrix(false,true);out.multiplyMatrices(skull.b.matrixWorld,skull.m);toHead.copy(out).invert();outB.multiplyMatrices(chest.b.matrixWorld,chest.m);toBody.copy(outB).invert();const size=out.getMaxScaleOnAxis();
   for(const {up,own,held,sleeve,cloth,side} of arms){const pts=[...own,...held.filter(([o])=>o.scale.x>.5).flatMap(h=>h[1])],body=own.slice(1);
-    for(let n=0;n<14&&ease(up,size,pts,body);n++);
-    /* 袖は重さで下へ垂れる */
+    for(let n=0;n<14&&ease(up,size,pts,body);n++);}
+}
+/* 袖は重さで下へ垂れ、体に入らない */
+function drape(size){for(const {sleeve,cloth,side} of arms){
     piv.setFromMatrixPosition(sleeve.matrixWorld);hitP.copy(cloth[3][1]).applyMatrix4(cloth[3][0].matrixWorld).sub(piv).normalize();RQ.setFromUnitVectors(hitP,DOWN).slerp(NONE,.25);
     sleeve.parent.getWorldQuaternion(PQ);sleeve.quaternion.premultiply(PQ).premultiply(RQ).premultiply(PQ.invert());sleeve.updateWorldMatrix(false,true);
     for(let n=0;n<10&&ease(sleeve,size,[],cloth,side);n++);}
@@ -202,12 +242,12 @@ function pose(a,b,w,t){
   return r;
 }
 /* 手紙: 右から舞いこみ、差し入れ口へ落ちる。郵便受けは受け取ってはずみ、旗が上がる */
-const flag=document.querySelector('.flag'),lid=document.querySelector('.lid'),inbox=document.querySelector('.inbox');
+const flag=document.querySelector('.flag'),lid=document.querySelector('.lid');
 function send(h,near){
   const c=clock%LOOP,u=step(HIT-1.35,HIT-.22,c),d=Math.max(0,Math.min(1,(c-HIT+.22)/.22)),f=c-HIT,b=f>0?Math.exp(-5*f)*Math.cos(17*f)*.1:0;
   letter.style.opacity=near>.98&&u>0&&d<1?1:0;
   letter.style.transform=`translate(${lerp(home.w+h*.3,home.sx,u).toFixed(1)}px,${(home.sy-h*(.13+.2*S(Math.PI*u)-.21*d*d+.02*S(c*13)*(1-u))).toFixed(1)}px) rotate(${((1-u)*(16+10*S(c*9))).toFixed(1)}deg) translate(-50%,-50%)`;
-  post.style.transform=b?`scale(${(1+b*.6).toFixed(3)},${(1-b).toFixed(3)})`:'';flag.classList.toggle('up',near>.98&&f>0&&f<1.6);lid.classList.toggle('open',near>.98&&f>1.15&&f<2.3);inbox.classList.toggle('in',near>.98&&f>0&&f<1.5)}
+  for(const p of posts)p.style.transform=b?`scale(${(1+b*.6).toFixed(3)},${(1-b).toFixed(3)})`:'';flag.classList.toggle('up',near>.98&&f>0&&f<1.6);lid.classList.toggle('open',near>.98&&f>1.5&&f<3)}
 let since=0;
 let way=null,last=0;                                 /* way: 何番目の居場所にいるか（1.5 なら 1 と 2 のあいだ） */
 function draw(ms){
@@ -228,7 +268,7 @@ function draw(ms){
   goggles.visible=(w<.5?pa:pb)==='vr';peg.scale.setScalar(on('hang'));lamp.userData.l.forEach(l=>l.scale.setScalar(on('live')));
   const f=face.morphTargetInfluences;f.fill(0);for(const [n,k] of [[pa,1-w],[pb,w]]){const [i,v]=MOUTH[n](t);f[i]+=v*k}
   f[shut]=still?0:blink(t);
-  clear();boxAt.set((home.bx+home.x-x)/k,(y-home.y-home.by)/k,60);letterInHand(near);send(h,near);gl.render(scene,cam);
+  clear();grasp(near,(pa==='pray'?1-w:0)+(pb==='pray'?w:0));drape(place.scale.x);send(h,near);gl.render(scene,cam);
 }
 
 cv.classList.add('on');
