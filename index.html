@@ -63,8 +63,8 @@ h2 .by{display:block;margin-top:8px;font-weight:400}
 #top p{z-index:1;position:absolute;left:var(--g);bottom:var(--g);white-space:nowrap}
 
 /* VR */
-#vr{background:#fff;padding:clamp(28px,4vw,64px) var(--g) clamp(64px,8vw,130px)}
-.lens{--w:clamp(44vw,(100svh - 230px)*2.02,58vw);position:relative;display:grid;--c:clamp(206px,21vw,330px);grid-template-columns:var(--c) var(--w);gap:calc(var(--w)*.075)}
+#vr{--w:clamp(44vw,(100svh - 230px)*2.02,58vw);--c:clamp(206px,21vw,330px);background:#fff;padding:clamp(28px,4vw,64px) var(--g) clamp(64px,8vw,130px)}
+.lens{position:relative;display:grid;grid-template-columns:var(--c) var(--w);gap:calc(var(--w)*.075)}
 .lens::before{content:"";position:absolute;left:calc(var(--c) + var(--w)*.035);width:calc(var(--w)*1.08);top:27%;height:25%;background:var(--sumi)}
 .visor{display:block;position:relative;width:100%;height:max-content}
 .visor .out{position:relative;display:block;background:var(--sumi);clip-path:url(#goggle);aspect-ratio:2.02;padding:2.4%}
@@ -82,7 +82,7 @@ h2 .by{display:block;margin-top:8px;font-weight:400}
 .many{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,5vw,76px) clamp(20px,3.4vw,56px);align-items:start;margin-top:clamp(64px,9vw,150px)}
 .many .visor::before{content:"";position:absolute;left:-5%;right:-5%;top:27%;height:24%;background:var(--sumi)}
 .many .n{margin-top:12px}
-@media(min-width:701px){.prize+.many{grid-template-columns:1fr 1fr}.many .visor::before{inset-inline:calc(clamp(20px,3.4vw,56px)*-.4)}}   /* 仕事は 2 つずつ。ベルトは隣に触れない長さ */
+@media(min-width:701px){.prize+.many{grid-template-columns:1fr 1fr;column-gap:7.5vw;width:calc(var(--c) + var(--w)*1.075)}.many .visor::before{inset-inline:calc(clamp(20px,3.4vw,56px)*-.4)}}   /* 仕事は 2 つずつ、右端をよるとうげにそろえる。ベルトは隣に触れない長さ */
 
 /* ライブ */
 #live{background:var(--yami);overflow:clip;padding-bottom:13vw}
