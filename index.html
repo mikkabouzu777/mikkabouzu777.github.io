@@ -153,12 +153,26 @@ img[src$="bfes2.jpg"]{object-position:50% 12%}
 #raireki [data-pose]{height:min(21vw,44svh);left:calc(var(--g)*.35);top:clamp(130px,26svh,240px)}
 
 /* 終わり */
-#end{--s:min(60svh,44vw);background:var(--kesa);height:100svh;min-height:540px;overflow:clip}
+#end{--f:min(11vw,19svh);--m:min(40svh,25vw);--w:min(420px,100vw - var(--g)*2);background:var(--kesa);height:100svh;min-height:540px;overflow:clip}
 #end::after{content:"";position:absolute;inset:54% 0 0;background:var(--sumi)}
-#end .say{position:absolute;inset-inline:var(--g);top:clamp(28px,4vw,64px);font-size:min(4.6vw,7svh);line-height:1.25}
-#end .say i{display:inline-block}
-#end [data-pose]{height:var(--s);left:36%;bottom:calc(46% - var(--s)*.25);translate:-50% 0}
-#end>div:last-child{position:absolute;z-index:1;right:var(--g);bottom:calc(var(--g)*.6);width:min(420px,100vw - var(--g)*2);color:#fff}
+/* 最後の言葉は積み木。x は幅に対する %、y は地面からの高さ、z は大きさ、r は傾き */
+.say{position:absolute;inset:0 0 46%;font-weight:500;line-height:1}
+.say i{position:absolute;left:calc(var(--x)*1%);bottom:calc(var(--y)*var(--f));font-size:calc(var(--z)*var(--f));margin-bottom:var(--b,0);rotate:calc(var(--r)*1deg);transform-origin:50% 92%;font-style:normal}
+.say i:nth-child(1){--x:26.4;--y:1.14;--z:1.05;--r:-9}
+.say i:nth-child(2){--x:37.8;--y:1.05;--z:0.86;--r:7}
+.say i:nth-child(3){--x:46.4;--y:1.38;--z:1.1;--r:-5}
+.say i:nth-child(4){--x:60.6;--y:1.56;--z:0.9;--r:10}
+.say i:nth-child(5){--x:71.4;--y:1.14;--z:1.06;--r:-8}
+.say i:nth-child(6){--x:83.3;--y:1.28;--z:0.95;--r:12}
+.say i:nth-child(7){--x:0;--y:0;--z:1;--r:-3}
+.say i:nth-child(8){--x:32.1;--y:0;--z:0.95;--r:8}
+.say i:nth-child(9){--x:43.3;--y:0;--z:1.1;--r:-6}
+.say i:nth-child(10){--x:55.6;--y:0;--z:1.4;--r:4}
+.say i:nth-child(11){--x:73.2;--y:0;--z:1.02;--r:-9}
+.say i:nth-child(12){--x:83.6;--y:0;--z:1.18;--r:6}
+.say i:nth-child(7){left:calc(var(--g)*.5 + var(--m)*.86)}
+#end [data-pose]{height:var(--m);left:calc(var(--g)*.5);bottom:46%}
+#end>div:last-child{position:absolute;z-index:1;right:var(--g);bottom:calc(var(--g)*.6);width:var(--w);color:#fff}
 #end .t{margin-bottom:10px}
 #end a{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:44px;border-top:1px solid #4a4643;text-decoration:none}
 #end b{font-weight:500;font-size:17px;font-feature-settings:normal;font-kerning:none}
@@ -178,9 +192,11 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
   .t{font-size:clamp(30px,9vw,44px)}
   .n{font-size:17px}
   #top{--s:46vw}
-  #top h1{right:4vw;bottom:22px}
-  #top [data-pose]{height:88vw;left:58%;top:calc((100svh - 92vw)*.5 + 6px)}
-  #top p{left:16px;top:58px;bottom:auto;font-size:13px}
+  #top header{justify-content:flex-end;padding-block:4px}
+  #top header span{display:none}
+  #top h1{right:4vw;bottom:auto;top:54px}
+  #top [data-pose]{height:min(92vw,100svh - 92vw - 62px);left:auto;right:4vw;top:auto;bottom:10px;translate:none}
+  #top p{left:16px;bottom:22px;font-size:13px}
   #top p span{display:block}
   #top p br{display:none}
   #vr{padding-top:36px}
@@ -224,9 +240,22 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
   .year{grid-template-columns:1fr;gap:12px;padding:22px 16px}
   .year b{font-size:16px}
   #raireki [data-pose]{height:46vw;left:auto;right:8vw;top:44px}
-  #end{--s:72vw}
-  #end .say{font-size:min(12vw,6svh);top:28px}
-  #end [data-pose]{left:50%}
+  #end{--f:min(19vw,8.8svh);--m:min(46vw,22svh)}
+  #end [data-pose]{left:0}
+  .say i:nth-child(1){--x:5;--y:4.05;--z:1.4;--r:-9}
+  .say i:nth-child(2){--x:37;--y:4.22;--z:1.2;--r:8}
+  .say i:nth-child(3){--x:66;--y:3.98;--z:1.5;--r:-6}
+  .say i:nth-child(4){--x:8;--y:2.62;--z:1.24;--r:7}
+  .say i:nth-child(5){--x:36;--y:2.5;--z:1.46;--r:-7}
+  .say i:nth-child(6){--x:69;--y:2.66;--z:1.3;--r:10}
+  .say i:nth-child(7){--x:50;--y:1.3;--z:0.98;--r:-5}
+  .say i:nth-child(8){--x:68.5;--y:1.36;--z:0.84;--r:9}
+  .say i:nth-child(9){--x:83;--y:1.22;--z:0.8;--r:-7}
+  .say i:nth-child(10){--x:0;--y:0;--z:1.06;--r:3}
+  .say i:nth-child(11){--x:61.5;--y:0;--z:0.98;--r:-7}
+  .say i:nth-child(12){--x:80.5;--y:0;--z:1;--r:8}
+  .say i:nth-child(7){left:calc(var(--x)*1%)}
+  .say i:nth-child(10){left:calc(var(--m)*.86)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#live g.p{animation:none}}
 </style>
@@ -285,7 +314,7 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
   <div data-pose="live"></div>
 </section>
 
-<section id="film"><h2 class="t bar">映像</h2>
+<section id="film"><h2 class="t bar"><span>映像</span></h2>
   <div class="sit"><div data-pose="sit"></div>
   <div class="strip">
     <button data-id="layra"><span class="pic"></span><span class="n"></span><span class="by" data-by="layra"></span></button>
@@ -314,7 +343,7 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
   <a class="faces" href="https://kaiware007.hatenablog.jp/entry/2020/07/03/000532"><img src="m/g-boze1.jpg" width="480" height="270" alt="" loading="lazy"><img src="m/g-boze2.jpg" width="480" height="270" alt="" loading="lazy"><img src="m/g-boze3.jpg" width="480" height="270" alt="" loading="lazy"><img src="m/g-boze4.jpg" width="480" height="270" alt="" loading="lazy"><img src="m/g-boze5.jpg" width="480" height="270" alt="" loading="lazy"><img src="m/g-boze6.jpg" width="480" height="270" alt="" loading="lazy"><img src="m/g-boze7.jpg" width="480" height="270" alt="" loading="lazy"><img src="m/g-boze8.jpg" width="480" height="270" alt="" loading="lazy"><span class="cap"><b class="n">Boze シェーダー　#everyday1boze</b><span class="by">2020　制作 kaiware</span></span></a>
 </section>
 
-<section id="raireki"><div class="head"><h2 class="t bar">来歴</h2></div>
+<section id="raireki"><div class="head"><h2 class="t bar"><span>来歴</span></h2></div>
   <div class="sheet">
     <div class="year"><h3 class="t">2026</h3><ul><li><div><b>On B徒-無</b><small>主催</small></div></li><li><div><b><a href="https://www.youtube.com/watch?v=ZQQQV-jPCNY">LAYRA「ハルシネーション」Music Video</a></b><small>VR 空間、撮影</small></div></li><li><div><b>Project Circles -ミクたちとの共振-<i>『きくおミクの誕生とよるとうげ』</i></b><small>監督</small></div></li><li><div><b>Sanrio Virtual Festival 2026「D.D.D.」</b><small>VJ</small></div></li><li><div><b>PULSE DOME『よるとうげ』</b><small>監督</small></div></li></ul></div>
     <div class="year"><h3 class="t">2025</h3><ul><li><div><b>THE LUV BUGS Vol.3</b><small>VJ</small></div></li><li><div><b><a href="https://www.youtube.com/watch?v=d6XynzpP2_s">Mikkabouzu Festival 2025 Summer Edition <i>-半信半疑-</i></a></b><small>主催</small></div></li><li><div><b><a href="https://www.youtube.com/watch?v=CDTDFKmPdSo">きくお『よるとうげ』まとめ動画</a></b><small>監督、映像</small></div></li><li><div><b><a href="https://www.youtube.com/watch?v=kjqlKn4JySg">Mikkabouzu Festival 2025 -半信半疑-</a></b><small>主催</small></div></li></ul></div>
@@ -329,7 +358,7 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
   <div data-pose="pray" data-narrow="open"></div>
 </section>
 
-<section id="end"><p class="n say">みんなみんな<i class="q">信じて疑おう</i></p><div data-pose="sleep"></div><div><h2 class="t">連絡先</h2>
+<section id="end"><p class="say" role="img" aria-label="みんなみんな信じて疑おう"><i>み</i><i>ん</i><i>な</i><i>み</i><i>ん</i><i>な</i><i>信</i><i>じ</i><i>て</i><i>疑</i><i>お</i><i>う</i></p><div data-pose="tap"></div><div><h2 class="t">連絡先</h2>
   <a href="mailto:bmikkabouzu333@gmail.com"><span>メール</span><b>bmikkabouzu333@gmail.com</b></a>
   <a href="https://x.com/mikkabouzu777"><span>X</span><b>@mikkabouzu777</b></a>
   <a href="https://www.instagram.com/mikkabouzu777"><span>Instagram</span><b>@mikkabouzu777</b></a>
@@ -346,7 +375,7 @@ const W={
  yorutouge:['よるとうげ',2024,'監督、ワールドモデリング',{href:'https://vrchat.com/home/world/wrld_8bbb6f61-61cf-4243-a58e-2000f2740e2b',go:'VRChat でひらく'}],
  stair54:['Stair54',2020,'ワールド制作',{href:X+'1322507271721508865',go:'X で全編を見る'}],
  sparkle:['Giving Sparkle',2020,'ワールド制作',{href:X+'1307272917776916480',go:'X で全編を見る'}],
- altersound:['Alter Sound Wave Club',2020,'ワールド制作',{href:X+'1302566672880906240',go:'X で全編を見る'}],
+ altersound:['Alter Sound Wave\u00a0Club',2020,'ワールド制作',{href:X+'1302566672880906240',go:'X で全編を見る'}],
  cocoon05:['Cocoon-05',2020,'ワールド制作',{img:1,href:X+'1297533699257319425',go:'X で動画を見る'}],
  vraa:['VRAA02 ポータルワールド',2020,'メイン制作',{img:1,href:'https://vraa.jp/',go:'公式サイトを見る'}],
  inorganic:['Inorganic space',2020,'ワールド制作',{href:X+'1261518389056434177',go:'X で全編を見る'}],
@@ -393,13 +422,31 @@ all('[data-for]').forEach(e=>e.textContent=W[e.dataset.for][0]);
 const by=id=>W[id][1]+'　'+W[id][2];
 all('[data-by]').forEach(e=>{const id=e.dataset.by;e.textContent=e.closest('.stub')?W[id][2]:e.closest('.v')?by(id).replace(/、/g,'　'):by(id)});
 
-/* 字の左の余白は字ごとに違うので、見えている左端でそろえる */
-const pen=document.createElement('canvas').getContext('2d');
+/* 文字組。字の見えている幅を測り、和字のすきまを詰め、左端をそろえる */
+const pen=document.createElement('canvas').getContext('2d'),JA=/([\u3001-\u30ff\u4e00-\u9fff])/,YAKU=/[「」『』、・]/;
+const edge=(c,f,v)=>{pen.font=`${f.fontWeight} 100px ${f.fontFamily}`;const m=pen.measureText(c);   /* 字の枠と見えている字のあいだ（em）。縦組みは上下 */
+  return v?[.88-m.actualBoundingBoxAscent/100,.12-m.actualBoundingBoxDescent/100]:[-m.actualBoundingBoxLeft/100,(m.width-m.actualBoundingBoxRight)/100]};
+function kern(e){
+  if(!$('k-n',e)){const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),l=[];while(w.nextNode())l.push(w.currentNode);
+    for(const n of l)n.replaceWith(...n.data.split(JA).filter(Boolean).map(c=>JA.test(c)?Object.assign(document.createElement('k-n'),{textContent:c}):c))}
+  const f=getComputedStyle(e),v=f.writingMode!=='horizontal-tb',w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let p,pe,out;
+  while(w.nextNode()){const k=w.currentNode.parentElement.closest('k-n'),t=w.currentNode.data,a=edge(t[0],f,v),b=t.length>1?edge(t.at(-1),f,v):a;
+    if(k)k.style.cssText='';
+    if(p!==undefined&&(k||pe)&&t[0].trim()&&p.trim()){const gap=out[1]+a[0],d=Math.min(0,((YAKU.test(p+t[0])?.2:.1)-gap)*.7);if(pe)pe.style.letterSpacing=d.toFixed(3)+'em';else if(k.previousSibling)k.style.marginInlineStart=d.toFixed(3)+'em'}
+    p=t.at(-1);pe=k;out=b}
+}
 const flush=()=>all('#top span,.t,.n,.by,.q,.prize span,.year h3,.year b,.year i,.year small,#end a span,#dlg p').forEach(e=>{
   const c=e.textContent.trim()[0];if(!c||e.closest('#top .t,.year a'))return;
-  const f=getComputedStyle(e),up=e.matches('.q,.year i')?parseFloat(e.parentElement.style.getPropertyValue('--lead'))||0:0;pen.font=`${f.fontWeight} 100px ${f.fontFamily}`;
-  e.style.setProperty('--lead',(pen.measureText(c).actualBoundingBoxLeft/100-up).toFixed(3)+'em')});
-flush();document.fonts.addEventListener('loadingdone',flush);
+  const up=e.matches('.q,.year i')?parseFloat(e.parentElement.style.getPropertyValue('--lead'))||0:0;
+  e.style.setProperty('--lead',(-edge(c,getComputedStyle(e))[0]-up).toFixed(3)+'em')});
+function compose(){
+  all('.t:not(#top .t),.n,.year b').forEach(e=>e.textContent&&kern(e));
+  /* 積み木の底を、字の見えている下の端に合わせる */
+  all('.say i').forEach(e=>{const f=getComputedStyle(e);pen.font=`${f.fontWeight} 100px ${f.fontFamily}`;const m=pen.measureText(e.textContent),A=m.fontBoundingBoxAscent,D=m.fontBoundingBoxDescent;
+    e.style.setProperty('--b',((m.actualBoundingBoxDescent-D-(100-A-D)/2)/100).toFixed(3)+'em')});
+  flush();
+}
+compose();document.fonts.addEventListener('loadingdone',compose);matchMedia('(max-width:700px)').addEventListener('change',compose);
 
 /* 客席 */
 let s='';
@@ -413,12 +460,12 @@ $('#crowd').innerHTML=s;
 const dlg=$('#dlg');
 function open(id){
   const w=W[id],m=pic(id,true);$('.pic',dlg).replaceChildren(m);$('h2',dlg).textContent=w[0];$('p',dlg).textContent=by(id);
-  const a=$('a',dlg);a.hidden=!w[3]?.href;if(w[3]?.href){a.href=w[3].href;a.textContent=w[3].go}dlg.showModal();flush();play(m);
+  const a=$('a',dlg);a.hidden=!w[3]?.href;if(w[3]?.href){a.href=w[3].href;a.textContent=w[3].go}dlg.showModal();compose();play(m);
 }
 dlg.onclose=()=>$('.pic',dlg).replaceChildren();
 $('#close').onclick=()=>dlg.close();
 }
 </script>
-<script type="module" src="bouzu.js?v=ec84a059"></script>
+<script type="module" src="bouzu.js?v=0769678c"></script>
 </body>
 </html>

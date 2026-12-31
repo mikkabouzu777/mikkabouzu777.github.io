@@ -4,6 +4,11 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 const D=Math.PI/180, still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const S=Math.sin, lerp=(a,b,t)=>a+(b-a)*t, step=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 
+/* 最後の遊び: 1 秒おきに三回たたき、うとうとして、起きる */
+const LOOP=9, HITS=[1.2,2.2,3.2];let clock=0;
+function beat(c){c%=LOOP;let arm=0,hit=0;
+  for(const h of HITS){const d=c-h;arm+=d<-.12?step(-.6,-.12,d):d<0?1-(d/.12+1)**2:0;if(d>=0)hit=Math.exp(-9*d)}
+  return{arm,hit,doze:step(4.6,5.6,c)-step(8.2,8.6,c)}}
 /* 姿勢: 骨は度（x 左右の軸、y 縦の軸、z 前後の軸）、root は体ごと */
 const POSE={
   fall:t=>({root:[-18+8*S(t*.9),-24+10*S(t*.7),16*S(t*.55)-14,10*S(t*1.1)],
@@ -33,9 +38,10 @@ const POSE={
   hang:t=>{const a=7*S(t*1.7);return{root:[0,16,a,300*(1-Math.cos(a*D)),300*S(a*D)],
     uaL:[0,0,-62-a],uaR:[0,0,62-a],faL:[0,0,-6-a],faR:[0,0,6-a],
     thL:[5*S(t*1.7-.8),0,4-a*.7],thR:[-5*S(t*1.7-.8),0,-4-a*.7],shL:[8,0,0],shR:[4,0,0],face:[6,10*S(t*.5),-a*.25]}},
-  sleep:t=>({root:[-6,-10,90+1.5*S(t*1.4),0],
-    uaL:[0,-30,-30],uaR:[0,40,34],faL:[0,-40,0],faR:[0,40,0],
-    thL:[-26,0,4],thR:[-8,0,-4],shL:[34,0,0],shR:[16,0,0],face:[8,0,10+3*S(t*1.4)]})
+  /* ばちで文字をたたく。三回で飽きて、うとうとする */
+  tap:t=>{const {arm,hit,doze}=beat(clock);return{root:[5*doze+2*S(clock*2)*doze,30-6*arm,3*arm-5*hit,0],
+    uaL:[0,-20*(1-doze),lerp(4+58*arm-24*hit,-52,doze)],uaR:[0,14,54-16*arm],faL:[0,-14*(1-doze),lerp(8+26*arm,0,doze)],faR:[0,24,0],
+    thL:[0,0,4],thR:[0,0,-4],shL:[0,0,0],shR:[0,0,0],face:[lerp(4-8*arm+6*hit,20+4*S(clock*2),doze),lerp(8,0,doze),lerp(-4*arm,9,doze)]}}
 };
 const BONE={uaL:'upper_armL',uaR:'upper_armR',faL:'forearmL',faR:'forearmR',thL:'thighL',thR:'thighR',shL:'shinL',shR:'shinR',haL:'handL',haR:'handR',face:'face'}, FLAT=[0,0,0];
 
@@ -48,11 +54,16 @@ const key=new THREE.DirectionalLight(0xffffff,2.1);key.position.set(-.6,1,1.2);s
 
 /* 居場所はページの中の座標で持つ。坊主の絵はページに貼り付くので、スクロールしても揺れない */
 const seats=[...document.querySelectorAll('[data-pose]')];
+/* 積み木の字: たたかれた字がつぶれ、はねが隣へ伝わる */
+const blocks=[...document.querySelectorAll('.say i')].map(e=>({e,d:0}));
 let spot=[];
 function survey(){
   spot=seats.map(s=>{const r=s.getBoundingClientRect();return{x:r.left+scrollX+r.width/2,y:r.top+scrollY+r.height/2,h:r.height,p:innerWidth<=700&&s.dataset.narrow||s.dataset.pose}});
   const px=Math.round(Math.min(1200,BOX*Math.max(...spot.map(s=>s.h))/UNIT*Math.min(devicePixelRatio,2)));
   if(cv.width!==px)gl.setSize(px,px,false);
+  /* たたく字は、ばちの届く所。ほかの字は、そこから遠いほど遅れてはねる */
+  const at=e=>[e.offsetLeft+e.offsetWidth/2,e.offsetTop+e.offsetHeight/2],[x,y]=at(blocks[innerWidth<=700?9:6].e),f=innerWidth<=700?80:150;
+  for(const b of blocks){const [u,v]=at(b.e);b.d=Math.hypot(u-x,v-y)/f}
 }
 survey();new ResizeObserver(survey).observe(document.body);addEventListener('resize',survey);
 
@@ -105,13 +116,18 @@ const peg=new THREE.Group();
 for(const s of [1,-1]){const m=new THREE.Mesh(box(.012,.12,.05,.004),toon(0xe4502b));m.position.set(.062*s,0,-.025);peg.add(m)}
 carry('face',peg,[0,1.44,0]);
 
+const bachi=new THREE.Group();
+{const s=new THREE.Mesh(new THREE.CapsuleGeometry(.017,.4,4,10),toon(0x8a5a34)),h=new THREE.Mesh(new THREE.SphereGeometry(.082,24,16),toon(0xe4502b));
+ s.rotation.z=90*D;s.position.x=.2;h.position.x=.42;h.scale.set(1.25,1,1);bachi.add(s,h);bachi.rotation.z=12*D}
+carry('handL',bachi,[.44,.62,.02]);
+
 let face;model.traverse(o=>{if(o.isMesh&&o.morphTargetInfluences)face=o});
 const shut=face.morphTargetDictionary.close;
 /* まばたき: すばやく閉じ、ゆっくり開く。間は 2〜6 秒で不ぞろい、ときどき 2 回続ける */
 let next=2;
 const blink=t=>{const d=t-next;if(d<0)return 0;if(d>.3){next=t+(Math.random()<.2?.12:2+Math.random()*4);return 0}
   return d<.08?step(0,.08,d):d<.12?1:1-step(.12,.3,d)};
-const MOUTH={fall:t=>[4,1],vr:t=>[2,.5+.5*S(t*.9)],live:t=>[0,Math.abs(S(t*4.2))],sit:t=>[1,.3],point:t=>[0,.5+.5*S(t*3)],pray:t=>[S(t*1.1)>0?0:4,.3+.7*Math.abs(S(t*5.2))],open:t=>[1,.6],hang:t=>[1,.6],sleep:t=>[1,1]};
+const MOUTH={fall:t=>[4,1],vr:t=>[2,.5+.5*S(t*.9)],live:t=>[0,Math.abs(S(t*4.2))],sit:t=>[1,.3],point:t=>[0,.5+.5*S(t*3)],pray:t=>[S(t*1.1)>0?0:4,.3+.7*Math.abs(S(t*5.2))],open:t=>[1,.6],hang:t=>[1,.6],tap:t=>{const {hit,doze}=beat(clock);return doze>.5?[1,1]:[0,hit]}};
 
 const E=new THREE.Euler(), Q=new THREE.Quaternion(), U=new THREE.Quaternion();
 function pose(a,b,w,t){
@@ -125,6 +141,14 @@ function pose(a,b,w,t){
   turn.rotation.set((r[0]-360*w)*D,r[1]*D,r[2]*D);
   return r;
 }
+function play(){
+  const c=clock%LOOP,h=HITS.findLast(h=>h<=c);
+  for(const {e,d} of blocks){const a=h===undefined?9:c-h-d*.075;
+    if(a<0||a>1.2){if(e.style.transform)e.style.transform='';continue}
+    const up=a<.4?S(Math.PI*a/.4):a<.62?.28*S(Math.PI*(a-.4)/.22):0,sq=Math.exp(-7*a)*Math.cos(20*a)*(d?.1:.34);
+    e.style.transform=`translateY(${(-up*(d?.42:.05)*Math.max(.45,1-d*.09)).toFixed(3)}em) rotate(${(up*(d%2>1?9:-7)*(d?1:0)).toFixed(1)}deg) scale(${(1+sq*.6).toFixed(3)},${(1-sq).toFixed(3)})`}
+}
+let since=0;
 let way=null,last=0;                                 /* way: 何番目の居場所にいるか（1.5 なら 1 と 2 のあいだ） */
 function draw(ms){
   const t=still?0:ms/1000,mid=scrollY+innerHeight/2,n=spot.length;
@@ -137,12 +161,13 @@ function draw(ms){
   const h=lerp(a.h,b.h,w)*(1-(innerWidth<700?.5:.3)*S(Math.PI*w)),k=h/UNIT,x=lerp(a.x,b.x,w),y=lerp(a.y,b.y,w);
   cv.style.transform=`translate3d(${x-BOX*k/2}px,${y-BOX*k/2}px,0) scale(${k})`;
   if(y+BOX*k/2<scrollY-200||y-BOX*k/2>scrollY+innerHeight+200)return;
+  const near=(pa==='tap'?1-w:0)+(pb==='tap'?w:0);since=near<.98?t:since;clock=t-since;play();
   const r=pose(pa,pb,w,t);place.position.set(r[4]*UNIT/600,r[3]*UNIT/600,0);place.scale.setScalar(UNIT/TALL);
   const on=n=>Math.max(.0001,(pa===n?1-w:0)+(pb===n?w:0));
   /* ゴーグルは、宙返りで背中がこちらを向いた時に掛け替える */
-  goggles.visible=(w<.5?pa:pb)==='vr';arrow.scale.setScalar(on('point'));peg.scale.setScalar(on('hang'));lamp.userData.l.forEach(l=>l.scale.setScalar(on('live')));
+  goggles.visible=(w<.5?pa:pb)==='vr';arrow.scale.setScalar(on('point'));peg.scale.setScalar(on('hang'));bachi.scale.setScalar(on('tap'));lamp.userData.l.forEach(l=>l.scale.setScalar(on('live')));
   const f=face.morphTargetInfluences;f.fill(0);for(const [n,k] of [[pa,1-w],[pb,w]]){const [i,v]=MOUTH[n](t);f[i]+=v*k}
-  f[shut]=Math.max(still?0:blink(t),step(.45,.95,on('sleep')));
+  f[shut]=Math.max(still?0:blink(t),near*step(.3,.9,beat(clock).doze));
   gl.render(scene,cam);
 }
 
