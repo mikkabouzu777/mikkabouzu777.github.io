@@ -119,8 +119,10 @@ img[src$="bfes2.jpg"]{object-position:50% 12%}
 /* グッズは物干しの紐に掛ける */
 #goods{background:#fff;padding-top:clamp(28px,4vw,64px)}
 #goods>.t{padding-left:var(--g)}
-#goods a{text-decoration:none;display:block}
-#goods a:hover .n{text-decoration:underline;text-underline-offset:5px}
+#goods .n{text-decoration:none;display:block}
+#goods .n::after{content:"";position:absolute;inset:0}   /* 写真も題名も、同じ所へ飛ぶ */
+#goods .by a{position:relative;z-index:1;text-underline-offset:3px;padding-block:8px}
+#goods .n:hover{text-decoration:underline;text-underline-offset:5px}
 #goods img{display:block;width:100%;height:auto}
 .ropes{--d:clamp(26px,3.6vw,56px);display:grid;grid-template-columns:1fr 1fr;padding-inline:var(--g);margin-top:clamp(20px,2.4vw,40px)}
 .rope{position:relative;display:grid;grid-template-columns:1fr 1fr;padding-top:calc(var(--d)*.75)}
@@ -134,11 +136,12 @@ img[src$="bfes2.jpg"]{object-position:50% 12%}
 .hang::after{left:57%}
 .hang .n{margin-top:12px}
 #goods [data-pose]{position:relative;justify-self:center;height:min(25vw,52svh)}
-.book{position:relative;display:grid!important;grid-template-columns:58vw 34vw;column-gap:3vw;align-items:end;margin-top:clamp(56px,7vw,120px)}
-.book span:not(.cap,.by){grid-row:1;filter:drop-shadow(0 .5vw .7vw rgba(20,18,17,.38))}
-.book span:nth-child(2){rotate:-3deg}
+.book{position:relative;display:grid;grid-template-columns:58vw 34vw;column-gap:3vw;align-items:end;margin-top:clamp(56px,7vw,120px)}
+.book>span:not(.cap){grid-row:1;filter:drop-shadow(0 .5vw .7vw rgba(20,18,17,.38))}
+.book>span:nth-child(2){rotate:-3deg}
 .book .cap{grid-column:2;padding-top:20px}
-.faces{display:grid!important;grid-template-columns:repeat(4,1fr);margin-top:clamp(56px,7vw,120px)}
+.book .by{display:block}
+.faces{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(56px,7vw,120px)}
 .faces .cap{grid-column:1/-1;padding:16px var(--g) clamp(48px,6vw,96px)}
 
 /* 来歴 */
@@ -158,13 +161,14 @@ img[src$="bfes2.jpg"]{object-position:50% 12%}
 /* 終わり */
 #end{--m:min(27vw,62svh);background:var(--kesa);height:calc(var(--m) + clamp(70px,7vw,120px));overflow:clip}
 #end [data-pose],.post{--x:20vw;--low:clamp(20px,2.4vw,40px);height:var(--m);left:var(--x);translate:-50% 0;bottom:var(--low)}
-.post{position:absolute;height:calc(var(--m)*.6);left:calc(var(--x) + var(--m)*.5);transform-origin:46% 100%;overflow:visible}
+.post{position:absolute;height:calc(var(--m)*.6);left:calc(var(--x) + var(--m)*.45);transform-origin:46% 100%;overflow:visible}
 .flag{transform-box:fill-box;transform-origin:0 100%;transform:rotate(100deg);transition:transform .25s}
 .flag.up{transform:none}
 .lid{transform-box:fill-box;transform-origin:50% 100%;transition:transform .25s}
 .lid.open{transform:scaleY(-.45)}
+.inbox{visibility:hidden}.inbox.in{visibility:visible}
 .slot{position:absolute;inset:0 0 auto;overflow:hidden}   /* 差し入れ口より下は隠れる */
-.mail{position:absolute;left:0;top:0;width:calc(var(--m)*.165);opacity:0}
+.mail{position:absolute;left:0;top:0;width:calc(var(--m)*.196);opacity:0}
 #end>div:last-child{position:absolute;z-index:1;left:47vw;right:var(--g);top:50%;translate:0 -50%}
 #end a{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:clamp(44px,4.4vw,66px);font-size:15px;border-top:1px solid #14121155;text-decoration:none}
 #end .t{font-size:clamp(17px,1.5vw,22px);margin-bottom:12px}
@@ -219,8 +223,8 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
   #goods [data-pose]{height:56vw}
   .hang::before,.hang::after{width:8px;height:28px;top:-12px}
   .book{grid-template-columns:1fr;row-gap:18px}
-  .book span:nth-child(1){grid-row:1;width:92vw}
-  .book span:nth-child(2){grid-row:2;width:72vw;justify-self:end;margin-right:16px}
+  .book>span:nth-child(1){grid-row:1;width:92vw}
+  .book>span:nth-child(2){grid-row:2;width:72vw;justify-self:end;margin-right:16px}
   .book .cap{grid-column:1;padding:6px 16px 0}
   .faces{grid-template-columns:1fr 1fr}
   .faces .cap{padding-inline:16px}
@@ -307,14 +311,14 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
 <section id="goods"><h2 class="t">グッズ</h2>
   <div class="ropes">
     <div class="rope"><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q50 20 100 0"/></svg>
-      <a class="hang" href="https://booth.pm/ja/items/4459959"><img src="m/g-sticker.jpg" width="560" height="560" alt="" loading="lazy"><b class="n">MetaBoze <i class="q">ステッカー</i></b><span class="by">2023　制作 kaiware</span></a>
+      <div class="hang"><img src="m/g-sticker.jpg" width="560" height="560" alt="" loading="lazy"><a class="n" href="https://booth.pm/ja/items/4459959">MetaBoze <i class="q">ステッカー</i></a><span class="by">2023　制作 <a href="https://x.com/kaiware007">kaiware</a></span></div>
       <div data-pose="hang"></div></div>
     <div class="rope"><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q50 20 100 0"/></svg>
-      <a class="hang" href="https://booth.pm/ja/items/2969816"><img src="m/g-mandara.jpg" width="800" height="656" alt="" loading="lazy"><b class="n">Mandara Boze Tシャツ</b><span class="by">2021　制作 kaiware</span></a>
-      <a class="hang" href="https://booth.pm/ja/items/2969829"><img src="m/g-meta.jpg" width="720" height="662" alt="" loading="lazy"><b class="n">Meta Boze Tシャツ</b><span class="by">2021　制作 kaiware</span></a></div>
+      <div class="hang"><img src="m/g-mandara.jpg" width="800" height="656" alt="" loading="lazy"><a class="n" href="https://booth.pm/ja/items/2969816">Mandara Boze Tシャツ</a><span class="by">2021　制作 <a href="https://x.com/kaiware007">kaiware</a></span></div>
+      <div class="hang"><img src="m/g-meta.jpg" width="720" height="662" alt="" loading="lazy"><a class="n" href="https://booth.pm/ja/items/2969829">Meta Boze Tシャツ</a><span class="by">2021　制作 <a href="https://x.com/kaiware007">kaiware</a></span></div></div>
   </div>
-  <a class="book" href="https://x.com/hukukozy/status/1415935256251682817"><span><img style="clip-path:polygon(0.0% 0.3%,5.2% 1.7%,8.4% 4.0%,9.7% 6.6%,10.9% 6.0%,18.8% 5.5%,31.3% 5.9%,44.9% 6.7%,58.5% 6.2%,73.1% 6.7%,83.5% 6.4%,99.3% 6.4%,99.9% 87.4%,89.8% 88.1%,77.2% 89.1%,62.6% 89.8%,50.1% 90.8%,39.7% 91.5%,31.3% 92.9%,25.1% 92.6%,18.8% 93.4%,10.3% 93.6%,10.1% 95.2%,8.4% 97.8%,4.2% 99.5%,0.0% 99.8%)" src="m/g-book1.jpg" width="1400" height="846" alt="" loading="lazy"></span><span><img style="clip-path:polygon(0.1% 2.5%,15.3% 1.8%,38.2% 1.6%,62.2% 0.6%,79.6% 0.2%,99.9% 0.2%,99.7% 49.1%,98.9% 99.0%,79.6% 99.8%,62.2% 99.2%,44.7% 99.0%,26.2% 97.8%,14.2% 97.8%,0.4% 98.8%,0.1% 49.1%)" src="m/g-book2.jpg" width="1000" height="558" alt="" loading="lazy"></span><span class="cap"><b class="n">三日坊主本</b><span class="by">2021　ポエム寄稿　制作 FUKUKOZY</span></span></a>
-  <a class="faces" href="https://kaiware007.hatenablog.jp/entry/2020/07/03/000532"><img src="m/g-boze1.jpg" width="480" height="270" alt="" loading="lazy"><img src="m/g-boze2.jpg" width="480" height="270" alt="" loading="lazy"><img src="m/g-boze3.jpg" width="480" height="270" alt="" loading="lazy"><img src="m/g-boze4.jpg" width="480" height="270" alt="" loading="lazy"><img src="m/g-boze5.jpg" width="480" height="270" alt="" loading="lazy"><img src="m/g-boze6.jpg" width="480" height="270" alt="" loading="lazy"><img src="m/g-boze7.jpg" width="480" height="270" alt="" loading="lazy"><img src="m/g-boze8.jpg" width="480" height="270" alt="" loading="lazy"><span class="cap"><b class="n">Boze シェーダー　#everyday1boze</b><span class="by">2020　制作 kaiware</span></span></a>
+  <div class="book"><span><img style="clip-path:polygon(0.0% 0.3%,5.2% 1.7%,8.4% 4.0%,9.7% 6.6%,10.9% 6.0%,18.8% 5.5%,31.3% 5.9%,44.9% 6.7%,58.5% 6.2%,73.1% 6.7%,83.5% 6.4%,99.3% 6.4%,99.9% 87.4%,89.8% 88.1%,77.2% 89.1%,62.6% 89.8%,50.1% 90.8%,39.7% 91.5%,31.3% 92.9%,25.1% 92.6%,18.8% 93.4%,10.3% 93.6%,10.1% 95.2%,8.4% 97.8%,4.2% 99.5%,0.0% 99.8%)" src="m/g-book1.jpg" width="1400" height="846" alt="" loading="lazy"></span><span><img style="clip-path:polygon(0.1% 2.5%,15.3% 1.8%,38.2% 1.6%,62.2% 0.6%,79.6% 0.2%,99.9% 0.2%,99.7% 49.1%,98.9% 99.0%,79.6% 99.8%,62.2% 99.2%,44.7% 99.0%,26.2% 97.8%,14.2% 97.8%,0.4% 98.8%,0.1% 49.1%)" src="m/g-book2.jpg" width="1000" height="558" alt="" loading="lazy"></span><span class="cap"><a class="n" href="https://x.com/hukukozy/status/1415935256251682817">三日坊主本</a><span class="by">2021　ワールド、ポエム　三日坊主</span><span class="by">本の制作　<a href="https://x.com/hukukozy">FUKUKOZY</a></span></span></div>
+  <div class="faces"><img src="m/g-boze1.jpg" width="480" height="270" alt="" loading="lazy"><img src="m/g-boze2.jpg" width="480" height="270" alt="" loading="lazy"><img src="m/g-boze3.jpg" width="480" height="270" alt="" loading="lazy"><img src="m/g-boze4.jpg" width="480" height="270" alt="" loading="lazy"><img src="m/g-boze5.jpg" width="480" height="270" alt="" loading="lazy"><img src="m/g-boze6.jpg" width="480" height="270" alt="" loading="lazy"><img src="m/g-boze7.jpg" width="480" height="270" alt="" loading="lazy"><img src="m/g-boze8.jpg" width="480" height="270" alt="" loading="lazy"><span class="cap"><a class="n" href="https://kaiware007.hatenablog.jp/entry/2020/07/03/000532">Boze シェーダー　#everyday1boze</a><span class="by">2020　制作 <a href="https://x.com/kaiware007">kaiware</a></span></span></div>
 </section>
 
 <section id="raireki"><div class="head"><h2 class="t bar"><span>これまで</span></h2></div>
@@ -332,7 +336,7 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
   <div data-pose="pray" data-narrow="open"></div>
 </section>
 
-<section id="end"><svg class="post" viewBox="0 0 130 206" aria-hidden="true"><path fill="#7a4e2c" d="M53 96h14v110H53z"/><path class="flag" fill="#141211" d="M111 62V22h17v14h-12v26z"/><path fill="#e4502b" d="M8 104V50C8 24 30 6 60 6s52 18 52 44v54z"/><path fill="#b93a1a" d="M8 96h104v8H8z"/><rect fill="#3a1208" x="22" y="28" width="76" height="60" rx="4"/><g class="lid"><rect fill="#e4502b" stroke="#b93a1a" stroke-width="4" x="22" y="28" width="76" height="60" rx="4"/><rect fill="#141211" x="32" y="40" width="56" height="9" rx="3"/><circle fill="#fff" cx="60" cy="72" r="4.5"/></g></svg>
+<section id="end"><svg class="post" viewBox="0 0 130 206" aria-hidden="true"><path fill="#7a4e2c" d="M53 96h14v110H53z"/><path class="flag" fill="#141211" d="M111 62V22h17v14h-12v26z"/><path fill="#e4502b" d="M8 104V50C8 24 30 6 60 6s52 18 52 44v54z"/><path fill="#b93a1a" d="M8 96h104v8H8z"/><rect fill="#3a1208" x="22" y="28" width="76" height="60" rx="4"/><g class="inbox"><rect fill="#fff" x="27" y="39" width="67" height="43" rx="3"/><path fill="none" stroke="#b9b1a4" stroke-width="2" d="M29 41l31 22 32-22"/></g><g class="lid"><rect fill="#e4502b" stroke="#b93a1a" stroke-width="4" x="22" y="28" width="76" height="60" rx="4"/><rect fill="#141211" x="26" y="40" width="69" height="9" rx="3"/><circle fill="#fff" cx="60" cy="72" r="4.5"/></g></svg>
   <div class="slot" aria-hidden="true"><svg class="mail" viewBox="0 0 90 60"><rect fill="#fff" width="90" height="60" rx="4"/><path fill="none" stroke="#b9b1a4" stroke-width="3" stroke-linejoin="round" d="M3 4l42 32L87 4"/><circle fill="#e4502b" cx="45" cy="34" r="7"/></svg></div><div data-pose="wait"></div><div><h2 class="t">連絡先</h2>
   <a href="mailto:bmikkabouzu333@gmail.com"><span>メール</span><b>bmikkabouzu333@gmail.com</b></a>
   <a href="https://x.com/mikkabouzu777"><span>X</span><b>@mikkabouzu777</b></a>
@@ -435,6 +439,6 @@ dlg.onclose=()=>$('.pic',dlg).replaceChildren();
 $('#close').onclick=()=>dlg.close();
 }
 </script>
-<script type="module" src="bouzu.js?v=f78c52ea"></script>
+<script type="module" src="bouzu.js?v=dab1d52f"></script>
 </body>
 </html>
