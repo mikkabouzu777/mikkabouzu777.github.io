@@ -38,7 +38,7 @@ section{position:relative;overflow-x:clip}
 .q{font-style:normal}
 .v{writing-mode:vertical-rl;display:flex;flex-direction:column;gap:10px;width:max-content}
 .v .by{padding-top:.4em}
-@media(min-width:701px){.v>*{margin-left:0!important}}
+@media(min-width:701px){#web .v>*{margin-left:0!important}}
 .bar{display:flex;align-items:center;gap:.35em}
 .bar::after{content:"";flex:1;height:1.5px;background:currentColor}
 .bar small{order:1;font-size:.5em}
@@ -54,19 +54,19 @@ h2 .by{display:block;margin-top:8px;font-weight:400}
 
 /* VR */
 #vr{background:#fff;padding:clamp(28px,4vw,64px) var(--g) clamp(64px,8vw,130px)}
-.lens{position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--col);gap:calc(var(--g)*.7)}
-.lens::before{content:"";position:absolute;left:calc(var(--g)*-1);width:calc(var(--g) + 6vw);top:26%;height:27%;background:var(--sumi)}
+.lens{--w:min(58vw,(100svh - 230px)*2.02);position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--w);gap:var(--g)}
+.lens::before{content:"";position:absolute;right:calc(var(--g)*-1);width:calc(var(--g) + 6vw);top:26%;height:27%;background:var(--sumi)}
 .visor{display:block;position:relative;width:100%;height:max-content}
 .visor .out{position:relative;display:block;background:var(--sumi);clip-path:url(#goggle);aspect-ratio:2.02;padding:2.4%}
 .visor .in{display:block;height:100%;clip-path:url(#goggle)}
 .visor .in>*{transform:scale(1.05)}
-.lens .visor{max-width:calc((100svh - 160px)*2.02)}
+.lens .visor{order:1}
 #vr>.t{margin-bottom:clamp(20px,2.4vw,38px)}
 #vr>.t+.many{margin-top:0}
 .many+.t{margin-top:clamp(72px,9vw,150px)}
-.lens .v{margin-left:auto}
-#vr [data-pose]{height:min(23vw,48svh);right:calc(var(--col)*-.02);bottom:-4.6vw}
-.prize{display:flex;flex-wrap:wrap;gap:18px clamp(28px,4vw,64px);margin-top:26px;margin-right:calc(var(--col) + var(--g)*.7);font-size:15px}
+.lens .v{writing-mode:horizontal-tb;gap:6px}
+#vr [data-pose]{height:calc(var(--w)*.345);left:calc((100% - var(--w) - var(--g))*.58);bottom:0;translate:-50% 0}
+.prize{display:flex;flex-wrap:wrap;gap:18px clamp(28px,4vw,64px);margin-top:34px;font-size:15px}
 .prize a{text-decoration:none}
 .prize span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .many{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,5vw,76px) clamp(20px,3.4vw,56px);align-items:start;margin-top:clamp(64px,9vw,150px)}
@@ -201,9 +201,9 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
   #top p br{display:none}
   #vr{padding-top:36px}
   .lens{display:block}
-  .lens::before{top:27%;height:26%;right:-16px;width:auto}
+  .lens::before{top:27%;height:26%;inset-inline:-16px;width:auto}
   .lens .v,#web .v{writing-mode:horizontal-tb;gap:2px;margin:16px 0 0}
-  #vr [data-pose]{height:50vw;right:-3vw;bottom:-34vw}
+  #vr [data-pose]{height:50vw;left:auto;right:-3vw;bottom:-34vw;translate:none}
   .lens .v .by{max-width:60vw}
   .prize{margin:30vw 0 0;flex-direction:column;gap:14px}
   .many{grid-template-columns:1fr 1fr;gap:34px 26px;margin-top:56px}
@@ -466,6 +466,6 @@ dlg.onclose=()=>$('.pic',dlg).replaceChildren();
 $('#close').onclick=()=>dlg.close();
 }
 </script>
-<script type="module" src="bouzu.js?v=cf2258a3"></script>
+<script type="module" src="bouzu.js?v=5db8a263"></script>
 </body>
 </html>
