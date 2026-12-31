@@ -46,7 +46,7 @@ const POSE={
   wait:t=>{const {T,peek,away,see,joy,air,face,lean,read,glad,pray,bow}=wait(clock),k=S(clock*2.2),q=(clock*.7)%1,line=read*(q<.8?lerp(9,-9,q/.8):lerp(-9,9,(q-.8)/.2)),busy=step(1,1.5,T)*(1-step(12.3,12.8,T)),idle=1-Math.max(joy,busy),y=air-.012*glad*(1-Math.cos(clock*9));
     return{root:[0,22+46*face,0,420*y],...legs(y),waist:[6*peek+20*lean-5*see*idle-4*joy+9*bow,14*peek-16*away,-9*peek+4*away+1.8*k*idle],
     uaL:[0,-66,-40],uaR:[0,66,40],faL:[0,-50,0],faR:[0,50,0],
-    face:[3+8*peek-4*away-12*see*idle-7*joy-9*lean+11*busy*(1-lean)*(1-glad)-3*glad+8*bow,8*peek-26*away+16*see*idle-18*face+line,-3*peek+4*away+2*k*idle+5*S(clock*4.5)*glad]}}
+    face:[3+8*peek-4*away-17*see*idle-7*joy-9*lean+11*busy*(1-lean)*(1-glad)-3*glad+8*bow,8*peek-26*away+16*see*idle-18*face+line,-3*peek+4*away+2*k*idle+5*S(clock*4.5)*glad]}}
 };
 const BONE={uaL:'upper_armL',uaR:'upper_armR',faL:'forearmL',faR:'forearmR',thL:'thighL',thR:'thighR',shL:'shinL',shR:'shinR',haL:'handL',haR:'handR',ftL:'footL',ftR:'footR',w1:'spine001',w2:'spine003',face:'face'}, FLAT=[0,0,0];
 
@@ -59,14 +59,14 @@ const key=new THREE.DirectionalLight(0xffffff,2.1);key.position.set(-.6,1,1.2);s
 
 /* 居場所はページの中の座標で持つ。坊主の絵はページに貼り付くので、スクロールしても揺れない */
 const seats=[...document.querySelectorAll('[data-pose]')];
-const letter=document.querySelector('.mail'),posts=[...document.querySelectorAll('.post')],post=posts[0];let home={x:0,y:0,sx:0,sy:0};   /* 最後のページの左上と、ポストの差し入れ口 */
+const letter=document.querySelector('.mail'),bird=document.querySelector('.bird'),wing=document.querySelector('.wing'),posts=[...document.querySelectorAll('.post')],post=posts[0];let home={x:0,y:0,sx:0,sy:0};   /* 最後のページの左上と、ポストの差し入れ口 */
 let spot=[];
 function survey(){
   spot=seats.map(s=>{const r=s.getBoundingClientRect();return{x:r.left+scrollX+r.width/2,y:r.top+scrollY+r.height/2,h:r.height,p:innerWidth<=700&&s.dataset.narrow||s.dataset.pose}});
   const px=Math.round(Math.min(1200,BOX*Math.max(...spot.map(s=>s.h))/UNIT*Math.min(devicePixelRatio,2)));
   if(cv.width!==px)gl.setSize(px,px,false);
   const e=post.parentElement.getBoundingClientRect(),q=post.parentElement.querySelector('[data-pose]').getBoundingClientRect();
-  const m=q.height*.55/206,c=q.left+q.width/2-e.left+q.height*.35;home={x:e.left+scrollX,y:e.top+scrollY,w:e.width,sx:c+7*m,sy:q.bottom-e.top-174*m};letter.parentElement.style.height=home.sy+'px';
+  const m=q.height*.512/206,c=q.left+q.width/2-e.left+q.height*.36;home={x:e.left+scrollX,y:e.top+scrollY,w:e.width,sx:c+7*m,sy:q.bottom-e.top-174*m};letter.parentElement.style.height=home.sy+'px';
 }
 survey();new ResizeObserver(survey).observe(document.body);addEventListener('resize',survey);
 
@@ -248,12 +248,15 @@ function pose(a,b,w,t){
   turn.rotation.set((r[0]-360*w)*D,r[1]*D,r[2]*D);
   return r;
 }
-/* 手紙: 右から舞いこみ、差し入れ口へ落ちる。郵便受けは受け取ってはずみ、旗が上がる */
+/* 手紙: 鳥が上から運んできて、郵便受けの真上で落とす。郵便受けは受け取ってはずみ、旗が上がる */
 const flag=document.querySelector('.flag'),lid=document.querySelector('.lid');
 function send(h,near){
-  const c=clock%LOOP,u=step(HIT-1.35,HIT-.22,c),d=Math.max(0,Math.min(1,(c-HIT+.22)/.22)),f=c-HIT,b=f>0?Math.exp(-5*f)*Math.cos(17*f)*.1:0;
-  letter.style.opacity=near>.98&&u>0&&d<1?1:0;
-  letter.style.transform=`translate(${lerp(home.w+h*.3,home.sx,u).toFixed(1)}px,${(home.sy-h*(.13+.2*S(Math.PI*u)-.21*d*d+.02*S(c*13)*(1-u))).toFixed(1)}px) rotate(${((1-u)*(16+10*S(c*9))).toFixed(1)}deg) translate(-50%,-50%)`;
+  const c=clock%LOOP,go=HIT-.5,come=1-step(go-2,go-.35,c),d=Math.max(0,Math.min(1,(c-go)/.5)),off=Math.max(0,c-go-.12)**2*.9,f=c-HIT,b=f>0?Math.exp(-5*f)*Math.cos(17*f)*.1:0;
+  const on=near>.98&&c>go-2,flap=S(c*(off?30:24)),x=home.sx+h*(.17*come+.2*off),y=home.sy-h*(.5+.6*come+off-.012*flap),turn=1-2*step(go+.05,go+.3,c);
+  bird.style.opacity=on&&off<1?1:0;bird.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%) scaleX(${turn.toFixed(3)}) rotate(${(6*come+14*Math.min(1,off*4)).toFixed(1)}deg)`;
+  wing.style.transform=`rotate(${(8-34*flap).toFixed(1)}deg) scaleY(${(.86+.14*flap).toFixed(3)})`;
+  letter.style.opacity=on&&d<1?1:0;
+  letter.style.transform=`translate(${lerp(d?home.sx:x,home.sx,d).toFixed(1)}px,${(d?lerp(home.sy-h*.37,home.sy+h*.08,d*d):y+h*.13).toFixed(1)}px) rotate(${(5*S(c*5)*(1-d)).toFixed(1)}deg) translate(-50%,-50%)`;
   for(const p of posts)p.style.transform=b?`scale(${(1+b*.6).toFixed(3)},${(1-b).toFixed(3)})`:'';flag.classList.toggle('up',near>.98&&f>0&&f<1.6);const reachIn=near>.98&&f>1.5&&f<3;lid.classList.toggle('open',reachIn);posts[1].classList.toggle('over',reachIn)}
 let since=0;
 let way=null,last=0;                                 /* way: 何番目の居場所にいるか（1.5 なら 1 と 2 のあいだ） */
