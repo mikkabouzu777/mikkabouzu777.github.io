@@ -24,7 +24,7 @@ const POSE={
     uaL:[0,-14,-56],uaR:[0,14,56],faL:[0,-30,0],faR:[0,30,0],
     thL:[-82,-8,0],thR:[-82,8,0],shL:[62+16*S(t*2),0,0],shR:[62-16*S(t*2),0,0],face:[14+3*S(t*.9),16*S(t*.45),0]}),
   point:t=>({root:[0,26,0,0],
-    uaL:[0,-14,16+9*S(t*1.8)],uaR:[0,20,60],faL:[0,0,6],faR:[0,60,0],
+    uaL:[0,-14,8+7*S(t*1.8)],uaR:[0,20,60],faL:[0,0,6],faR:[0,60,0],haL:[-90,28,0],grip:1,
     thL:[0,0,5],thR:[0,0,-5],shL:[0,0,0],shR:[0,0,0],face:[0,14+6*S(t*.9),5*S(t*1.8)]}),
   /* 合掌して読経する */
   pray:t=>({root:[3+2*S(t*1.6),30,0,0],
@@ -38,10 +38,10 @@ const POSE={
   hang:t=>{const a=7*S(t*1.7);return{root:[0,16,a,300*(1-Math.cos(a*D)),300*S(a*D)],
     uaL:[0,0,-62-a],uaR:[0,0,62-a],faL:[0,0,-6-a],faR:[0,0,6-a],
     thL:[5*S(t*1.7-.8),0,4-a*.7],thR:[-5*S(t*1.7-.8),0,-4-a*.7],shL:[8,0,0],shR:[4,0,0],face:[6,10*S(t*.5),-a*.25]}},
-  /* ばちで文字をたたく。三回で飽きて、うとうとする */
-  tap:t=>{const {arm,hit,doze}=beat(clock);return{root:[5*doze+2*S(clock*2)*doze,30-6*arm,3*arm-5*hit,0],
-    uaL:[0,-20*(1-doze),lerp(4+58*arm-24*hit,-52,doze)],uaR:[0,14,54-16*arm],faL:[0,-14*(1-doze),lerp(8+26*arm,0,doze)],faR:[0,24,0],
-    thL:[0,0,4],thR:[0,0,-4],shL:[0,0,0],shR:[0,0,0],face:[lerp(4-8*arm+6*hit,20+4*S(clock*2),doze),lerp(8,0,doze),lerp(-4*arm,9,doze)]}}
+  /* 跳び上がって、手のひらで文字をたたく。三回で飽きて、うとうとする */
+  tap:t=>{const {arm,hit,doze}=beat(clock);return{root:[5*doze+2*S(clock*2)*doze+4*hit,24-8*arm,5*arm-7*hit,62*arm],
+    uaL:[0,0,lerp(2+52*arm-20*hit,-58,doze)],uaR:[0,0,lerp(48-60*arm,56,doze)],faL:[0,0,lerp(4+14*arm-6*hit,0,doze)],faR:[0,0,-10*arm],haL:[0,0,lerp(20*arm-16*hit,0,doze)],
+    thL:[-22*arm,0,4],thR:[14*arm,0,-4],shL:[34*arm,0,0],shR:[30*arm,0,0],face:[lerp(2-8*arm+7*hit,20+4*S(clock*2),doze),lerp(6,0,doze),lerp(-4*arm,9,doze)]}}
 };
 const BONE={uaL:'upper_armL',uaR:'upper_armR',faL:'forearmL',faR:'forearmR',thL:'thighL',thR:'thighR',shL:'shinL',shR:'shinR',haL:'handL',haR:'handR',face:'face'}, FLAT=[0,0,0];
 
@@ -61,7 +61,7 @@ function survey(){
   spot=seats.map(s=>{const r=s.getBoundingClientRect();return{x:r.left+scrollX+r.width/2,y:r.top+scrollY+r.height/2,h:r.height,p:innerWidth<=700&&s.dataset.narrow||s.dataset.pose}});
   const px=Math.round(Math.min(1200,BOX*Math.max(...spot.map(s=>s.h))/UNIT*Math.min(devicePixelRatio,2)));
   if(cv.width!==px)gl.setSize(px,px,false);
-  /* たたく字は、ばちの届く所。ほかの字は、そこから遠いほど遅れてはねる */
+  /* たたく字は、手の届く所。ほかの字は、そこから遠いほど遅れてはねる */
   const at=e=>[e.offsetLeft+e.offsetWidth/2,e.offsetTop+e.offsetHeight/2],[x,y]=at(blocks[innerWidth<=700?9:6].e),f=innerWidth<=700?80:150;
   for(const b of blocks){const [u,v]=at(b.e);b.d=Math.hypot(u-x,v-y)/f}
 }
@@ -101,13 +101,13 @@ const goggles=new THREE.Group();
  for(const [y,w] of [[.056,.15],[0,.125],[-.056,.18]]){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,.024),ink);m.position.y=y;san.add(m)}
  goggles.add(a,f,san)}
 carry('face',goggles,[0,1.07,-.0]);
-const arrow=new THREE.Group();
-{const s=new THREE.Shape([[0,0],[0,-.62],[.14,-.49],[.24,-.71],[.33,-.67],[.235,-.455],[.43,-.44]].map(p=>new THREE.Vector2(...p)));
- const a=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:.05,bevelEnabled:false}),toon(0xffffff));
- const e=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:.03,bevelEnabled:true,bevelSize:.028,bevelThickness:.002,bevelSegments:1}),toon(0x141414));e.position.z=.005;
- const n=new THREE.Group(),k=-62*D,s9=.88;n.add(a,e);n.rotation.z=k;n.scale.setScalar(s9);   /* (.255,-.62) が握る所 */
- n.position.set(.04-s9*(.255*Math.cos(k)+.62*S(k)),-s9*(.255*S(k)-.62*Math.cos(k)),-.075);arrow.add(n);arrow.userData.n=n}
-carry('handL',arrow,[.44,.62,0]);
+const FIST=1.45, arrow=new THREE.Group();   /* 手首をひねって握るので、寝かせて付けておく */
+{const s=new THREE.Shape([[0,0],[0,-.62],[.165,-.5],[.293,-.83],[.335,-.814],[.207,-.484],[.43,-.44]].map(p=>new THREE.Vector2(...p)));
+ const a=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:.026,bevelEnabled:false}),toon(0xffffff));
+ const e=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:.016,bevelEnabled:true,bevelSize:.017,bevelThickness:.002,bevelSegments:1}),toon(0x141414));e.position.z=.003;
+ const n=new THREE.Group(),k=-21*D,z=.88/FIST;n.add(a,e);n.rotation.z=k;n.scale.setScalar(z);   /* 軸の (.29,-.76) を握る */
+ n.position.set(-z*(.29*Math.cos(k)+.76*S(k)),-z*(.29*S(k)-.76*Math.cos(k)),-.009);arrow.add(n);arrow.rotation.x=90*D;arrow.userData.n=n}
+carry('handL',arrow,[.47,.607,.032]);
 const lamp=new THREE.Group();
 for(const s of [1,-1]){const l=new THREE.Mesh(new THREE.CapsuleGeometry(.024,.34,4,10),new THREE.MeshBasicMaterial({color:0xffc64a}));l.rotation.z=90*D;l.position.x=.16*s;
   carry(s>0?'handL':'handR',l,[.45*s,.62,.02]);(lamp.userData.l??=[]).push(l)}
@@ -115,11 +115,6 @@ for(const s of [1,-1]){const l=new THREE.Mesh(new THREE.CapsuleGeometry(.024,.34
 const peg=new THREE.Group();
 for(const s of [1,-1]){const m=new THREE.Mesh(box(.012,.12,.05,.004),toon(0xe4502b));m.position.set(.062*s,0,-.025);peg.add(m)}
 carry('face',peg,[0,1.44,0]);
-
-const bachi=new THREE.Group();
-{const s=new THREE.Mesh(new THREE.CapsuleGeometry(.017,.4,4,10),toon(0x8a5a34)),h=new THREE.Mesh(new THREE.SphereGeometry(.082,24,16),toon(0xe4502b));
- s.rotation.z=90*D;s.position.x=.2;h.position.x=.42;h.scale.set(1.25,1,1);bachi.add(s,h);bachi.rotation.z=12*D}
-carry('handL',bachi,[.44,.62,.02]);
 
 let face;model.traverse(o=>{if(o.isMesh&&o.morphTargetInfluences)face=o});
 
@@ -138,7 +133,7 @@ const shell=d=>{const u=(Math.atan2(d.x,d.z)/Math.PI/2+.5)*NU-.5+NU,v=Math.min(N
 /* 当たりを見る点: [骨か物, 位置, 太さ] */
 const arms=['L','R'].map(s=>{const k=s==='L'?1:-1,fa=bind('forearm'+s),ha=bind('hand'+s),at=(o,x,y,z,r)=>[o.b,V(k*x,y,z).applyMatrix4(o.m),r];
   return{up:bones['ua'+s].b,own:[at(fa,.31,.62,.02,.05),at(fa,.37,.62,.025,.045),at(ha,.43,.62,.03,.035),at(ha,.5,.622,.03,.035),at(ha,.57,.616,.035,.02)],
-    held:s==='L'?[[arrow,[[0,0],[0,-.31],[0,-.62],[.14,-.49],[.215,-.55]].map(q=>[arrow.userData.n,V(...q,.02),.05])],[bachi,[[bachi,V(.42,0,0),.1],[bachi,V(.22,0,0),.03]]],[lamp.userData.l[0],[-.19,0,.19].map(y=>[lamp.userData.l[0],V(0,y,0),.03])]]
+    held:s==='L'?[[arrow,[[0,0],[0,-.31],[0,-.62],[.165,-.5]].map(q=>[arrow.userData.n,V(...q,.02),.05])],[lamp.userData.l[0],[-.19,0,.19].map(y=>[lamp.userData.l[0],V(0,y,0),.03])]]
       :[[lamp.userData.l[1],[-.19,0,.19].map(y=>[lamp.userData.l[1],V(0,y,0),.03])]]}});
 const toHead=new THREE.Matrix4(), out=new THREE.Matrix4(), PQ=new THREE.Quaternion(), RQ=new THREE.Quaternion(), pw=V(), ph=V(), hitP=V(), hitN=V(), piv=V(), ax=V();
 function clear(){
@@ -158,6 +153,10 @@ const blink=t=>{const d=t-next;if(d<0)return 0;if(d>.3){next=t+(Math.random()<.2
   return d<.08?step(0,.08,d):d<.12?1:1-step(.12,.3,d)};
 const MOUTH={fall:t=>[4,1],vr:t=>[2,.5+.5*S(t*.9)],live:t=>[0,Math.abs(S(t*4.2))],sit:t=>[1,.3],point:t=>[0,.5+.5*S(t*3)],pray:t=>[S(t*1.1)>0?0:4,.3+.7*Math.abs(S(t*5.2))],open:t=>[1,.6],hang:t=>[1,.6],tap:t=>{const {hit,doze}=beat(clock);return doze>.5?[1,1]:[0,hit]}};
 
+/* 左手の指。grip で握る */
+const fingers=[];
+for(const [n,...a] of [['f_index',-72,-45,-68],['f_middle',-72,-45,-68],['f_ring',-72,-45,-68],['f_pinky',-72,-45,-68],['thumb',-72,15,40]])a.forEach((z,i)=>{
+  const b=model.getObjectByName(`${n}0${i+1}L`);fingers.push({b,rest:b.quaternion.clone(),up:inv.clone().multiply(b.parent.getWorldQuaternion(new THREE.Quaternion())),z})});
 const E=new THREE.Euler(), Q=new THREE.Quaternion(), U=new THREE.Quaternion();
 function pose(a,b,w,t){
   const A=POSE[a](t),B=POSE[b](t);
@@ -166,6 +165,8 @@ function pose(a,b,w,t){
     Q.setFromEuler(E.set(lerp(p[0],q[0],w)*D,lerp(p[1],q[1],w)*D,lerp(p[2],q[2],w)*D));
     U.copy(o.up).invert();o.b.quaternion.copy(U).multiply(Q).multiply(o.up).multiply(o.rest);
   }
+  const g=lerp(A.grip||0,B.grip||0,w);bones.haL.b.scale.setScalar(lerp(1,FIST,g));   /* 握りこぶしは少し大きく見せる */
+  for(const o of fingers){Q.setFromEuler(E.set(0,0,o.z*g*D));U.copy(o.up).invert();o.b.quaternion.copy(U).multiply(Q).multiply(o.up).multiply(o.rest)}
   const r=[0,1,2,3,4].map(i=>lerp(A.root[i]||0,B.root[i]||0,w));
   turn.rotation.set((r[0]-360*w)*D,r[1]*D,r[2]*D);
   return r;
@@ -194,7 +195,7 @@ function draw(ms){
   const r=pose(pa,pb,w,t);place.position.set(r[4]*UNIT/600,r[3]*UNIT/600,0);place.scale.setScalar(UNIT/TALL);
   const on=n=>Math.max(.0001,(pa===n?1-w:0)+(pb===n?w:0));
   /* ゴーグルは、宙返りで背中がこちらを向いた時に掛け替える */
-  goggles.visible=(w<.5?pa:pb)==='vr';arrow.scale.setScalar(on('point'));peg.scale.setScalar(on('hang'));bachi.scale.setScalar(on('tap'));lamp.userData.l.forEach(l=>l.scale.setScalar(on('live')));
+  goggles.visible=(w<.5?pa:pb)==='vr';arrow.scale.setScalar(on('point'));peg.scale.setScalar(on('hang'));lamp.userData.l.forEach(l=>l.scale.setScalar(on('live')));
   const f=face.morphTargetInfluences;f.fill(0);for(const [n,k] of [[pa,1-w],[pb,w]]){const [i,v]=MOUTH[n](t);f[i]+=v*k}
   f[shut]=Math.max(still?0:blink(t),near*step(.3,.9,beat(clock).doze));
   clear();gl.render(scene,cam);
