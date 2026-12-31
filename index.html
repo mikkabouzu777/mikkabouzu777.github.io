@@ -161,6 +161,8 @@ img[src$="bfes2.jpg"]{object-position:50% 12%}
 .post{position:absolute;height:calc(var(--m)*.6);left:calc(var(--x) + var(--m)*.5);transform-origin:46% 100%;overflow:visible}
 .flag{transform-box:fill-box;transform-origin:0 100%;transform:rotate(100deg);transition:transform .25s}
 .flag.up{transform:none}
+.lid{transform-box:fill-box;transform-origin:50% 100%;transition:transform .25s}
+.lid.open{transform:scaleY(-.45)}
 .slot{position:absolute;inset:0 0 auto;overflow:hidden}   /* 差し入れ口より下は隠れる */
 .mail{position:absolute;left:0;top:0;width:calc(var(--m)*.165);opacity:0}
 #end>div:last-child{position:absolute;z-index:1;left:47vw;right:var(--g);top:50%;translate:0 -50%}
@@ -330,7 +332,7 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
   <div data-pose="pray" data-narrow="open"></div>
 </section>
 
-<section id="end"><svg class="post" viewBox="0 0 130 206" aria-hidden="true"><path fill="#7a4e2c" d="M53 96h14v110H53z"/><path class="flag" fill="#141211" d="M111 62V22h17v14h-12v26z"/><path fill="#e4502b" d="M8 104V50C8 24 30 6 60 6s52 18 52 44v54z"/><path fill="#b93a1a" d="M8 96h104v8H8z"/><rect fill="#141211" x="28" y="37" width="64" height="9" rx="3"/><rect fill="#fff" x="22" y="58" width="76" height="26" rx="3"/><text x="60" y="77" text-anchor="middle" font-size="16" font-weight="500" fill="#141211">三日坊主</text></svg>
+<section id="end"><svg class="post" viewBox="0 0 130 206" aria-hidden="true"><path fill="#7a4e2c" d="M53 96h14v110H53z"/><path class="flag" fill="#141211" d="M111 62V22h17v14h-12v26z"/><path fill="#e4502b" d="M8 104V50C8 24 30 6 60 6s52 18 52 44v54z"/><path fill="#b93a1a" d="M8 96h104v8H8z"/><rect fill="#3a1208" x="22" y="28" width="76" height="60" rx="4"/><g class="lid"><rect fill="#e4502b" stroke="#b93a1a" stroke-width="4" x="22" y="28" width="76" height="60" rx="4"/><rect fill="#141211" x="32" y="40" width="56" height="9" rx="3"/><circle fill="#fff" cx="60" cy="72" r="4.5"/></g></svg>
   <div class="slot" aria-hidden="true"><svg class="mail" viewBox="0 0 90 60"><rect fill="#fff" width="90" height="60" rx="4"/><path fill="none" stroke="#b9b1a4" stroke-width="3" stroke-linejoin="round" d="M3 4l42 32L87 4"/><circle fill="#e4502b" cx="45" cy="34" r="7"/></svg></div><div data-pose="wait"></div><div><h2 class="t">連絡先</h2>
   <a href="mailto:bmikkabouzu333@gmail.com"><span>メール</span><b>bmikkabouzu333@gmail.com</b></a>
   <a href="https://x.com/mikkabouzu777"><span>X</span><b>@mikkabouzu777</b></a>
@@ -433,6 +435,6 @@ dlg.onclose=()=>$('.pic',dlg).replaceChildren();
 $('#close').onclick=()=>dlg.close();
 }
 </script>
-<script type="module" src="bouzu.js?v=4004e942"></script>
+<script type="module" src="bouzu.js?v=f78c52ea"></script>
 </body>
 </html>
