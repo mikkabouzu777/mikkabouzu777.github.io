@@ -191,7 +191,7 @@ img[src$="bfes2.jpg"]{object-position:50% 12%}
 .post{position:absolute;height:calc(var(--m)*.512);left:calc(var(--x) + var(--m)*.36);transform-origin:54% 100%;overflow:visible}
 .flag{transform-box:fill-box;transform-origin:0 100%;transform:rotate(100deg);transition:transform .25s}
 .flag.up{transform:none}
-.wall{z-index:6}   /* 郵便受けの手前の壁。坊主の手は、この向こうへ入る */
+.wall.over{z-index:6}   /* 郵便受けの手前の壁。手を入れる間だけ、坊主の手前に出る */
 .lid{transform-box:fill-box;transform-origin:50% 100%;transition:transform .25s}
 .lid.open{transform:scaleY(-.5)}
 .slot{position:absolute;inset:0 0 auto;overflow:hidden}   /* 差し入れ口より下は隠れる */
@@ -199,6 +199,7 @@ img[src$="bfes2.jpg"]{object-position:50% 12%}
 #end>div:last-child{position:absolute;z-index:1;left:47vw;right:var(--g);top:50%;translate:0 -50%}
 #end a{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:clamp(44px,4.4vw,66px);font-size:15px;border-top:1px solid #14121155;text-decoration:none}
 #end .t{font-size:clamp(17px,1.5vw,22px);margin-bottom:12px}
+#end a+.t{margin-top:clamp(14px,2.2vw,34px)}
 #end b{font-weight:500;font-size:clamp(16px,1.35vw,20px);font-feature-settings:normal;font-kerning:none}
 #end a:hover b{text-decoration:underline;text-underline-offset:5px}
 
@@ -356,7 +357,7 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
     <button data-post="CHl5Y_RHoeo" data-year="2020"><img src="m/art-CHl5Y_RHoeo.jpg" width="1024" height="1024" alt="崩れた塔が並ぶ白黒の景色" loading="lazy" decoding="async" draggable="false"></button>
     <button data-post="CCPY2ykni2X" data-year="2020"><img src="m/art-CCPY2ykni2X.jpg" width="1024" height="1024" alt="逆さの街に浮かぶ立方体" loading="lazy" decoding="async" draggable="false"></button>
     <button data-post="CByOeU0Hk9g" data-year="2020"><img src="m/art-CByOeU0Hk9g.jpg" width="1024" height="1024" alt="坊主の頭と、根のような体" loading="lazy" decoding="async" draggable="false"></button>
-  </div><button class="roll" aria-label="次の絵へ"><svg viewBox="0 0 12 20"><path d="M2 1l8 9-8 9"/></svg></button><div data-pose="open"></div></div>
+  </div><button class="roll" aria-label="次の絵へ"><svg viewBox="0 0 12 20"><path d="M2 1l8 9-8 9"/></svg></button><div data-pose="look"></div></div>
   <a class="n more" href="https://www.instagram.com/mikkabouzu777">Instagram でもっと見る</a>
 </section>
 
@@ -385,13 +386,14 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
     <div class="year"><h3 class="t">2019</h3><ul><li><div><b><a href="https://styly.cc/ja/awards_end/vrtotheart-winners-announcement/">VR to the ART　1st prize『kotonoki』、<i>3rd prize『life』</i></a></b><small>制作</small></div></li><li><div><b>Virtual YouTuber 終了</b></div></li></ul></div>
     <div class="year"><h3 class="t">2018</h3><ul><li><div><b>Virtual YouTuber 開始</b></div></li><li><div><b>三日坊主、誕生</b></div></li></ul></div>
   </div>
-  <div data-pose="pray" data-narrow="open"></div>
+  <div data-pose="pray" data-narrow="look"></div>
 </section>
 
 <section id="end"><svg class="post" viewBox="0 0 150 206" aria-hidden="true"><path fill="#7a4e2c" d="M74 100h14v106H74z"/><path fill="#b93a1a" d="M16 104V56c0-15 8-26 18-26s18 11 18 26v48z"/><path fill="#3a1208" d="M20 101V57c0-13 6-22 14-22s14 9 14 22v44z"/><path class="lid" fill="#e4502b" stroke="#b93a1a" stroke-width="3" d="M18 102V56c0-14 7-24 16-24s16 10 16 24v46z"/></svg>
   <svg class="post wall" viewBox="0 0 150 206" aria-hidden="true"><path class="flag" fill="#141211" d="M104 74V34h18v14h-13v26z"/><path fill="#e4502b" d="M34 30h78c12 0 20 11 20 26v48H52V56c0-15-8-26-18-26z"/><path fill="#b93a1a" d="M52 97h80v7H52z"/><rect fill="#141211" x="46" y="29" width="72" height="6" rx="3"/></svg>
   <div class="slot" aria-hidden="true"><svg class="mail" viewBox="0 0 90 60"><rect fill="#fff" width="90" height="60" rx="4"/><path fill="none" stroke="#b9b1a4" stroke-width="3" stroke-linejoin="round" d="M3 4l42 32L87 4"/><circle fill="#e4502b" cx="45" cy="34" r="7"/></svg></div><div data-pose="wait"></div><div><h2 class="t">連絡先</h2>
   <a href="mailto:bmikkabouzu333@gmail.com"><span>メール</span><b>bmikkabouzu333@gmail.com</b></a>
+  <h2 class="t">各種 SNS</h2>
   <a href="https://x.com/mikkabouzu777"><span>X</span><b>@mikkabouzu777</b></a>
   <a href="https://www.instagram.com/mikkabouzu777"><span>Instagram</span><b>@mikkabouzu777</b></a></div></section>
 
@@ -505,6 +507,6 @@ dlg.onclose=()=>$('.pic',dlg).replaceChildren();
 $('#close').onclick=()=>dlg.close();
 }
 </script>
-<script type="module" src="bouzu.js?v=9743eff2"></script>
+<script type="module" src="bouzu.js?v=5d183951"></script>
 </body>
 </html>
