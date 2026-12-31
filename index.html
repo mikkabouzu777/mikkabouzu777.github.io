@@ -155,7 +155,8 @@ img[src$="bfes2.jpg"]{object-position:50% 12%}
 /* 終わり */
 #end{--s:min(60svh,44vw);background:var(--kesa);height:100svh;min-height:540px;overflow:clip}
 #end::after{content:"";position:absolute;inset:54% 0 0;background:var(--sumi)}
-#end .say{position:absolute;right:var(--g);top:clamp(28px,4vw,64px);writing-mode:vertical-rl;white-space:nowrap;font-size:min(4.6vw,6.2svh);line-height:1.2}
+#end .say{position:absolute;inset-inline:var(--g);top:clamp(28px,4vw,64px);font-size:min(4.6vw,7svh);line-height:1.25}
+#end .say i{display:inline-block}
 #end [data-pose]{height:var(--s);left:36%;bottom:calc(46% - var(--s)*.25);translate:-50% 0}
 #end>div:last-child{position:absolute;z-index:1;right:var(--g);bottom:calc(var(--g)*.6);width:min(420px,100vw - var(--g)*2);color:#fff}
 #end .t{margin-bottom:10px}
@@ -224,7 +225,7 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
   .year b{font-size:16px}
   #raireki [data-pose]{height:46vw;left:auto;right:8vw;top:44px}
   #end{--s:72vw}
-  #end .say{font-size:min(10vw,4.4svh);top:24px}
+  #end .say{font-size:min(12vw,6svh);top:28px}
   #end [data-pose]{left:50%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#live g.p{animation:none}}
@@ -328,7 +329,7 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
   <div data-pose="pray" data-narrow="open"></div>
 </section>
 
-<section id="end"><p class="n say">永遠の三日目を</p><div data-pose="sleep"></div><div><h2 class="t">連絡先</h2>
+<section id="end"><p class="n say">みんなみんな<i class="q">信じて疑おう</i></p><div data-pose="sleep"></div><div><h2 class="t">連絡先</h2>
   <a href="mailto:bmikkabouzu333@gmail.com"><span>メール</span><b>bmikkabouzu333@gmail.com</b></a>
   <a href="https://x.com/mikkabouzu777"><span>X</span><b>@mikkabouzu777</b></a>
   <a href="https://www.instagram.com/mikkabouzu777"><span>Instagram</span><b>@mikkabouzu777</b></a>
