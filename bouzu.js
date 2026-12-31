@@ -4,10 +4,10 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 const D=Math.PI/180, still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const S=Math.sin, lerp=(a,b,t)=>a+(b-a)*t, step=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 
-/* 手紙を出す: 入れようとしては引っこめ、三度目に入れて、手を合わせる。一回りの秒と、手を離す時 */
-const LOOP=8.6, GO=4.2;let clock=0;
-function mail(c){c%=LOOP;const hump=(a,b)=>step(a,a+.45,c)*(1-step(b-.35,b,c));
-  return{hold:step(.1,.6,c)*(1-step(GO,GO+.5,c)),dip:.6*hump(1,1.95)+.72*hump(2.2,3.2)+step(3.5,4.1,c),pray:step(GO+.35,GO+.95,c)*(1-step(GO+3,GO+3.7,c))}}
+/* 手紙を待つ: 郵便受けをのぞき、よそを見て、そわそわしていると一通届いて喜ぶ。一回りの秒と、届く時 */
+const LOOP=10, HIT=7.2;let clock=0;
+function wait(c){c%=LOOP;const on=(a,b)=>step(a,a+.5,c)*(1-step(b-.5,b,c)),joy=step(HIT+.05,HIT+.3,c)*(1-step(HIT+1.7,HIT+2.2,c));
+  return{peek:on(.9,3.1),away:on(3.5,5.3),see:on(5.7,HIT+.4),joy,hop:joy*Math.abs(S((c-HIT-.05)*Math.PI/.55))}}
 /* 姿勢: 骨は度（x 左右の軸、y 縦の軸、z 前後の軸）、root は体ごと */
 const POSE={
   fall:t=>({root:[-18+8*S(t*.9),-24+10*S(t*.7),16*S(t*.55)-14,10*S(t*1.1)],
@@ -34,10 +34,10 @@ const POSE={
   hang:t=>{const a=7*S(t*1.7);return{root:[0,16,a,300*(1-Math.cos(a*D)),300*S(a*D)],
     uaL:[0,0,-62-a],uaR:[0,0,62-a],faL:[0,0,-6-a],faR:[0,0,6-a],
     thL:[5*S(t*1.7-.8),0,4-a*.7],thR:[-5*S(t*1.7-.8),0,-4-a*.7],shL:[8,0,0],shR:[4,0,0],face:[6,10*S(t*.5),-a*.25]}},
-  /* ポストに手紙を入れる */
-  send:t=>{const {hold,dip,pray}=mail(clock),m=(a,b)=>a.map((v,i)=>lerp(v,b[i],pray)),up=hold*(1-Math.min(1,dip));return{root:[2*hold*dip+(4+2*S(t*1.6))*pray,lerp(30,16,pray),-3*hold*dip,0],
-    uaL:m([0,0,lerp(-52,lerp(-13,34,1-Math.min(1,dip)),hold)],[0,-98,-26]),uaR:m([0,0,54],[0,98,26]),faL:m([0,0,4*up],[0,-62,4]),faR:m([0,0,0],[0,62,-4]),haL:m([0,0,-8*hold*dip],[0,24,96]),haR:m([0,0,0],[0,-24,-96]),
-    thL:[0,0,4],thR:[0,0,-4],shL:[0,0,0],shR:[0,0,0],face:[lerp(4+7*hold*dip,14+3*S(t*1.6),pray),lerp(8,0,pray),lerp(5*up*S(t*2.1),0,pray)]}}
+  /* 郵便受けの横で手紙を待つ */
+  wait:t=>{const {peek,away,see,joy,hop}=wait(clock),idle=1-joy,k=S(clock*2.6);return{root:[5*peek-3*see,24+14*peek-16*away-8*joy,(1.6*k)*idle-10*peek+3*away,56*hop],
+    uaL:[0,lerp(-72,0,joy),lerp(-50+2*k,30+18*hop,joy)],uaR:[0,lerp(72,0,joy),lerp(50-2*k,-30-18*hop,joy)],faL:[0,lerp(-74,0,joy),lerp(0,16,joy)],faR:[0,lerp(74,0,joy),lerp(0,-16,joy)],
+    thL:[-26*hop,0,4],thR:[-14*hop,0,-4],shL:[40*hop,0,0],shR:[30*hop,0,0],face:[3+12*peek-4*away-13*see*idle-6*joy,16*peek-30*away+12*see*idle,-7*peek+5*away+3*k*idle]}}
 };
 const BONE={uaL:'upper_armL',uaR:'upper_armR',faL:'forearmL',faR:'forearmR',thL:'thighL',thR:'thighR',shL:'shinL',shR:'shinR',haL:'handL',haR:'handR',face:'face'}, FLAT=[0,0,0];
 
@@ -57,7 +57,7 @@ function survey(){
   const px=Math.round(Math.min(1200,BOX*Math.max(...spot.map(s=>s.h))/UNIT*Math.min(devicePixelRatio,2)));
   if(cv.width!==px)gl.setSize(px,px,false);
   const e=post.parentElement.getBoundingClientRect(),q=post.parentElement.querySelector('[data-pose]').getBoundingClientRect();
-  home={x:e.left+scrollX,y:e.top+scrollY,sx:q.left+q.width/2-e.left+q.height*.455,sy:q.bottom-e.top-q.height*.6*(206-78)/206};letter.parentElement.style.height=home.sy+'px';
+  home={x:e.left+scrollX,y:e.top+scrollY,w:e.width,sx:q.left+q.width/2-e.left+q.height*(.5-.6*5/206),sy:q.bottom-e.top-q.height*.6*(206-43)/206};letter.parentElement.style.height=home.sy+'px';
 }
 survey();new ResizeObserver(survey).observe(document.body);addEventListener('resize',survey);
 
@@ -138,7 +138,7 @@ const shut=face.morphTargetDictionary.close;
 let next=2;
 const blink=t=>{const d=t-next;if(d<0)return 0;if(d>.3){next=t+(Math.random()<.2?.12:2+Math.random()*4);return 0}
   return d<.08?step(0,.08,d):d<.12?1:1-step(.12,.3,d)};
-const MOUTH={fall:t=>[4,1],vr:t=>[2,.5+.5*S(t*.9)],live:t=>[0,Math.abs(S(t*4.2))],sit:t=>[1,.3],pray:t=>[S(t*1.1)>0?0:4,.3+.7*Math.abs(S(t*5.2))],open:t=>[1,.6],hang:t=>[1,.6],send:t=>{const {pray}=mail(clock);return pray>.5?[S(t*1.1)>0?0:4,.2+.4*Math.abs(S(t*4))]:[1,.4]}};
+const MOUTH={fall:t=>[4,1],vr:t=>[2,.5+.5*S(t*.9)],live:t=>[0,Math.abs(S(t*4.2))],sit:t=>[1,.3],pray:t=>[S(t*1.1)>0?0:4,.3+.7*Math.abs(S(t*5.2))],open:t=>[1,.6],hang:t=>[1,.6],wait:t=>{const {joy,see}=wait(clock);return joy>.3?[0,.6+.4*Math.abs(S(t*9))]:see>.5?[4,.8]:[1,.4]}};
 
 const E=new THREE.Euler(), Q=new THREE.Quaternion(), U=new THREE.Quaternion();
 function pose(a,b,w,t){
@@ -152,15 +152,13 @@ function pose(a,b,w,t){
   turn.rotation.set((r[0]-360*w)*D,r[1]*D,r[2]*D);
   return r;
 }
-/* 手紙: 手を離すまでは指先に付き、離すと差し入れ口へ落ちる。ポストは受け取って少しはずむ */
-const pinch=bind('handL'), grip=V(.54,.612,.03).applyMatrix4(pinch.m), tip=V();let from=[0,0];
-function send(k,x,y,h,near){
-  const c=clock%LOOP,{dip}=mail(clock),u=h*.7,f=Math.max(0,c-GO);tip.copy(grip).applyMatrix4(pinch.b.matrixWorld);
-  if(c<GO){const s=cam.position.z/(cam.position.z-tip.z)*k,near=Math.min(1,.45+dip*.55);from=[lerp(x+tip.x*s-home.x+u*.1,home.sx,near),y-tip.y*s-home.y]}
-  const a=(1-Math.min(1,dip))*(-7+5*S(clock*2.1)),z=still?1:step(.15,.55,c),b=f>.12?Math.exp(-6*(f-.12))*Math.cos(18*(f-.12))*.09:0;
-  letter.style.opacity=near>.98&&f<.6?1:0;
-  letter.style.transform=`translate(${from[0].toFixed(1)}px,${(from[1]+u*(f*.5+f*f*3)).toFixed(1)}px) rotate(${a.toFixed(1)}deg) scale(${z.toFixed(3)}) translate(-50%,-50%)`;
-  post.style.transform=b?`scale(${(1+b*.6).toFixed(3)},${(1-b).toFixed(3)})`:''}
+/* 手紙: 右から舞いこみ、差し入れ口へ落ちる。郵便受けは受け取ってはずみ、旗が上がる */
+const flag=document.querySelector('.flag');
+function send(h,near){
+  const c=clock%LOOP,u=step(HIT-1.35,HIT-.22,c),d=Math.max(0,Math.min(1,(c-HIT+.22)/.22)),f=c-HIT,b=f>0?Math.exp(-5*f)*Math.cos(17*f)*.1:0;
+  letter.style.opacity=near>.98&&u>0&&d<1?1:0;
+  letter.style.transform=`translate(${lerp(home.w+h*.3,home.sx,u).toFixed(1)}px,${(home.sy-h*(.13+.2*S(Math.PI*u)-.21*d*d+.02*S(c*13)*(1-u))).toFixed(1)}px) rotate(${((1-u)*(16+10*S(c*9))).toFixed(1)}deg) translate(-50%,-50%)`;
+  post.style.transform=b?`scale(${(1+b*.6).toFixed(3)},${(1-b).toFixed(3)})`:'';flag.classList.toggle('up',near>.98&&f>0&&f<LOOP-HIT-.4)}
 let since=0;
 let way=null,last=0;                                 /* way: 何番目の居場所にいるか（1.5 なら 1 と 2 のあいだ） */
 function draw(ms){
@@ -174,14 +172,14 @@ function draw(ms){
   const h=lerp(a.h,b.h,w)*(1-(innerWidth<700?.5:.3)*S(Math.PI*w)),k=h/UNIT,x=lerp(a.x,b.x,w),y=lerp(a.y,b.y,w);
   cv.style.transform=`translate3d(${x-BOX*k/2}px,${y-BOX*k/2}px,0) scale(${k})`;
   if(y+BOX*k/2<scrollY-200||y-BOX*k/2>scrollY+innerHeight+200)return;
-  const near=(pa==='send'?1-w:0)+(pb==='send'?w:0);since=near<.98?t:since;clock=t-since;
+  const near=(pa==='wait'?1-w:0)+(pb==='wait'?w:0);since=near<.98?t:since;clock=t-since;
   const r=pose(pa,pb,w,t);place.position.set(r[4]*UNIT/600,r[3]*UNIT/600,0);place.scale.setScalar(UNIT/TALL);
   const on=n=>Math.max(.0001,(pa===n?1-w:0)+(pb===n?w:0));
   /* ゴーグルは、宙返りで背中がこちらを向いた時に掛け替える */
   goggles.visible=(w<.5?pa:pb)==='vr';peg.scale.setScalar(on('hang'));lamp.userData.l.forEach(l=>l.scale.setScalar(on('live')));
   const f=face.morphTargetInfluences;f.fill(0);for(const [n,k] of [[pa,1-w],[pb,w]]){const [i,v]=MOUTH[n](t);f[i]+=v*k}
-  f[shut]=still?0:Math.max(blink(t),near*step(.4,.9,mail(clock).pray));
-  clear();send(k,x,y,h,near);gl.render(scene,cam);
+  f[shut]=still?0:blink(t);
+  clear();send(h,near);gl.render(scene,cam);
 }
 
 cv.classList.add('on');

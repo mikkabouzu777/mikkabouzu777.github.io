@@ -158,9 +158,11 @@ img[src$="bfes2.jpg"]{object-position:50% 12%}
 /* 終わり */
 #end{--m:min(27vw,62svh);background:var(--kesa);height:calc(var(--m) + clamp(70px,7vw,120px));overflow:clip}
 #end [data-pose],.post{--x:20vw;--low:clamp(20px,2.4vw,40px);height:var(--m);left:var(--x);translate:-50% 0;bottom:var(--low)}
-.post{position:absolute;height:calc(var(--m)*.6);left:calc(var(--x) + var(--m)*.455);transform-origin:50% 100%}
+.post{position:absolute;height:calc(var(--m)*.6);left:calc(var(--x) + var(--m)*.5);transform-origin:46% 100%;overflow:visible}
+.flag{transform-box:fill-box;transform-origin:0 100%;transform:rotate(100deg);transition:transform .25s}
+.flag.up{transform:none}
 .slot{position:absolute;inset:0 0 auto;overflow:hidden}   /* 差し入れ口より下は隠れる */
-.mail{position:absolute;left:0;top:0;width:calc(var(--m)*.2);opacity:0}
+.mail{position:absolute;left:0;top:0;width:calc(var(--m)*.165);opacity:0}
 #end>div:last-child{position:absolute;z-index:1;left:47vw;right:var(--g);top:50%;translate:0 -50%}
 #end a{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:clamp(44px,4.4vw,66px);font-size:15px;border-top:1px solid #14121155;text-decoration:none}
 #end .t{font-size:clamp(17px,1.5vw,22px);margin-bottom:12px}
@@ -230,7 +232,7 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
   #end .t{margin-bottom:8px}
   #end a{min-height:44px}
   #end b{font-size:16px}
-  #end [data-pose],.post{--x:38vw;bottom:auto;top:20px}
+  #end [data-pose],.post{--x:36vw;bottom:auto;top:20px}
   .post{top:calc(20px + var(--m)*.4)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#live g.p{animation:none}#top i{display:none}}
@@ -328,8 +330,8 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
   <div data-pose="pray" data-narrow="open"></div>
 </section>
 
-<section id="end"><svg class="post" viewBox="0 0 108 206" aria-hidden="true"><path fill="#b93a1a" d="M10 192h88v14H10z"/><path fill="#e4502b" d="M17 58h74v136H17z"/><path fill="#e4502b" d="M54 4C24 4 6 24 4 50c0 5 2 8 7 8h86c5 0 7-3 7-8C102 24 84 4 54 4z"/><path fill="#b93a1a" d="M17 58h74v7H17z"/><rect fill="#141211" x="24" y="72" width="60" height="11" rx="3"/><rect fill="#fff" x="33" y="100" width="42" height="44" rx="3"/><path fill="none" stroke="#e4502b" stroke-width="5" d="M42 110h24M42 119h24M54 119v18"/></svg>
-  <div class="slot" aria-hidden="true"><svg class="mail" viewBox="0 0 90 60"><rect fill="#fff" width="90" height="60" rx="4"/><path fill="none" stroke="#b9b1a4" stroke-width="3" stroke-linejoin="round" d="M3 4l42 32L87 4"/><circle fill="#e4502b" cx="45" cy="34" r="7"/></svg></div><div data-pose="send"></div><div><h2 class="t">連絡先</h2>
+<section id="end"><svg class="post" viewBox="0 0 130 206" aria-hidden="true"><path fill="#7a4e2c" d="M53 96h14v110H53z"/><path class="flag" fill="#141211" d="M111 62V22h17v14h-12v26z"/><path fill="#e4502b" d="M8 104V50C8 24 30 6 60 6s52 18 52 44v54z"/><path fill="#b93a1a" d="M8 96h104v8H8z"/><rect fill="#141211" x="28" y="37" width="64" height="9" rx="3"/><rect fill="#fff" x="22" y="58" width="76" height="26" rx="3"/><text x="60" y="77" text-anchor="middle" font-size="16" font-weight="500" fill="#141211">三日坊主</text></svg>
+  <div class="slot" aria-hidden="true"><svg class="mail" viewBox="0 0 90 60"><rect fill="#fff" width="90" height="60" rx="4"/><path fill="none" stroke="#b9b1a4" stroke-width="3" stroke-linejoin="round" d="M3 4l42 32L87 4"/><circle fill="#e4502b" cx="45" cy="34" r="7"/></svg></div><div data-pose="wait"></div><div><h2 class="t">連絡先</h2>
   <a href="mailto:bmikkabouzu333@gmail.com"><span>メール</span><b>bmikkabouzu333@gmail.com</b></a>
   <a href="https://x.com/mikkabouzu777"><span>X</span><b>@mikkabouzu777</b></a>
   <a href="https://www.instagram.com/mikkabouzu777"><span>Instagram</span><b>@mikkabouzu777</b></a></div></section>
@@ -431,6 +433,6 @@ dlg.onclose=()=>$('.pic',dlg).replaceChildren();
 $('#close').onclick=()=>dlg.close();
 }
 </script>
-<script type="module" src="bouzu.js?v=68a82984"></script>
+<script type="module" src="bouzu.js?v=4004e942"></script>
 </body>
 </html>
