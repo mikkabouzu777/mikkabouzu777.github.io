@@ -92,8 +92,8 @@ h2 .by{display:block;margin-top:8px;font-weight:400}
 #live g.p{animation:hop .75s ease-in-out infinite}
 
 /* ライブの仕事は、半券の形 */
-#tickets{color:var(--sumi);display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(26px,3.4vw,54px) clamp(22px,3vw,48px);padding:clamp(56px,8vw,130px) var(--g) clamp(72px,9vw,150px)}
-#tickets button{position:relative;width:min(26.5vw,440px);background:#fff;overflow:hidden;display:flex;flex-direction:column}
+#tickets{color:var(--sumi);display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(26px,3.4vw,54px) clamp(22px,3vw,48px);padding:clamp(56px,8vw,130px) max(16vw,50vw - 540px) clamp(72px,9vw,150px)}
+#tickets button{position:relative;width:min(29vw,480px);background:#fff;overflow:hidden;display:flex;flex-direction:column}
 #tickets .pic{display:block;aspect-ratio:16/9;overflow:hidden}
 img[src$="bfes2.jpg"]{object-position:50% 12%}
 .many img[src$="nakayoku.jpg"]{object-position:50% 14%}
@@ -325,6 +325,7 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
 </section>
 
 <section id="live"><h2 class="hide">ライブの仕事</h2><div id="tickets">
+  <button data-id="onbto"><span class="pic"></span><span class="stub"><span><span class="n"></span><span class="by" data-by="onbto"></span></span><b class="t">2026</b></span></button>
   <button data-id="bfes2"><span class="pic"></span><span class="stub"><span><span class="n"></span><span class="by" data-by="bfes2"></span></span><b class="t">2025</b></span></button>
   <button data-id="bfes"><span class="pic"></span><span class="stub"><span><span class="n"></span><span class="by" data-by="bfes"></span></span><b class="t">2025</b></span></button>
   <button data-id="tomeruna"><span class="pic"></span><span class="stub"><span><span class="n"></span><span class="by" data-by="tomeruna"></span></span><b class="t">2020</b></span></button>
@@ -415,8 +416,9 @@ const W={
  endpoint:['end point',2020,'ワールド制作'],
  katawaredoki:['katawaredoki',2019,'ワールド制作',{href:VRC+'wrld_fdbf4725-3dc2-4fff-b085-c7161c97dad7',go:'VRChat でひらく'}],
  kotonoki:['kotonoki',2018,'ワールド制作',{img:1,href:VRC+'wrld_2a8b2421-d162-4e04-bd77-e721f3397edc',go:'VRChat でひらく'}],
+ onbto:['On B徒-\u2060無',2026,'主催',{img:1}],
  bfes2:['Mikkabouzu Festival 2025 Summer Edition -\u2060半信半疑-',2025,'主催',{img:1,href:YT+'d6XynzpP2_s',go:'YouTube で見る'}],
- bfes:['Mikkabouzu Festival 2025 -半信半疑-',2025,'主催',{img:1,href:YT+'kjqlKn4JySg',go:'YouTube で見る'}],
+ bfes:['Mikkabouzu Festival 2025 -\u2060半信半疑-',2025,'主催',{img:1,href:YT+'kjqlKn4JySg',go:'YouTube で見る'}],
  ciel:['CIEL 1st VIRTUAL LIVE「空想劇-神椿市伍番街-」',2024,'一部空間制作、演出',{img:1}],
  nakayoku:['Nakayoku Connect',2022,'一部モデリング',{img:1}],
  toriena:['TORIENA VR特化ライブ',2022,'ディレクション',{img:1}],
