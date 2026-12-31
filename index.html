@@ -16,7 +16,9 @@
 html{scroll-behavior:smooth}
 body{position:relative;margin:0;font:400 16px/1.5 "Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-feature-settings:"palt";color-scheme:light;background:var(--kesa);color:var(--sumi);overflow-x:clip}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:start}
-a{color:inherit;text-underline-offset:4px}
+a{color:inherit}
+/* 下線は、g や p の足より下を切れずに通す */
+a,.prize span,dialog .x{text-underline-offset:.32em;text-decoration-skip-ink:none}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
 h1,h2,p{margin:0;font-weight:inherit}
 .hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -78,7 +80,7 @@ h2 .by{display:block;margin-top:8px;font-weight:400}
 #vr [data-pose]{height:min(var(--w)*.345,var(--w)*.495 - 88px);left:calc(var(--c)*.56);bottom:0;translate:-50% 0}
 .prize{display:flex;flex-wrap:wrap;gap:18px clamp(28px,4vw,64px);margin-top:34px;font-size:15px}
 .prize a{text-decoration:none}
-.prize span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.prize span{text-decoration:underline;text-decoration-thickness:1px}
 .many{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,5vw,76px) clamp(20px,3.4vw,56px);align-items:start;margin-top:clamp(64px,9vw,150px)}
 .many .visor::before{content:"";position:absolute;left:-5%;right:-5%;top:27%;height:24%;background:var(--sumi)}
 .many .n{margin-top:12px}
@@ -138,7 +140,7 @@ img[src$="bfes2.jpg"]{object-position:50% 12%}
 .roll+.paper+.roll svg{left:auto;right:calc(var(--w)/2);translate:50% -50%}
 .roll:disabled{cursor:default}
 .roll:disabled svg{display:none}
-#art .more{display:block;width:max-content;margin:clamp(26px,2.6vw,42px) 0 0 21vw}
+#art .more{display:block;width:max-content;padding-bottom:.1em;border-bottom:1.5px solid;text-decoration:none;margin:clamp(26px,2.6vw,42px) 0 0 21vw}
 #art [data-pose]{height:min(24vw,58svh);right:calc(100% + .4vw);bottom:-14px}
 
 /* グッズは物干しの紐に掛ける */
@@ -147,8 +149,8 @@ img[src$="bfes2.jpg"]{object-position:50% 12%}
 #goods>.t small{font-size:.5em;margin-left:.35em}
 #goods .n{text-decoration:none;display:block}
 #goods .n::after{content:"";position:absolute;inset:0}   /* 写真も題名も、同じ所へ飛ぶ */
-#goods .by a{position:relative;z-index:1;text-underline-offset:3px;padding-block:8px}
-#goods .n:hover{text-decoration:underline;text-underline-offset:5px}
+#goods .by a{position:relative;z-index:1;padding-block:8px}
+#goods .n:hover{text-decoration:underline}
 #goods img{display:block;width:100%;height:auto}
 .ropes{--d:clamp(26px,3.6vw,56px);display:grid;grid-template-columns:1fr 1fr;padding-inline:var(--g);margin-top:clamp(20px,2.4vw,40px)}
 .rope{position:relative;display:grid;grid-template-columns:1fr 1fr;padding-top:calc(var(--d)*.75)}
@@ -161,8 +163,9 @@ img[src$="bfes2.jpg"]{object-position:50% 12%}
 .hang::before,.hang::after{content:"";position:absolute;z-index:1;top:-15px;left:43%;width:10px;height:36px;margin-left:-5px;border-radius:2px;background:var(--shu)}
 .hang::after{left:57%}
 .hang .n{margin-top:12px}
+.hang .n,.hang .by{display:block;margin-left:0;text-align:center}   /* 題名は、吊るした品物の真下 */
 #goods [data-pose]{position:relative;justify-self:center;height:min(25vw,52svh)}
-.book{position:relative;display:grid;grid-template-columns:58vw 34vw;column-gap:3vw;align-items:end;margin-top:clamp(56px,7vw,120px)}
+.book{position:relative;display:grid;grid-template-columns:58vw 34vw;column-gap:3vw;align-items:end;margin-top:clamp(84px,9.6vw,165px)}
 .book>span:not(.cap){grid-row:1;filter:drop-shadow(0 .5vw .7vw rgba(20,18,17,.38))}
 .book>span:nth-child(2){rotate:-3deg}
 .book .cap{grid-column:2;padding-top:calc(22px + 3vw)}   /* 傾いた写真の影の外まで離す */
@@ -212,7 +215,7 @@ dialog .pic>*{object-fit:contain;background:#000}
 dialog .line{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline;padding:14px var(--g) 20px}
 dialog .t{font-size:clamp(22px,2.5vw,38px)}
 dialog p{color:#b5b5b5}
-dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decoration:underline;text-underline-offset:5px}
+dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decoration:underline}
 
 
 @media(max-width:700px){
