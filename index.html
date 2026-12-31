@@ -82,6 +82,7 @@ h2 .by{display:block;margin-top:8px;font-weight:400}
 .many{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,5vw,76px) clamp(20px,3.4vw,56px);align-items:start;margin-top:clamp(64px,9vw,150px)}
 .many .visor::before{content:"";position:absolute;left:-5%;right:-5%;top:27%;height:24%;background:var(--sumi)}
 .many .n{margin-top:12px}
+@media(min-width:701px){.prize+.many{grid-template-columns:1fr 1fr}.many .visor::before{inset-inline:calc(clamp(20px,3.4vw,56px)*-.4)}}   /* 仕事は 2 つずつ。ベルトは隣に触れない長さ */
 
 /* ライブ */
 #live{background:var(--yami);overflow:clip;padding-bottom:13vw}
