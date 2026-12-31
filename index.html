@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>三日坊主</title>
+<meta name="description" content="三日坊主のポートフォリオ。VR 空間制作、VR 演出、モデリング、VJ。ソーシャルライフキャラクター。">
+<link rel="canonical" href="https://mikkabouzu777.github.io/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://mikkabouzu777.github.io/"><meta property="og:title" content="三日坊主"><meta property="og:description" content="三日坊主のポートフォリオ。VR 空間制作、VR 演出、モデリング、VJ。ソーシャルライフキャラクター。"><meta property="og:image" content="https://mikkabouzu777.github.io/m/og.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@mikkabouzu777">
+<link rel="icon" href="m/icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@800&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{--kesa:#f6a51c;--shu:#e4502b;--sumi:#141211;--hada:#f1cd9c;--yami:#1d1210;--g:clamp(16px,3.2vw,52px);--col:clamp(104px,12.5vw,190px)}
+html{scroll-behavior:smooth}
+body{position:relative;margin:0;font:500 16px/1.5 "Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-feature-settings:"palt";color-scheme:light;background:var(--kesa);color:var(--sumi);overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:start}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+h1,h2,p{margin:0;font-weight:inherit}
+.hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+video,.pic img,.pic canvas{display:block;width:100%;height:100%;object-fit:cover;background:#222}
+section{position:relative;overflow-x:clip}
+#air{position:absolute;inset:0;overflow:clip;z-index:3;pointer-events:none}
+#bouzu{position:absolute;left:0;top:0;width:800px;height:800px;transform-origin:0 0;will-change:transform;opacity:0;transition:opacity .4s}
+#bouzu.on{opacity:1}
+[data-pose]{position:absolute;aspect-ratio:.8;pointer-events:none}
+
+/* 題名。大きい題は縦書き、並ぶ作品は横書き */
+.t,.n{font-family:"Kaisei Tokumin","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:800}
+.t{font-size:clamp(34px,4.3vw,66px);line-height:1.12;letter-spacing:.02em}
+.n{display:block;font-size:clamp(17px,1.6vw,23px);line-height:1.35;word-break:auto-phrase}
+.by{font-size:14px;line-height:1.5;word-break:auto-phrase}
+.v{writing-mode:vertical-rl;display:flex;flex-direction:column;gap:10px;width:max-content}
+.v .by{padding-top:.4em}
+h2 .by{display:block;margin-top:8px;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:500;letter-spacing:0}
+
+/* 表紙 */
+#top{--s:min(43.5svh,25vw);height:100svh;min-height:540px;overflow:clip}
+#top header{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:14px var(--g);font-weight:700}
+#top header a{display:inline-block;padding-block:10px;margin-left:22px}
+#top h1{position:absolute;right:calc(var(--g) - .04em);bottom:calc(var(--g)*.8);display:grid;grid-template-columns:repeat(2,1fr);font-size:var(--s);line-height:.97}
+#top [data-pose]{height:min(80svh,48vw);left:calc((100vw - var(--s)*2)*.5);top:51%;translate:-50% -50%}
+#top p{position:absolute;left:var(--g);bottom:var(--g);white-space:nowrap}
+
+/* VR */
+#vr{background:#fff;padding:clamp(28px,4vw,64px) var(--g) clamp(64px,8vw,130px)}
+.lens{position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--col);gap:calc(var(--g)*.7)}
+.lens::before{content:"";position:absolute;left:calc(var(--g)*-1);width:calc(var(--g) + 6vw);top:26%;height:27%;background:var(--sumi)}
+.visor{display:block;position:relative;width:100%;height:max-content}
+.visor .out{position:relative;display:block;background:var(--sumi);clip-path:url(#goggle);aspect-ratio:2.02;padding:2.4%}
+.visor .in{display:block;height:100%;clip-path:url(#goggle)}
+.visor .in>*{transform:scale(1.05)}
+.lens .visor{max-width:calc((100svh - 160px)*2.02)}
+#vr>.t{margin-bottom:clamp(20px,2.4vw,38px)}
+#vr>.t+.many{margin-top:0}
+.many+.t{margin-top:clamp(72px,9vw,150px)}
+.lens .v{margin-left:auto}
+#vr [data-pose]{height:min(23vw,48svh);right:calc(var(--col)*-.02);bottom:-4.6vw}
+.prize{display:flex;flex-wrap:wrap;gap:18px clamp(28px,4vw,64px);margin-top:26px;margin-right:calc(var(--col) + var(--g)*.7);font-size:15px}
+.prize a{text-decoration-thickness:1px}
+.prize .n{font-weight:800}
+.many{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,5vw,76px) clamp(20px,3.4vw,56px);align-items:start;margin-top:clamp(64px,9vw,150px)}
+.many .visor::before{content:"";position:absolute;left:-5%;right:-5%;top:27%;height:24%;background:var(--sumi)}
+.many .n{margin-top:12px}
+
+/* ライブ */
+#live{background:var(--yami);overflow:clip;padding-bottom:13vw}
+#live svg{position:absolute;left:0;bottom:-1px;width:100%;height:auto;overflow:visible;pointer-events:none}
+#live [data-pose]{height:19vw;right:1.5vw;bottom:-1vw}
+@keyframes hop{50%{transform:translateY(-9px)}}
+#live g.p{animation:hop .75s ease-in-out infinite}
+
+/* ライブの仕事は、半券の形 */
+#tickets{color:var(--sumi);display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(26px,3.4vw,54px) clamp(22px,3vw,48px);padding:clamp(56px,8vw,130px) var(--g) clamp(72px,9vw,150px)}
+#tickets button{position:relative;width:min(26.5vw,440px);background:#fff;overflow:hidden;display:flex;flex-direction:column}
+#tickets .pic{display:block;aspect-ratio:16/9;overflow:hidden}
+img[src$="bfes2.jpg"]{object-position:50% 12%}
+#tickets .stub{position:relative;flex:1;display:flex;justify-content:space-between;gap:14px;padding:18px 18px 16px;border-top:3px dashed var(--yami)}
+#tickets .stub::before,#tickets .stub::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--yami)}
+#tickets .stub::before{left:-12px}#tickets .stub::after{right:-12px}
+#tickets .stub>span{flex:1 1 0}
+#tickets .t{flex:none;align-self:end;letter-spacing:0;font-size:clamp(26px,2.5vw,38px);line-height:1}
+#tickets .by{display:block;margin-top:4px}
+
+/* 映像 */
+#film{background:var(--hada);height:max(100svh,58vw);min-height:560px;overflow:clip}
+#film>.t{position:absolute;right:var(--g);top:clamp(24px,3.4vw,54px);text-align:right}
+#film .sit{position:absolute;left:-4vw;right:-4vw;bottom:clamp(40px,7vw,110px);rotate:-3.2deg}
+.strip{display:flex;gap:14px;padding:40px calc(4vw + var(--g)) 36px;background:var(--sumi);color:var(--kesa);position:relative}
+.strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:18px;background:repeating-linear-gradient(90deg,var(--hada) 0 24px,transparent 24px 48px)}
+.strip::before{top:11px}.strip::after{bottom:11px}
+.strip button{flex:1 1 0}
+.strip .pic{display:block;aspect-ratio:3/2;overflow:hidden}
+.strip .n{padding:7px 2px 0;font-size:clamp(16px,1.4vw,21px)}
+.strip .by{display:block;padding:2px 2px 3px}
+#film [data-pose]{height:min(23vw,42svh);left:17vw;bottom:calc(100% - 4.4vw)}
+
+/* ブラウザ */
+#web{--w:min(65vw,calc((100svh - 150px)*1.7));background:var(--kesa);height:100svh;min-height:540px;overflow:clip}
+#web .v{position:absolute;left:var(--g);top:clamp(28px,4vw,64px)}
+.win{position:absolute;right:var(--g);top:50%;translate:0 -50%;display:block;width:var(--w);background:#fff;color:var(--sumi);border:3px solid var(--sumi)}
+.win .top{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:3px solid var(--sumi);font-size:14px}
+.win i{width:13px;height:13px;border:2.5px solid var(--sumi);border-radius:50%;flex:none}
+.win .url{margin-left:8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.win .pic{display:block;aspect-ratio:16/9}
+#web [data-pose]{height:min(31vw,62svh);right:calc(var(--w) + var(--g) - 4vw);bottom:2svh}
+
+/* グッズは物干しの紐に掛ける */
+#goods{background:#fff;padding-top:clamp(28px,4vw,64px)}
+#goods>.t{padding-left:var(--g)}
+#goods a{text-decoration:none;display:block}
+#goods a:hover .n{text-decoration:underline;text-underline-offset:5px}
+#goods img{display:block;width:100%;height:auto}
+.ropes{--d:clamp(26px,3.6vw,56px);display:grid;grid-template-columns:1fr 1fr;padding-inline:var(--g);margin-top:clamp(20px,2.4vw,40px)}
+.rope{position:relative;display:grid;grid-template-columns:1fr 1fr;padding-top:calc(var(--d)*.75)}
+.rope svg{position:absolute;left:calc(var(--g)*-1);top:0;width:calc(100% + var(--g));height:var(--d);overflow:visible}
+.rope+.rope svg{left:0}
+.rope path{fill:none;stroke:var(--sumi);stroke-width:4;vector-effect:non-scaling-stroke}
+@media(min-width:701px){.rope+.rope::before{content:"";position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:var(--sumi)}}
+.hang{position:relative;width:86%}
+#goods .hang img{aspect-ratio:800/656;object-fit:contain;object-position:50% 0;mix-blend-mode:multiply}
+.hang::before,.hang::after{content:"";position:absolute;z-index:1;top:-15px;left:43%;width:10px;height:36px;margin-left:-5px;border-radius:2px;background:var(--shu)}
+.hang::after{left:57%}
+.hang .n{margin-top:12px}
+#goods [data-pose]{position:relative;justify-self:center;height:min(25vw,52svh)}
+.book{position:relative;display:grid!important;grid-template-columns:58vw 34vw;column-gap:3vw;align-items:end;margin-top:clamp(56px,7vw,120px)}
+.book span:not(.cap,.by){grid-row:1;filter:drop-shadow(0 .5vw .7vw rgba(20,18,17,.38))}
+.book span:nth-child(2){rotate:-3deg}
+.book .cap{grid-column:2;padding-top:20px}
+.faces{display:grid!important;grid-template-columns:repeat(4,1fr);margin-top:clamp(56px,7vw,120px)}
+.faces .cap{grid-column:1/-1;padding:16px var(--g) clamp(48px,6vw,96px)}
+
+/* 来歴 */
+#raireki{background:var(--shu);color:#fff;padding:clamp(48px,6vw,96px) var(--g) clamp(64px,8vw,130px);display:grid;grid-template-columns:calc(var(--col)*1.3) minmax(0,1fr);gap:calc(var(--g)*.6)}
+.year{display:grid;grid-template-columns:clamp(96px,10vw,150px) minmax(0,1fr);gap:20px;padding:26px clamp(18px,2.4vw,36px);background:#fff;color:var(--sumi)}
+.year:nth-child(even){background:#efeeeb}
+.year h3{margin:0;font-size:clamp(30px,3vw,46px);line-height:1.15;font-feature-settings:normal}
+.year ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:20px 28px}
+.year li{display:flex;gap:16px;align-items:flex-start;justify-content:space-between}
+.year li>div{flex:1 1 0}
+.year img{display:block;flex:none;width:112px;height:63px;object-fit:cover}
+.year b{display:block;font-weight:700;font-size:17px;line-height:1.45;word-break:auto-phrase}
+.year small{display:block;word-break:auto-phrase;margin-top:2px;font-size:14px;color:#5b5653}
+#raireki [data-pose]{height:min(21vw,44svh);left:calc(var(--g)*.35);top:clamp(130px,26svh,240px)}
+
+/* 終わり */
+#end{--s:min(60svh,44vw);background:var(--kesa);height:100svh;min-height:540px;overflow:clip}
+#end::after{content:"";position:absolute;inset:54% 0 0;background:var(--sumi)}
+#end .say{position:absolute;right:var(--g);top:clamp(28px,4vw,64px);writing-mode:vertical-rl;font-size:clamp(17px,1.7vw,25px);line-height:1.9}
+#end [data-pose]{height:var(--s);left:36%;bottom:calc(46% - var(--s)*.25);translate:-50% 0}
+#end>div:last-child{position:absolute;z-index:1;right:var(--g);bottom:calc(var(--g)*.6);width:min(420px,100vw - var(--g)*2);color:#fff}
+#end .t{margin-bottom:10px}
+#end a{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:44px;border-top:1px solid #4a4643;text-decoration:none}
+#end b{font-weight:700;font-size:17px;font-feature-settings:normal;font-kerning:none}
+#end a:hover b{text-decoration:underline;text-underline-offset:5px}
+
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#000;color:#fff}
+dialog .col{height:100%;display:flex;flex-direction:column}
+dialog .pic{flex:1;min-height:0}
+dialog .pic>*{object-fit:contain;background:#000}
+dialog .line{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline;padding:14px var(--g) 20px}
+dialog .t{font-size:clamp(22px,2.5vw,38px)}
+dialog p{color:#b5b5b5}
+dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decoration:underline;text-underline-offset:5px}
+
+
+@media(max-width:700px){
+  .t{font-size:clamp(30px,9vw,44px)}
+  .n{font-size:17px}
+  #top{--s:46vw}
+  #top h1{right:4vw;bottom:22px}
+  #top [data-pose]{height:88vw;left:58%;top:calc((100svh - 92vw)*.5 + 6px)}
+  #top p{left:16px;top:58px;bottom:auto;font-size:13px}
+  #top p span{display:block}
+  #top p br{display:none}
+  #vr{padding-top:36px}
+  .lens{display:block}
+  .lens::before{top:27%;height:26%;right:-16px;width:auto}
+  .lens .v,#web .v{writing-mode:horizontal-tb;gap:2px;margin:16px 0 0}
+  #vr [data-pose]{height:50vw;right:-3vw;bottom:-34vw}
+  .lens .v .by{max-width:60vw}
+  .prize{margin:30vw 0 0;flex-direction:column;gap:14px}
+  .many{grid-template-columns:1fr 1fr;gap:34px 26px;margin-top:56px}
+  #tickets{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;padding:48px 20px 64px;gap:20px}
+  #tickets::-webkit-scrollbar{display:none}
+  #tickets button{flex:none;width:76vw;scroll-snap-align:center}
+  #live{padding-bottom:56vw}
+  #live svg{width:220%;left:-60%}
+  #live [data-pose]{height:54vw;right:2vw;bottom:-2vw}
+  #film{height:auto;min-height:0;padding:58vw 0 56px}
+  #film .sit{position:relative;left:auto;right:auto;bottom:auto;width:86vw;margin:0 auto;rotate:-2deg}
+  .strip{flex-direction:column;gap:6px;padding:14px 40px}
+  .strip::before,.strip::after{width:18px;height:auto;top:0;bottom:0;background:repeating-linear-gradient(0deg,var(--hada) 0 20px,transparent 20px 40px)}
+  .strip::before{left:11px;right:auto}.strip::after{right:11px;left:auto}
+  .strip .pic{aspect-ratio:16/9}
+  #film [data-pose]{height:48vw;left:6vw;bottom:calc(100% - 7vw)}
+  #web{--w:calc(100vw - 32px)}
+  #web .v{top:auto;bottom:max(28px,5svh);left:16px}
+  .win{top:auto;bottom:calc(max(28px,5svh) + 104px);translate:none}
+  .win .pic{aspect-ratio:1}
+  #web [data-pose]{height:62vw;right:auto;left:6vw;bottom:calc(max(28px,5svh) + 104px + 100vw + 6px)}
+  .ropes{grid-template-columns:1fr;row-gap:44px}
+  .rope svg,.rope+.rope svg{left:calc(var(--g)*-1);width:calc(100% + var(--g)*2)}
+  #goods [data-pose]{height:56vw}
+  .hang::before,.hang::after{width:8px;height:28px;top:-12px}
+  .book{grid-template-columns:1fr;row-gap:18px}
+  .book span:nth-child(1){grid-row:1;width:92vw}
+  .book span:nth-child(2){grid-row:2;width:72vw;justify-self:end;margin-right:16px}
+  .book .cap{grid-column:1;padding:6px 16px 0}
+  .faces{grid-template-columns:1fr 1fr}
+  .faces .cap{padding-inline:16px}
+  #raireki{display:block;padding:44px 0 72px}
+  .head{padding:0 16px;height:46vw}
+  .year{grid-template-columns:1fr;gap:12px;padding:22px 16px}
+  .year img{width:92px;height:52px}
+  .year b{font-size:16px}
+  #raireki [data-pose]{height:46vw;left:auto;right:8vw;top:20px}
+  #end{--s:72vw}
+  #end .say{font-size:16px;top:20px}
+  #end [data-pose]{left:50%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#live g.p{animation:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <clipPath id="goggle" clipPathUnits="objectBoundingBox"><path d="M.11 0H.89C.97 0 1 .1 1 .26V.68C1 .9 .95 1 .86 1H.67C.6 1 .58 .8 .5 .8C.42 .8 .4 1 .33 1H.14C.05 1 0 .9 0 .68V.26C0 .1 .03 0 .11 0Z"/></clipPath>
+  <symbol id="fan" viewBox="0 0 100 150" overflow="visible"><path d="M50 0C29 0 21 17 21 37C21 50 5 55 5 74C5 90 20 97 34 99C14 104 2 120 0 160H100C98 120 86 104 66 99C80 97 95 90 95 74C95 55 79 50 79 37C79 17 71 0 50 0Z"/></symbol>
+</defs></svg>
+<div id="air" aria-hidden="true"><canvas id="bouzu"></canvas></div>
+
+<section id="top">
+  <header><span>mikkabouzu</span><a href="#end">連絡先</a></header>
+  <h1 class="t" aria-label="三日坊主"><span>三</span><span>日</span><span>坊</span><span>主</span></h1>
+  <p><span>VR 空間制作　</span><span>VR 演出　</span><span>モデリング　</span><span>VJ</span><br><span>ソーシャルライフ</span><span>キャラクター</span></p>
+  <div data-pose="fall"></div>
+</section>
+
+<section id="vr"><h2 class="t">企業制作</h2>
+  <div class="lens">
+    <button class="visor" data-id="yorutouge"><span class="out"><span class="in pic"></span></span></button>
+    <div class="v"><span class="t" data-for="yorutouge"></span><span class="by" data-by="yorutouge"></span></div>
+    <div data-pose="vr"></div>
+  </div>
+  <div class="prize">
+    <a href="https://www.labiennale.org/en/cinema/2025/venice-immersive"><b class="n">ヴェネチア国際映画祭 2025</b>Venice Immersive「Best of Worlds」選出</a>
+    <a href="https://newimages-hub.com/en/the-laureates-of-the-8th-edition/"><b class="n">NewImages Festival 2025</b>特別賞「Trippy Mention」</a>
+    <a href="https://advancedimagingsociety.jp/award/award2024.html"><b class="n">ルミエール・ジャパン・アワード 2024</b>VR 部門　優秀作品賞</a>
+  </div>
+  <div class="many">
+    <button data-id="ciel"><span class="visor"><span class="out"><span class="in pic"></span></span></span><span class="n"></span><span class="by" data-by="ciel"></span></button>
+    <button data-id="toriena"><span class="visor"><span class="out"><span class="in pic"></span></span></span><span class="n"></span><span class="by" data-by="toriena"></span></button>
+    <button data-id="vraa"><span class="visor"><span class="out"><span class="in pic"></span></span></span><span class="n"></span><span class="by" data-by="vraa"></span></button>
+  </div>
+  <h2 class="t">個人制作</h2>
+  <div class="many">
+    <button data-id="stair54"><span class="visor"><span class="out"><span class="in pic"></span></span></span><span class="n"></span><span class="by" data-by="stair54"></span></button>
+    <button data-id="sparkle"><span class="visor"><span class="out"><span class="in pic"></span></span></span><span class="n"></span><span class="by" data-by="sparkle"></span></button>
+    <button data-id="altersound"><span class="visor"><span class="out"><span class="in pic"></span></span></span><span class="n"></span><span class="by" data-by="altersound"></span></button>
+    <button data-id="cocoon05"><span class="visor"><span class="out"><span class="in pic"></span></span></span><span class="n"></span><span class="by" data-by="cocoon05"></span></button>
+    <button data-id="inorganic"><span class="visor"><span class="out"><span class="in pic"></span></span></span><span class="n"></span><span class="by" data-by="inorganic"></span></button>
+    <button data-id="strangecave"><span class="visor"><span class="out"><span class="in pic"></span></span></span><span class="n"></span><span class="by" data-by="strangecave"></span></button>
+    <button data-id="endpoint"><span class="visor"><span class="out"><span class="in pic"></span></span></span><span class="n"></span><span class="by" data-by="endpoint"></span></button>
+    <button data-id="kotonoki"><span class="visor"><span class="out"><span class="in pic"></span></span></span><span class="n"></span><span class="by" data-by="kotonoki"></span></button>
+  </div>
+</section>
+
+<section id="live"><h2 class="hide">ライブの仕事</h2><div id="tickets">
+  <button data-id="bfes2"><span class="pic"></span><span class="stub"><span><span class="n"></span><span class="by" data-by="bfes2"></span></span><b class="t">2025</b></span></button>
+  <button data-id="bfes"><span class="pic"></span><span class="stub"><span><span class="n"></span><span class="by" data-by="bfes"></span></span><b class="t">2025</b></span></button>
+  <button data-id="tomeruna"><span class="pic"></span><span class="stub"><span><span class="n"></span><span class="by" data-by="tomeruna"></span></span><b class="t">2020</b></span></button>
+</div>
+  <svg id="crowd" viewBox="0 0 1600 190" aria-hidden="true"></svg>
+  <div data-pose="live"></div>
+</section>
+
+<section id="film"><h2 class="t">映像</h2>
+  <div class="sit"><div data-pose="sit"></div>
+  <div class="strip">
+    <button data-id="layra"><span class="pic"></span><span class="n"></span><span class="by" data-by="layra"></span></button>
+    <button data-id="matome"><span class="pic"></span><span class="n"></span><span class="by" data-by="matome"></span></button>
+    <button data-id="voices"><span class="pic"></span><span class="n"></span><span class="by" data-by="voices"></span></button>
+    <button data-id="ow"><span class="pic"></span><span class="n"></span><span class="by" data-by="ow"></span></button>
+  </div></div>
+</section>
+
+<section id="web"><h2 class="hide">ブラウザで動く作品</h2>
+  <div class="v"><span class="t" data-for="niwa"></span><span class="by" data-by="niwa"></span></div>
+  <button class="win" data-id="niwa"><span class="top"><i></i><i></i><i></i><span class="url">mikkabouzu777.github.io/yoru-no-niwa</span></span><span class="pic"></span></button>
+  <div data-pose="point"></div>
+</section>
+
+<section id="goods"><h2 class="t">グッズ</h2>
+  <div class="ropes">
+    <div class="rope"><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q50 20 100 0"/></svg>
+      <a class="hang" href="https://booth.pm/ja/items/4459959"><img src="m/g-sticker.jpg" width="560" height="560" alt="" loading="lazy"><b class="n">MetaBoze ステッカー</b><span class="by">2023　制作 kaiware</span></a>
+      <div data-pose="hang"></div></div>
+    <div class="rope"><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q50 20 100 0"/></svg>
+      <a class="hang" href="https://booth.pm/ja/items/2969816"><img src="m/g-mandara.jpg" width="800" height="656" alt="" loading="lazy"><b class="n">Mandara Boze Tシャツ</b><span class="by">2021　制作 kaiware</span></a>
+      <a class="hang" href="https://booth.pm/ja/items/2969829"><img src="m/g-meta.jpg" width="720" height="662" alt="" loading="lazy"><b class="n">Meta Boze Tシャツ</b><span class="by">2021　制作 kaiware</span></a></div>
+  </div>
+  <a class="book" href="https://x.com/hukukozy/status/1415935256251682817"><span><img style="clip-path:polygon(0.0% 0.3%,5.2% 1.7%,8.4% 4.0%,9.7% 6.6%,10.9% 6.0%,18.8% 5.5%,31.3% 5.9%,44.9% 6.7%,58.5% 6.2%,73.1% 6.7%,83.5% 6.4%,99.3% 6.4%,99.9% 87.4%,89.8% 88.1%,77.2% 89.1%,62.6% 89.8%,50.1% 90.8%,39.7% 91.5%,31.3% 92.9%,25.1% 92.6%,18.8% 93.4%,10.3% 93.6%,10.1% 95.2%,8.4% 97.8%,4.2% 99.5%,0.0% 99.8%)" src="m/g-book1.jpg" width="1400" height="846" alt="" loading="lazy"></span><span><img style="clip-path:polygon(0.1% 2.5%,15.3% 1.8%,38.2% 1.6%,62.2% 0.6%,79.6% 0.2%,99.9% 0.2%,99.7% 49.1%,98.9% 99.0%,79.6% 99.8%,62.2% 99.2%,44.7% 99.0%,26.2% 97.8%,14.2% 97.8%,0.4% 98.8%,0.1% 49.1%)" src="m/g-book2.jpg" width="1000" height="558" alt="" loading="lazy"></span><span class="cap"><b class="n">三日坊主本</b><span class="by">2021　ポエム寄稿　制作 FUKUKOZY</span></span></a>
+  <a class="faces" href="https://kaiware007.hatenablog.jp/entry/2020/07/03/000532"><img src="m/g-boze1.jpg" width="480" height="270" alt="" loading="lazy"><img src="m/g-boze2.jpg" width="480" height="270" alt="" loading="lazy"><img src="m/g-boze3.jpg" width="480" height="270" alt="" loading="lazy"><img src="m/g-boze4.jpg" width="480" height="270" alt="" loading="lazy"><img src="m/g-boze5.jpg" width="480" height="270" alt="" loading="lazy"><img src="m/g-boze6.jpg" width="480" height="270" alt="" loading="lazy"><img src="m/g-boze7.jpg" width="480" height="270" alt="" loading="lazy"><img src="m/g-boze8.jpg" width="480" height="270" alt="" loading="lazy"><span class="cap"><b class="n">Boze シェーダー　#everyday1boze</b><span class="by">2020　制作 kaiware</span></span></a>
+</section>
+
+<section id="raireki"><div class="head"><h2 class="t">来歴</h2></div>
+  <div class="sheet">
+    <div class="year"><h3 class="t">2026</h3><ul><li><div><b>On B徒-無</b><small>主催</small></div></li><li><div><b><a href="https://www.youtube.com/watch?v=ZQQQV-jPCNY">LAYRA「ハルシネーション」Music Video</a></b><small>VR 空間、撮影</small></div><img src="m/layra.jpg" alt="" loading="lazy"></li><li><div><b>Project Circles -ミクたちとの共振-『きくおミクの誕生とよるとうげ』</b><small>監督</small></div></li><li><div><b>Sanrio Virtual Festival 2026「D.D.D.」</b><small>VJ</small></div></li><li><div><b>PULSE DOME『よるとうげ』</b><small>監督</small></div></li></ul></div>
+    <div class="year"><h3 class="t">2025</h3><ul><li><div><b>THE LUV BUGS Vol.3</b><small>VJ</small></div></li><li><div><b><a href="https://www.youtube.com/watch?v=d6XynzpP2_s">Mikkabouzu Festival 2025 Summer Edition -半信半疑-</a></b><small>主催</small></div><img src="m/bfes2.jpg" alt="" loading="lazy"></li><li><div><b><a href="https://www.labiennale.org/en/cinema/2025/venice-immersive">『よるとうげ』ヴェネチア国際映画祭 Venice Immersive「Best of Worlds」選出</a></b><small>監督</small></div><img src="m/yorutouge.jpg" alt="" loading="lazy"></li><li><div><b><a href="https://www.youtube.com/watch?v=CDTDFKmPdSo">きくお『よるとうげ』まとめ動画</a></b><small>監督、映像</small></div><img src="m/matome.jpg" alt="" loading="lazy"></li><li><div><b><a href="https://newimages-hub.com/en/the-laureates-of-the-8th-edition/">『よるとうげ』NewImages Festival 特別賞「Trippy Mention」</a></b><small>監督</small></div></li><li><div><b><a href="https://www.youtube.com/watch?v=kjqlKn4JySg">Mikkabouzu Festival 2025 -半信半疑-</a></b><small>主催</small></div><img src="m/bfes.jpg" alt="" loading="lazy"></li></ul></div>
+    <div class="year"><h3 class="t">2024</h3><ul><li><div><b><a href="https://kikuovr.booth.pm/">Kikuo VR Shop</a></b><small>デジタルアイテムショップの魅力づくり</small></div></li><li><div><b><a href="https://advancedimagingsociety.jp/award/award2024.html">『よるとうげ』ルミエール・ジャパン・アワード 2024　VR 部門　優秀作品賞</a></b><small>監督</small></div></li><li><div><b><a href="https://vrchat.com/home/world/wrld_8bbb6f61-61cf-4243-a58e-2000f2740e2b">VRChat ワールド『よるとうげ』</a></b><small>監督、ワールドモデリング</small></div><img src="m/yorutouge.jpg" alt="" loading="lazy"></li><li><div><b>CIEL 1st VIRTUAL LIVE「空想劇-神椿市伍番街-」</b><small>一部空間制作、演出</small></div><img src="m/ciel.jpg" alt="" loading="lazy"></li><li><div><b>SANRIO Virtual Festival 2024</b><small>公式アンバサダー、VJ、オリジナルフロートパレード主催</small></div></li></ul></div>
+    <div class="year"><h3 class="t">2023</h3><ul><li><div><b>POKOROCK '23『TORIENA VR特化ライブ』</b><small>ディレクション</small></div><img src="m/toriena.jpg" alt="" loading="lazy"></li><li><div><b>Hop Step Sing!『ミカミカルーム』</b><small>ワールド更新</small></div></li><li><div><b>SANRIO Virtual Festival 2023「ALT3」</b><small>VJ</small></div></li><li><div><b>講談社VRラボ　VR作品</b><small>プロトタイプ制作</small></div></li></ul></div>
+    <div class="year"><h3 class="t">2022</h3><ul><li><div><b>全天球映画『オワリズム弁慶 幻夢大演舞』</b><small>CG 映像</small></div></li><li><div><b>Nakayoku Connect</b><small>一部モデリング</small></div></li><li><div><b>TORIENA VR特化ライブ</b><small>ディレクション</small></div><img src="m/toriena.jpg" alt="" loading="lazy"></li></ul></div>
+    <div class="year"><h3 class="t">2021</h3><ul><li><div><b><a href="https://www.youtube.com/watch?v=3LDoOAyyMsE">0b4k3「voices」feat. kinu</a></b><small>MV 制作</small></div><img src="m/voices.jpg" alt="" loading="lazy"></li><li><div><b>SANRIO Virtual Fes in Sanrio Puroland「ALT3」</b><small>VJ</small></div><img src="m/vfes.jpg" alt="" loading="lazy"></li><li><div><b>PAM</b><small>コンセプトアート</small></div><img src="m/pam.jpg" alt="" loading="lazy"></li></ul></div>
+    <div class="year"><h3 class="t">2020</h3><ul><li><div><b><a href="https://www.youtube.com/watch?v=NyfjQTHkK9w">三日坊主を止めるな2</a></b><small>主催</small></div><img src="m/tomeruna.jpg" alt="" loading="lazy"></li><li><div><b>VRAA02 ポータルワールド</b><small>メイン制作</small></div><img src="m/vraa.jpg" alt="" loading="lazy"></li><li><div><b><a href="https://www.youtube.com/watch?v=ponUbgB1Fuk">obake「ow」</a></b><small>一部映像</small></div><img src="m/ow.jpg" alt="" loading="lazy"></li></ul></div>
+    <div class="year"><h3 class="t">2019</h3><ul><li><div><b><a href="https://styly.cc/ja/awards_end/vrtotheart-winners-announcement/">VR to the ART　1st prize『kotonoki』、3rd prize『life』</a></b><small>制作</small></div><img src="m/kotonoki.jpg" alt="" loading="lazy"></li><li><div><b>Virtual YouTuber 終了</b></div></li></ul></div>
+    <div class="year"><h3 class="t">2018</h3><ul><li><div><b>Virtual YouTuber 開始</b></div></li><li><div><b>三日坊主、誕生</b></div></li></ul></div>
+  </div>
+  <div data-pose="pray"></div>
+</section>
+
+<section id="end"><p class="n say">三日目をこえると<br>三日坊主でいられなくなるため、<br>ちがう三日目を<br>数多くり返している。</p><div data-pose="sleep"></div><div><h2 class="t">連絡先</h2>
+  <a href="mailto:bmikkabouzu333@gmail.com"><span>メール</span><b>bmikkabouzu333@gmail.com</b></a>
+  <a href="https://x.com/mikkabouzu777"><span>X</span><b>@mikkabouzu777</b></a>
+  <a href="https://www.instagram.com/mikkabouzu777"><span>Instagram</span><b>@mikkabouzu777</b></a>
+  <a href="https://mikkabouzu.booth.pm/"><span>BOOTH</span><b>三日坊主がいる寺</b></a>
+  <a href="https://note.com/mikkabouzu7/"><span>note</span><b>三日坊主</b></a></div></section>
+
+<dialog id="dlg" aria-labelledby="dlg-name"><div class="col"><div class="pic"></div><div class="line"><h2 class="t" id="dlg-name"></h2><p></p><a hidden>庭をひらく</a><button class="x" id="close">閉じる</button></div></div></dialog>
+
+<script>
+{
+/* 題名、年、かかわり方、{img: 静止画, href: 行き先, go: 行き先の言葉} */
+const YT='https://www.youtube.com/watch?v=',VRC='https://vrchat.com/home/launch?worldId=',X='https://x.com/mikkabouzu777/status/';
+const W={
+ yorutouge:['よるとうげ',2024,'監督、ワールドモデリング',{href:'https://vrchat.com/home/world/wrld_8bbb6f61-61cf-4243-a58e-2000f2740e2b',go:'VRChat でひらく'}],
+ stair54:['Stair54',2020,'ワールド制作',{href:X+'1322507271721508865',go:'X で全編を見る'}],
+ sparkle:['Giving Sparkle',2020,'ワールド制作',{href:X+'1307272917776916480',go:'X で全編を見る'}],
+ altersound:['Alter Sound Wave Club',2020,'ワールド制作',{href:X+'1302566672880906240',go:'X で全編を見る'}],
+ cocoon05:['Cocoon-05',2020,'ワールド制作',{img:1,href:X+'1297533699257319425',go:'X で動画を見る'}],
+ vraa:['VRAA02 ポータルワールド',2020,'メイン制作',{img:1,href:'https://vraa.jp/',go:'公式サイトを見る'}],
+ inorganic:['Inorganic space',2020,'ワールド制作',{href:X+'1261518389056434177',go:'X で全編を見る'}],
+ strangecave:['strange cave',2020,'ワールド制作',{href:X+'1248783872042520578',go:'X で全編を見る'}],
+ endpoint:['end point',2020,'ワールド制作',{href:X+'1217778576193310722',go:'X で全編を見る'}],
+ kotonoki:['kotonoki',2018,'ワールド制作',{img:1,href:VRC+'wrld_2a8b2421-d162-4e04-bd77-e721f3397edc',go:'VRChat でひらく'}],
+ bfes2:['Mikkabouzu Festival 2025 Summer Edition -半信半疑-',2025,'主催',{img:1,href:YT+'d6XynzpP2_s',go:'YouTube で見る'}],
+ bfes:['Mikkabouzu Festival 2025 -半信半疑-',2025,'主催',{img:1,href:YT+'kjqlKn4JySg',go:'YouTube で見る'}],
+ ciel:['CIEL 1st VIRTUAL LIVE「空想劇-神椿市伍番街-」',2024,'一部空間制作、演出',{img:1}],
+ toriena:['TORIENA VR特化ライブ',2022,'ディレクション',{img:1}],
+ tomeruna:['三日坊主を止めるな2',2020,'主催',{img:1,href:YT+'NyfjQTHkK9w',go:'YouTube で見る'}],
+ layra:['LAYRA「ハルシネーション」',2026,'VR 空間、撮影',{img:1,href:YT+'ZQQQV-jPCNY',go:'YouTube で見る'}],
+ matome:['きくお「よるとうげ」',2025,'監督、映像',{img:1,href:YT+'CDTDFKmPdSo',go:'YouTube で見る'}],
+ voices:['0b4k3「voices」feat. kinu',2021,'MV 制作',{img:1,href:YT+'3LDoOAyyMsE',go:'YouTube で見る'}],
+ ow:['obake「ow」',2020,'一部映像',{img:1,href:YT+'ponUbgB1Fuk',go:'YouTube で見る'}],
+ niwa:['三日坊主 夜の庭',2026,'制作',{img:1,href:'https://mikkabouzu777.github.io/yoru-no-niwa/',go:'庭をひらく'}],
+};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,$=(s,r=document)=>r.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const WIDE={yorutouge:1280};
+const pic=(id,ctl)=>{
+  if(W[id][3]?.img){const i=new Image();i.loading=ctl?'eager':'lazy';i.src=`m/${id}.jpg`;i.alt='';return i}
+  const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;
+  if(ctl){v.poster=`m/${id}.jpg`;v.src=`m/${id}.mp4`;v.controls=true;return v}
+  /* 動画の部品を 2 つ以上並べて再生すると画面全体のコマが半分に落ちる。絵として描き込めば落ちない */
+  const c=document.createElement('canvas'),w=WIDE[id]||640,g=c.getContext('2d');c.width=w;c.height=w*9/16;
+  c.style.background=`#222 url(m/${id}.jpg) center/cover`;
+  let due=false;const paint=()=>{due=false;g.drawImage(v,0,0,c.width,c.height);c.style.background='none';if(!v.paused)tick()};
+  const tick=()=>{if(due)return;due=true;v.requestVideoFrameCallback?v.requestVideoFrameCallback(paint):requestAnimationFrame(paint)};
+  c.play=()=>{if(!v.src)v.src=`m/${id}${w<1280?'-s':''}.mp4`;return v.paused?v.play().then(tick):Promise.resolve()};
+  c.pause=()=>v.pause();return c};
+const play=v=>{if(v.play&&!still)v.play().catch(()=>{})};
+/* 動画はスクロールが止まってから再生を始める。画面の外に出たら止める */
+const shown=new Set();let calm;
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){shown.add(e.target);if(!document.body.dataset.moving)play(e.target)}else{shown.delete(e.target);e.target.pause()}}),{threshold:.2});
+addEventListener('scroll',()=>{document.body.dataset.moving=1;clearTimeout(calm);calm=setTimeout(()=>{delete document.body.dataset.moving;shown.forEach(play);dispatchEvent(new Event('calm'))},130)},{passive:true});
+all('button[data-id]').forEach(b=>{
+  const id=b.dataset.id,p=b.matches('.pic')?b:$('.pic',b),n=$('.n',b);
+  if(p){const m=pic(id);p.append(m);if(m.play)seen.observe(m)}
+  if(n)n.textContent=W[id][0];else b.ariaLabel=W[id][0];
+  b.onclick=()=>open(id);
+});
+all('[data-for]').forEach(e=>e.textContent=W[e.dataset.for][0]);
+const by=id=>W[id][1]+'　'+W[id][2];
+all('[data-by]').forEach(e=>{const id=e.dataset.by;e.textContent=e.closest('.stub')?W[id][2]:e.closest('.v')?by(id).replace(/、/g,'　'):by(id)});
+
+/* 客席 */
+let s='';
+for(const [n,y,k,o] of [[17,62,.86,46],[13,100,1.12,0]])for(let i=0;i<=n;i++){
+  const j=((i*37+n*11)%17)/17,x=i*1600/n-60*k+o*(j-.5),w=100*k*(.9+j*.2);
+  s+=`<g class="p" style="animation-delay:${-(j*.75).toFixed(2)}s"><use href="#fan" x="${x.toFixed(0)}" y="${(y+j*16).toFixed(0)}" width="${w.toFixed(0)}" height="${(w*1.5).toFixed(0)}" fill="${n===17?'#4a2a22':'#1d1210'}"/>${(i*5+n)%4===0?`<path d="M${(x+w*.98).toFixed(0)} ${(y+76).toFixed(0)}l14 -46" stroke="${n===17?'#4a2a22':'#1d1210'}" stroke-width="13" stroke-linecap="round"/><path d="M${(x+w*.98+14).toFixed(0)} ${(y+28).toFixed(0)}l11 -46" stroke="#f6a51c" stroke-width="7" stroke-linecap="round"/>`:''}</g>`;
+}
+$('#crowd').innerHTML=s;
+
+
+const dlg=$('#dlg');
+function open(id){
+  const w=W[id],m=pic(id,true);$('.pic',dlg).replaceChildren(m);$('h2',dlg).textContent=w[0];$('p',dlg).textContent=by(id);
+  const a=$('a',dlg);a.hidden=!w[3]?.href;if(w[3]?.href){a.href=w[3].href;a.textContent=w[3].go}dlg.showModal();play(m);
+}
+dlg.onclose=()=>$('.pic',dlg).replaceChildren();
+$('#close').onclick=()=>dlg.close();
+}
+</script>
+<script type="module" src="bouzu.js"></script>
+</body>
+</html>
