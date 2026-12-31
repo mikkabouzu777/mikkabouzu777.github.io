@@ -92,17 +92,17 @@ h2 .by{display:block;margin-top:8px;font-weight:400}
 #live g.p{animation:hop .75s ease-in-out infinite}
 
 /* ライブの仕事は、半券の形 */
-#tickets{color:var(--sumi);display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(26px,3.4vw,54px) clamp(22px,3vw,48px);padding:clamp(56px,8vw,130px) max(16vw,50vw - 540px) clamp(72px,9vw,150px)}
-#tickets button{position:relative;width:min(29vw,480px);background:#fff;overflow:hidden;display:flex;flex-direction:column}
+#tickets{color:var(--sumi);display:flex;gap:clamp(12px,1.8vw,34px);padding:clamp(56px,7vw,120px) max(var(--g),50vw - 1000px) clamp(64px,10vw,180px)}   /* いつも横一列 */
+#tickets button{position:relative;flex:1 1 0;background:#fff;overflow:hidden;display:flex;flex-direction:column}
 #tickets .pic{display:block;aspect-ratio:16/9;overflow:hidden}
 img[src$="bfes2.jpg"]{object-position:50% 12%}
 .many img[src$="nakayoku.jpg"]{object-position:50% 14%}
-#tickets .stub{position:relative;flex:1;display:flex;justify-content:space-between;gap:14px;padding:18px 18px 16px;border-top:3px dashed var(--yami)}
+#tickets .stub{position:relative;flex:1;padding:clamp(14px,1.4vw,20px) clamp(12px,1.3vw,18px) clamp(12px,1.2vw,16px);border-top:3px dashed var(--yami)}
 #tickets .stub::before,#tickets .stub::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--yami)}
 #tickets .stub::before{left:-12px}#tickets .stub::after{right:-12px}
-#tickets .stub>span{flex:1 1 0}
-#tickets .t{flex:none;align-self:end;font-size:clamp(26px,2.5vw,38px);line-height:1}
-#tickets .by{display:block;margin-top:4px}
+#tickets .n{font-size:clamp(14px,1.3vw,21px)}
+#tickets .t{position:absolute;right:clamp(12px,1.3vw,18px);bottom:clamp(12px,1.2vw,16px);font-size:clamp(20px,2.2vw,36px);line-height:1}
+#tickets .by{display:block;margin-top:clamp(8px,1vw,14px)}
 
 /* 映像 */
 #film{background:var(--hada);padding:15vw 0 7vw;overflow:clip}
@@ -232,9 +232,11 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
   .lens .v .by{max-width:60vw}
   .prize{margin:30vw 0 0;flex-direction:column;gap:14px}
   .many{grid-template-columns:1fr 1fr;gap:34px 26px;margin-top:56px}
-  #tickets{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;padding:48px 20px 64px;gap:20px}
+  #tickets{overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;padding:48px 20px 64px;gap:20px}
   #tickets::-webkit-scrollbar{display:none}
   #tickets button{flex:none;width:76vw;scroll-snap-align:center}
+  #tickets .n{font-size:17px}
+  #tickets .t{font-size:26px}
   #live{padding-bottom:56vw}
   #live svg{width:220%;left:-60%}
   #live [data-pose]{height:54vw;right:2vw;bottom:-2vw}
