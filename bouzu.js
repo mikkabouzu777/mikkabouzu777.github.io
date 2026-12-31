@@ -49,7 +49,7 @@ const cv=document.getElementById('bouzu');
 const gl=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
 const BOX=800, UNIT=BOX/1.75;                       /* 坊主を描く四角の一辺と、その中での身長（px） */
 const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(24,1,10,20000);cam.position.z=BOX/2/Math.tan(12*D);
-scene.add(new THREE.HemisphereLight(0xffffff,0xd9b58c,1.7));
+scene.add(new THREE.HemisphereLight(0xffffff,0xecd8c0,1.7));
 const key=new THREE.DirectionalLight(0xffffff,2.1);key.position.set(-.6,1,1.2);scene.add(key);
 
 /* 居場所はページの中の座標で持つ。坊主の絵はページに貼り付くので、スクロールしても揺れない */
@@ -67,7 +67,7 @@ function survey(){
 }
 survey();new ResizeObserver(survey).observe(document.body);addEventListener('resize',survey);
 
-const tones=new THREE.DataTexture(new Uint8Array([150,225,255]),3,1,THREE.RedFormat);
+const tones=new THREE.DataTexture(new Uint8Array([218,242,255]),3,1,THREE.RedFormat);
 tones.minFilter=tones.magFilter=THREE.NearestFilter;tones.needsUpdate=true;
 const toon=c=>new THREE.MeshToonMaterial({color:c,gradientMap:tones});
 

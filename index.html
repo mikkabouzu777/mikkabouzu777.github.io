@@ -45,11 +45,11 @@ section{position:relative;overflow-x:clip}
 h2 .by{display:block;margin-top:8px;font-weight:400}
 
 /* 表紙 */
-#top{--s:min(43.5svh,25vw);height:100svh;min-height:540px;overflow:clip}
+#top{--m:min(80svh,48vw);--s:calc(var(--m)*.487);height:100svh;min-height:540px;overflow:clip}
 #top header{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:14px var(--g);font-weight:700}
 #top header a{display:inline-block;padding-block:10px;margin-left:22px}
-#top h1{position:absolute;right:calc(var(--g) - .04em);bottom:calc(var(--g)*.8);display:grid;grid-template-columns:repeat(2,1fr);font-size:var(--s);line-height:.97}
-#top [data-pose]{height:min(80svh,48vw);left:calc((100vw - var(--s)*2)*.5);top:51%;translate:-50% -50%}
+#top h1{position:absolute;right:calc(var(--g) - .04em);top:50%;translate:0 calc(-50% - .094em);display:grid;grid-template-columns:repeat(2,1fr);font-size:var(--s);line-height:.97}
+#top [data-pose]{height:var(--m);left:calc((100vw - var(--s)*2)*.5);top:51%;translate:-50% -50%}
 #top p{position:absolute;left:var(--g);bottom:var(--g);white-space:nowrap}
 
 /* VR */
@@ -194,7 +194,7 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
   #top{--s:46vw}
   #top header{justify-content:flex-end;padding-block:4px}
   #top header span{display:none}
-  #top h1{right:4vw;bottom:auto;top:54px}
+  #top h1{right:4vw;top:54px;translate:none}
   #top [data-pose]{height:min(92vw,100svh - 92vw - 62px);left:auto;right:4vw;top:auto;bottom:10px;translate:none}
   #top p{left:16px;bottom:22px;font-size:13px}
   #top p span{display:block}
@@ -466,6 +466,6 @@ dlg.onclose=()=>$('.pic',dlg).replaceChildren();
 $('#close').onclick=()=>dlg.close();
 }
 </script>
-<script type="module" src="bouzu.js?v=0769678c"></script>
+<script type="module" src="bouzu.js?v=cf2258a3"></script>
 </body>
 </html>
