@@ -116,6 +116,28 @@ img[src$="bfes2.jpg"]{object-position:50% 12%}
 #film [data-pose]{height:18vw;right:12vw;bottom:calc(100% - 3.4vw)}
 
 
+/* アートワークは巻物。紙が両端の軸に巻き取られながら横へ流れる */
+#art{background:var(--kesa);padding-block:clamp(28px,4vw,64px) clamp(44px,5vw,84px)}
+#art>.t{padding-inline:var(--g)}
+.maki{--h:clamp(200px,24vw,50svh);--r:clamp(44px,3.6vw,58px);position:relative;margin:clamp(34px,4vw,64px) var(--g) 0 21vw}
+.paper{display:flex;gap:clamp(8px,1vw,16px);padding:clamp(14px,1.7vw,28px) calc(var(--r) + 12px);background:#fff;overflow-x:auto;scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
+.paper::-webkit-scrollbar{display:none}
+.paper.held{cursor:grabbing;user-select:none}
+.paper button{flex:none;cursor:inherit}
+.paper img{display:block;height:var(--h);width:auto;background:#222}
+.roll{--w:calc(22px + (var(--r) - 22px)*var(--p));position:absolute;z-index:1;top:-8px;bottom:-8px;left:0;width:var(--r)}
+.roll+.paper+.roll{--w:calc(22px + (var(--r) - 22px)*(1 - var(--p)));left:auto;right:0}
+.roll::before{content:"";position:absolute;inset:-14px auto;left:calc(var(--w)/2 - 6px);width:12px;border-radius:3px;background:var(--sumi)}
+.roll::after{content:"";position:absolute;inset:0 auto;left:0;width:var(--w);background:repeating-linear-gradient(90deg,#fff 0 9px,#cfc8bb 9px 11px);background-position-x:calc(var(--x)*-.35);border-inline:2px solid var(--sumi)}
+.roll+.paper+.roll::before{left:auto;right:calc(var(--w)/2 - 6px)}
+.roll+.paper+.roll::after{left:auto;right:0}
+.roll svg{position:absolute;z-index:1;top:50%;left:calc(var(--w)/2);translate:-50% -50%;width:18px;height:34px;padding:7px 3px;background:#fff;fill:none;stroke:var(--sumi);stroke-width:3.4}
+.roll+.paper+.roll svg{left:auto;right:calc(var(--w)/2);translate:50% -50%}
+.roll:disabled{cursor:default}
+.roll:disabled svg{display:none}
+#art .more{display:block;width:max-content;margin:clamp(26px,2.6vw,42px) 0 0 21vw}
+#art [data-pose]{height:min(24vw,58svh);right:calc(100% + .4vw);bottom:-14px}
+
 /* グッズは物干しの紐に掛ける */
 #goods{background:#fff;padding-top:clamp(28px,4vw,64px)}
 #goods>.t{padding-left:var(--g)}
@@ -179,7 +201,6 @@ dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-
 dialog .col{height:100%;display:flex;flex-direction:column}
 dialog .pic{flex:1;min-height:0}
 dialog .pic>*{object-fit:contain;background:#000}
-dialog iframe{--w:min(100vw,560px);display:block;width:var(--w);height:min(100%,var(--w)*.8 + 155px);margin:auto;position:relative;top:50%;translate:0 -50%;border:0;background:#fff}
 dialog .line{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline;padding:14px var(--g) 20px}
 dialog .t{font-size:clamp(22px,2.5vw,38px)}
 dialog p{color:#b5b5b5}
@@ -219,6 +240,11 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
   .strip::before{left:11px;right:auto}.strip::after{right:11px;left:auto}
   .strip .pic{aspect-ratio:16/9}
   #film [data-pose]{height:40vw;right:4vw;bottom:calc(100% - 6vw)}
+  .maki{--h:46vw;margin:0 0 0}
+  #art>.t{padding-right:44vw;height:50vw;white-space:nowrap}
+  #art>.t::after{display:none}
+  #art [data-pose]{height:50vw;right:6vw;bottom:calc(100% + 4px)}
+  #art .more{margin-left:16px}
   .ropes{grid-template-columns:1fr;row-gap:44px}
   .rope svg,.rope+.rope svg{left:calc(var(--g)*-1);width:calc(100% + var(--g)*2)}
   #goods [data-pose]{height:56vw}
@@ -309,6 +335,43 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
   </div></div>
 </section>
 
+<section id="art"><h2 class="t bar"><span>アートワーク</span></h2>
+  <div class="maki"><button class="roll" aria-label="前の絵へ"><svg viewBox="0 0 12 20"><path d="M10 1L2 10l8 9"/></svg></button><div class="paper" tabindex="0" role="group" aria-label="アートワーク">
+    <button data-post="DK7cPXwSv4J" data-year="2025"><img src="m/a01.jpg" width="675" height="900" alt="三日坊主の形のランプ" loading="lazy" decoding="async" draggable="false"></button>
+    <button data-post="C7_TdxnSRsJ" data-year="2024"><img src="m/a02.jpg" width="1440" height="810" alt="白い線と三角" loading="lazy" decoding="async" draggable="false"></button>
+    <button data-post="C4ZItHpyZti" data-year="2024"><img src="m/a03.jpg" width="1440" height="810" alt="赤と水色の左右対称の模様" loading="lazy" decoding="async" draggable="false"></button>
+    <button data-post="C3P5CNZSdfp" data-year="2024"><img src="m/a04.jpg" width="1440" height="810" alt="銀と金の機械" loading="lazy" decoding="async" draggable="false"></button>
+    <button data-post="CzROOPZyJv1" data-year="2023"><img src="m/a05.jpg" width="1280" height="720" alt="溶けた桃色の金属" loading="lazy" decoding="async" draggable="false"></button>
+    <button data-post="CzPTjvpyKNI" data-year="2023"><img src="m/a06.jpg" width="1160" height="653" alt="水面に浮かぶ光の玉" loading="lazy" decoding="async" draggable="false"></button>
+    <button data-post="Cxs-2oDyX06" data-year="2023"><img src="m/a07.jpg" width="1226" height="719" alt="唇の描かれた桃色の箱" loading="lazy" decoding="async" draggable="false"></button>
+    <button data-post="CxlYV3Ky1wA" data-year="2023"><img src="m/a08.jpg" width="1160" height="653" alt="飛び散る岩と白い光" loading="lazy" decoding="async" draggable="false"></button>
+    <button data-post="Cxj5y7FyyJj" data-year="2023"><img src="m/a09.jpg" width="720" height="405" alt="光る立方体の枠と火花" loading="lazy" decoding="async" draggable="false"></button>
+    <button data-post="CxidLPfy-Nv" data-year="2023"><img src="m/a10.jpg" width="1440" height="810" alt="青い線の左右対称の図" loading="lazy" decoding="async" draggable="false"></button>
+    <button data-post="CxgemVfy9YR" data-year="2023"><img src="m/a11.jpg" width="900" height="900" alt="岩の上に浮かぶ頭の骨" loading="lazy" decoding="async" draggable="false"></button>
+    <button data-post="Cxgei3XyInu" data-year="2023"><img src="m/a12.jpg" width="1440" height="810" alt="桃色のなめらかな面" loading="lazy" decoding="async" draggable="false"></button>
+    <button data-post="Cukr1yUyK_d" data-year="2023"><img src="m/a13.jpg" width="1440" height="810" alt="桃色の唇の模様" loading="lazy" decoding="async" draggable="false"></button>
+    <button data-post="Cpp3TkKuSFP" data-year="2023" data-name="River"><img src="m/a14.jpg" width="720" height="406" alt="River" loading="lazy" decoding="async" draggable="false"></button>
+    <button data-post="Cpp3Mmcj-23" data-year="2023" data-name="Sand"><img src="m/a15.jpg" width="720" height="406" alt="Sand" loading="lazy" decoding="async" draggable="false"></button>
+    <button data-post="Cpp3E2RM1DG" data-year="2023" data-name="Mud"><img src="m/a16.jpg" width="1276" height="720" alt="Mud" loading="lazy" decoding="async" draggable="false"></button>
+    <button data-post="CpdNGcGtFtq" data-year="2023" data-name="Rock"><img src="m/a17.jpg" width="720" height="406" alt="Rock" loading="lazy" decoding="async" draggable="false"></button>
+    <button data-post="CpbgY-UuRon" data-year="2023" data-name="Smooth"><img src="m/a18.jpg" width="1276" height="720" alt="Smooth" loading="lazy" decoding="async" draggable="false"></button>
+    <button data-post="CpYB15qusUH" data-year="2023" data-name="Rough"><img src="m/a19.jpg" width="720" height="406" alt="Rough" loading="lazy" decoding="async" draggable="false"></button>
+    <button data-post="CpVpWvqLeZS" data-year="2023" data-name="Obtuse"><img src="m/a20.jpg" width="720" height="406" alt="Obtuse" loading="lazy" decoding="async" draggable="false"></button>
+    <button data-post="CpUQLaepBjV" data-year="2023" data-name="Linear"><img src="m/a21.jpg" width="720" height="406" alt="Linear" loading="lazy" decoding="async" draggable="false"></button>
+    <button data-post="CpQSlcJPEf7" data-year="2023"><img src="m/a22.jpg" width="900" height="900" alt="青く光る球の輪" loading="lazy" decoding="async" draggable="false"></button>
+    <button data-post="Co-nupvBrfP" data-year="2023"><img src="m/a23.jpg" width="1440" height="810" alt="青い結晶の花" loading="lazy" decoding="async" draggable="false"></button>
+    <button data-post="Co8M5ywSpuw" data-year="2023"><img src="m/a24.jpg" width="1440" height="810" alt="水色に光る器" loading="lazy" decoding="async" draggable="false"></button>
+    <button data-post="Co6kaoAShV9" data-year="2023"><img src="m/a25.jpg" width="1440" height="810" alt="水色に光る卵" loading="lazy" decoding="async" draggable="false"></button>
+    <button data-post="Cns8T26JQli" data-year="2023"><img src="m/a26.jpg" width="506" height="900" alt="赤い布の像" loading="lazy" decoding="async" draggable="false"></button>
+    <button data-post="CnAUNnmODdE" data-year="2023"><img src="m/a27.jpg" width="506" height="900" alt="縦に並ぶ唇" loading="lazy" decoding="async" draggable="false"></button>
+    <button data-post="Cm_kcY2rBTZ" data-year="2023"><img src="m/a28.jpg" width="506" height="900" alt="円の中の青い唇" loading="lazy" decoding="async" draggable="false"></button>
+    <button data-post="Cm9BOK3D4aO" data-year="2023"><img src="m/a29.jpg" width="506" height="900" alt="青い手と立方体" loading="lazy" decoding="async" draggable="false"></button>
+    <button data-post="Cm4NNpLSirn" data-year="2023"><img src="m/a30.jpg" width="1440" height="810" alt="青い回路の奥" loading="lazy" decoding="async" draggable="false"></button>
+    <button data-post="Cm4NMNhSOKH" data-year="2023"><img src="m/a31.jpg" width="1440" height="810" alt="青い回路の柱" loading="lazy" decoding="async" draggable="false"></button>
+  </div><button class="roll" aria-label="次の絵へ"><svg viewBox="0 0 12 20"><path d="M2 1l8 9-8 9"/></svg></button><div data-pose="open"></div></div>
+  <a class="n more" href="https://www.instagram.com/mikkabouzu777">Instagram でもっと見る</a>
+</section>
+
 <section id="goods"><h2 class="t">グッズ</h2>
   <div class="ropes">
     <div class="rope"><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q50 20 100 0"/></svg>
@@ -342,7 +405,7 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
   <div class="slot" aria-hidden="true"><svg class="mail" viewBox="0 0 90 60"><rect fill="#fff" width="90" height="60" rx="4"/><path fill="none" stroke="#b9b1a4" stroke-width="3" stroke-linejoin="round" d="M3 4l42 32L87 4"/><circle fill="#e4502b" cx="45" cy="34" r="7"/></svg></div><div data-pose="wait"></div><div><h2 class="t">連絡先</h2>
   <a href="mailto:bmikkabouzu333@gmail.com"><span>メール</span><b>bmikkabouzu333@gmail.com</b></a>
   <a href="https://x.com/mikkabouzu777"><span>X</span><b>@mikkabouzu777</b></a>
-  <a id="ig" href="https://www.instagram.com/mikkabouzu777"><span>Instagram</span><b>@mikkabouzu777</b></a></div></section>
+  <a href="https://www.instagram.com/mikkabouzu777"><span>Instagram</span><b>@mikkabouzu777</b></a></div></section>
 
 <dialog id="dlg" aria-labelledby="dlg-name"><div class="col"><div class="pic"></div><div class="line"><h2 class="t" id="dlg-name"></h2><p></p><a hidden></a><button class="x" id="close">閉じる</button></div></div></dialog>
 
@@ -438,9 +501,17 @@ function show(m,name,note,link){
   const a=$('a',dlg);a.hidden=!link?.href;if(link?.href){a.href=link.href;a.textContent=link.go}dlg.showModal();
 }
 function open(id){const w=W[id],m=pic(id,true);show(m,w[0],by(id),w[3]);compose();play(m)}
-/* Instagram は押した時だけ読み込み、最新の投稿をサイトの中に出す */
-$('#ig').onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
-  const f=document.createElement('iframe'),u=e.currentTarget.href;f.title='Instagram の投稿';f.src=u+'/embed/';show(f,'Instagram','',{href:u,go:'Instagram で見る'})};
+/* アートワークの巻物。両端の軸か、つかんで横に動かすと繰り出す。巻いた分だけ軸が太くなる */
+const maki=$('.maki'),paper=$('.paper'),[prev,next]=all('.roll');
+const wind=()=>{const x=paper.scrollLeft,m=paper.scrollWidth-paper.clientWidth;maki.style.setProperty('--p',m>0?(x/m).toFixed(4):0);maki.style.setProperty('--x',x.toFixed(0)+'px');prev.disabled=x<2;next.disabled=x>m-2};
+paper.addEventListener('scroll',wind,{passive:true});addEventListener('resize',wind);wind();
+const turn=k=>paper.scrollBy({left:k*paper.clientWidth*.75,behavior:still?'auto':'smooth'});prev.onclick=()=>turn(-1);next.onclick=()=>turn(1);
+let grip=null,moved=false;
+paper.onpointerdown=e=>{moved=false;if(e.pointerType==='mouse'&&e.button===0)grip={x:e.clientX,s:paper.scrollLeft}};
+addEventListener('pointermove',e=>{if(!grip)return;const d=e.clientX-grip.x;if(Math.abs(d)>5)moved=true;if(moved){paper.scrollLeft=grip.s-d;paper.classList.add('held')}});
+addEventListener('pointerup',()=>{grip=null;paper.classList.remove('held')});
+all('.paper button').forEach(b=>b.onclick=()=>{if(moved)return;const i=new Image(),{name,year,post}=b.dataset;i.src=$('img',b).src;i.alt=$('img',b).alt;
+  show(i,name||'アートワーク',year+(name?'　Mardini':''),{href:`https://www.instagram.com/p/${post}/`,go:'Instagram で見る'});compose()});
 dlg.onclose=()=>$('.pic',dlg).replaceChildren();
 $('#close').onclick=()=>dlg.close();
 }
