@@ -65,8 +65,8 @@ h2 .by{display:block;margin-top:8px;font-weight:400}
 
 /* VR */
 #vr{background:#fff;padding:clamp(28px,4vw,64px) var(--g) clamp(64px,8vw,130px)}
-.lens{--w:clamp(44vw,(100svh - 230px)*2.02,58vw);position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--w);gap:var(--g)}
-.lens::before{content:"";position:absolute;right:calc(var(--g)*-1);width:calc(var(--g) + 6vw);top:26%;height:27%;background:var(--sumi)}
+.lens{--w:clamp(44vw,(100svh - 230px)*2.02,58vw);position:relative;display:grid;--c:clamp(206px,21vw,330px);grid-template-columns:var(--c) var(--w);gap:calc(var(--w)*.075)}
+.lens::before{content:"";position:absolute;left:calc(var(--c) + var(--w)*.035);width:calc(var(--w)*1.08);top:27%;height:25%;background:var(--sumi)}
 .visor{display:block;position:relative;width:100%;height:max-content}
 .visor .out{position:relative;display:block;background:var(--sumi);clip-path:url(#goggle);aspect-ratio:2.02;padding:2.4%}
 .visor .in{display:block;height:100%;clip-path:url(#goggle)}
@@ -76,7 +76,7 @@ h2 .by{display:block;margin-top:8px;font-weight:400}
 #vr>.t+.many{margin-top:0}
 .many+.t{margin-top:clamp(72px,9vw,150px)}
 .lens .v{writing-mode:horizontal-tb;gap:6px}
-#vr [data-pose]{height:min(var(--w)*.345,var(--w)*.495 - 88px);left:calc((100% - var(--w) - var(--g))*.58);bottom:0;translate:-50% 0}
+#vr [data-pose]{height:min(var(--w)*.345,var(--w)*.495 - 88px);left:calc(var(--c)*.56);bottom:0;translate:-50% 0}
 .prize{display:flex;flex-wrap:wrap;gap:18px clamp(28px,4vw,64px);margin-top:34px;font-size:15px}
 .prize a{text-decoration:none}
 .prize span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
@@ -152,7 +152,9 @@ img[src$="bfes2.jpg"]{object-position:50% 12%}
 .faces .cap{grid-column:1/-1;padding:16px var(--g) clamp(48px,6vw,96px)}
 
 /* 来歴 */
-#raireki{background:var(--shu);color:#fff;padding:clamp(48px,6vw,96px) var(--g) clamp(64px,8vw,130px);display:grid;grid-template-columns:calc(var(--col)*1.3) minmax(0,1fr);gap:calc(var(--g)*.6)}
+#raireki{--p:clamp(28px,4vw,64px);background:var(--shu);color:#fff;padding:var(--p) var(--g) clamp(64px,8vw,130px);display:grid;grid-template-columns:calc(var(--col)*1.3) minmax(0,1fr);gap:clamp(20px,2.4vw,38px) calc(var(--g)*.6)}
+.head{grid-column:1/-1;white-space:nowrap}
+.sheet{grid-column:2}
 .year{display:grid;grid-template-columns:clamp(96px,10vw,150px) minmax(0,1fr);gap:20px;padding:26px clamp(18px,2.4vw,36px);background:#fff;color:var(--sumi)}
 .year:nth-child(even){background:#efeeeb}
 .year h3{margin-block:0;font-size:clamp(30px,3vw,46px);line-height:1.15;font-feature-settings:normal}
@@ -161,7 +163,7 @@ img[src$="bfes2.jpg"]{object-position:50% 12%}
 .year i{font-style:normal;white-space:nowrap}
 .year b:has(a):not(:focus-within){clip-path:inset(-.4em 0 -.4em calc(var(--lead,0em)*-1))}
 .year small{display:block;word-break:auto-phrase;margin-top:2px;font-size:14px;color:#5b5653}
-#raireki [data-pose]{height:min(21vw,44svh);left:calc(var(--g)*.35);top:clamp(130px,26svh,240px)}
+#raireki [data-pose]{height:min(21vw,44svh);left:calc(var(--g)*.35);top:calc(var(--p) + 8.4vw + 20px)}
 
 /* 終わり */
 #end{--b:max(46svh,360px);--y:max(54svh,240px);--f:min(11vw,var(--y)*.352);--m:min(25vw,var(--y)*.74);--w:min(420px,100vw - var(--g)*2);background:var(--kesa);height:calc(var(--y) + var(--b));overflow:clip}
@@ -212,7 +214,7 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
   #top p br{display:none}
   #vr{padding-top:36px}
   .lens{display:block}
-  .lens::before{top:27%;height:26%;inset-inline:-16px;width:auto}
+  .lens::before{top:27%;height:26%;left:-16px;right:-16px;width:auto}
   .lens .v,#web .v{writing-mode:horizontal-tb;gap:2px;margin:16px 0 0}
   #vr [data-pose]{height:50vw;left:auto;right:-3vw;bottom:-34vw;translate:none}
   .lens .v .by{max-width:60vw}
@@ -355,7 +357,7 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
   <a class="faces" href="https://kaiware007.hatenablog.jp/entry/2020/07/03/000532"><img src="m/g-boze1.jpg" width="480" height="270" alt="" loading="lazy"><img src="m/g-boze2.jpg" width="480" height="270" alt="" loading="lazy"><img src="m/g-boze3.jpg" width="480" height="270" alt="" loading="lazy"><img src="m/g-boze4.jpg" width="480" height="270" alt="" loading="lazy"><img src="m/g-boze5.jpg" width="480" height="270" alt="" loading="lazy"><img src="m/g-boze6.jpg" width="480" height="270" alt="" loading="lazy"><img src="m/g-boze7.jpg" width="480" height="270" alt="" loading="lazy"><img src="m/g-boze8.jpg" width="480" height="270" alt="" loading="lazy"><span class="cap"><b class="n">Boze シェーダー　#everyday1boze</b><span class="by">2020　制作 kaiware</span></span></a>
 </section>
 
-<section id="raireki"><div class="head"><h2 class="t bar"><span>来歴</span></h2></div>
+<section id="raireki"><div class="head"><h2 class="t bar"><span>これまで</span></h2></div>
   <div class="sheet">
     <div class="year"><h3 class="t">2026</h3><ul><li><div><b>On B徒-無</b><small>主催</small></div></li><li><div><b><a href="https://www.youtube.com/watch?v=ZQQQV-jPCNY">LAYRA「ハルシネーション」Music Video</a></b><small>VR 空間、撮影</small></div></li><li><div><b>Project Circles -ミクたちとの共振-<i>『きくおミクの誕生とよるとうげ』</i></b><small>監督</small></div></li><li><div><b>Sanrio Virtual Festival 2026「D.D.D.」</b><small>VJ</small></div></li><li><div><b>PULSE DOME『よるとうげ』</b><small>監督</small></div></li></ul></div>
     <div class="year"><h3 class="t">2025</h3><ul><li><div><b>THE LUV BUGS Vol.3</b><small>VJ</small></div></li><li><div><b><a href="https://www.youtube.com/watch?v=d6XynzpP2_s">Mikkabouzu Festival 2025 Summer Edition <i>-半信半疑-</i></a></b><small>主催</small></div></li><li><div><b><a href="https://www.youtube.com/watch?v=CDTDFKmPdSo">きくお『よるとうげ』まとめ動画</a></b><small>監督、映像</small></div></li><li><div><b><a href="https://www.youtube.com/watch?v=kjqlKn4JySg">Mikkabouzu Festival 2025 -半信半疑-</a></b><small>主催</small></div></li></ul></div>
