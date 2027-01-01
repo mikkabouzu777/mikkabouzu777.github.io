@@ -82,11 +82,12 @@ h2 .by{display:block;margin-top:8px;font-weight:400}
 .prize{display:flex;flex-wrap:wrap;gap:18px clamp(28px,4vw,64px);margin-top:34px;font-size:15px}
 .prize a{text-decoration:none}
 .prize span{text-decoration:underline;text-decoration-thickness:1px}
-.many{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,5vw,76px) clamp(36px,5vw,84px);align-items:start;margin-top:clamp(64px,9vw,150px)}
-.many .visor{width:105%;margin-left:-5%}   /* 角が丸く引っ込む分だけ左へ出して、下の文字と左をそろえて見せる */
-.many .visor::before{content:"";position:absolute;left:-3.5%;right:-3.5%;top:27%;height:24%;background:var(--sumi)}
+.many{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,5vw,76px) max(36px,5vw);align-items:start;margin-top:clamp(64px,9vw,150px)}
+.many .visor{width:108%;margin-inline:-4%}   /* 角が丸く引っ込む分だけ外へ出して、下の文字と左をそろえて見せる。左右は同じだけ */
+.many .visor::before{content:"";position:absolute;left:max(-3%,-16px);right:max(-3%,-16px);top:27%;height:24%;background:var(--sumi)}
 .many .n{margin-top:12px}
-@media(min-width:701px){.prize+.many{grid-template-columns:1fr 1fr;column-gap:7.5vw;width:calc(var(--c) + var(--w)*1.075)}.many .visor::before{inset-inline:calc(clamp(20px,3.4vw,56px)*-.4)}}   /* 仕事は 2 つずつ、右端をよるとうげにそろえる。ベルトは隣に触れない長さ */
+@media(min-width:701px){.prize+.many{grid-template-columns:1fr 1fr;column-gap:7.5vw}}   /* 仕事は 2 つずつ。広い画面では真ん中に置き、左右の余白を同じにする */
+@media(min-width:1101px){.prize+.many{width:calc(var(--c) + var(--w)*1.075);margin-inline:auto}.prize+.many .visor::before{inset-inline:-3%}}
 
 /* ライブ */
 #live{background:var(--yami);overflow:clip;padding-bottom:13vw}
@@ -248,7 +249,7 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
   #vr [data-pose]{height:50vw;left:auto;right:-3vw;bottom:-34vw;translate:none}
   .lens .v .by{max-width:60vw}
   .prize{margin:30vw 0 0;flex-direction:column;gap:14px}
-  .many{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 30px;margin-top:56px}
+  .many{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 32px;margin-top:56px}
   #tickets{overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;padding:48px 20px 64px;gap:20px}
   #tickets::-webkit-scrollbar{display:none}
   #tickets button{flex:none;width:76vw;scroll-snap-align:center}
