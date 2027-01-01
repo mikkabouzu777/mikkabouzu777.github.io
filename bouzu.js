@@ -341,10 +341,9 @@ const CROWN=V(0,1.3,-.03), eto=[];
  make(6,g=>{two(k=>ear(g,k*26,60,.13,.24,B,P,{u:V(k*.28,1,-.05)}));for(const [e,h] of [[62,.15],[74,.19],[88,.21],[103,.21],[118,.2],[133,.18],[148,.16]])ear(g,0,e,.17,h,K,null,{u:dir(0,e).add(V(0,0,-.35)),f:V(1,0,0)});
    for(const [x,l] of [[-.05,.12],[0,.15],[.05,.11]])horn(g,[skin(0,70,.02),skin(x*120,60,.03),skin(x*200,60-l*130,.012)],.034,K)},
   g=>{for(const x of [-.03,0,.03])horn(g,[V(x,-.02,0),V(x-.05,.03,-.12),V(x-.15,-.06,-.22),V(x-.2,-.24,-.2)],.045,K,t=>Math.max(.15,.7+.6*t-1.2*t*t))});
- make(10,g=>{two(k=>ear(g,k*50,60,.2,.34,B,null,{u:V(k*.66,-1,.1),f:V(k*.8,.1,1),sink:-.01,r:2}));ball(g,.034,K,skin(0,0,.008),1.25,.85,.8)},
+ make(10,g=>{two(k=>ear(g,k*50,60,.2,.34,B,null,{u:V(k*.66,-1,.1),f:V(k*.8,.1,1),sink:-.01,r:2}))},
   g=>horn(g,[V(0,-.04,0),V(-.08,-.02,-.12),V(-.22,.06,-.16),V(-.26,.2,-.1),V(-.18,.26,-.06),V(-.13,.2,-.05)],.058,B,x=>1-x*.3));
- make(11,g=>{two(k=>{ear(g,k*44,54,.16,.17,B,P,{u:V(k*.5,1,-.05)});const o=skin(k*15,-19,-.01);horn(g,[o,o.clone().add(V(k*.045,.005,.035)),o.clone().add(V(k*.06,.075,.04))],.021,W)});
-   const o=skin(0,-3,.0);put(g,new THREE.CylinderGeometry(.062,.07,.05,24).rotateX(90*D),B,o.clone().add(V(0,0,.02)));two(k=>ball(g,.013,K,o.clone().add(V(k*.023,0,.045)),1,1.5,.6));
+ make(11,g=>{two(k=>{ear(g,k*62,48,.17,.18,B,P,{u:V(k*.7,1,-.05)});for(const x of [.17,.34])horn(g,Array.from({length:13},(_,i)=>{const e=(54+i*7)*D,d=V(k*x,S(e),Math.cos(e)).normalize();return d.multiplyScalar(shell(d)-.006).add(HEAD).sub(CROWN)}),.022,B,t=>1-Math.abs(t-.5)*1.1)});   /* うり坊のしま */
    for(const [e,h] of [[78,.11],[92,.13],[106,.13],[120,.12],[134,.1]])ear(g,0,e,.11,h,K,null,{u:dir(0,e).add(V(0,0,-.5)),f:V(1,0,0)})},
   g=>horn(g,[V(0,-.06,0),V(-.02,-.05,-.1),V(-.06,-.12,-.15)],.022,B))}
 /* 袖は重さで下へ垂れ、体に入らない */
