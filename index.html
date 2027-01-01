@@ -218,7 +218,7 @@ img[src$="bfes2.jpg"]{object-position:50% 12%}
 #raireki{--p:clamp(28px,4vw,64px);background:var(--shu);color:#fff;padding:var(--p) var(--g) clamp(64px,8vw,130px);display:grid;grid-template-columns:calc(var(--col)*1.3) minmax(0,1fr);gap:clamp(20px,2.4vw,38px) calc(var(--g)*.6)}
 .head{grid-column:1/-1;white-space:nowrap}
 .sheet{grid-column:2}
-.year{position:relative;display:grid;grid-template-columns:clamp(96px,10vw,150px) minmax(0,1fr);gap:20px;padding:26px clamp(18px,2.4vw,36px);background:#fff;color:var(--sumi)}
+.year{display:grid;grid-template-columns:clamp(96px,10vw,150px) minmax(0,1fr);gap:20px;padding:26px clamp(18px,2.4vw,36px);background:#fff;color:var(--sumi)}
 .year:nth-child(even){background:#efeeeb}
 .year h3{margin-block:0;font-size:clamp(30px,3vw,46px);line-height:1.15;font-feature-settings:normal}
 .year ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:20px 28px}
@@ -226,9 +226,8 @@ img[src$="bfes2.jpg"]{object-position:50% 12%}
 .year i{font-style:normal;white-space:nowrap}
 .year b:has(a):not(:focus-within){clip-path:inset(-.4em 0 -.4em var(--ink,0em))}
 .year small{display:block;margin-top:2px;font-size:14px;color:#5b5653}
-/* 坊主は、表の左を年から年へついていく */
-.year [data-pose]{height:min(15vw,34svh);right:calc(100% + var(--g)*.6 + var(--col)*.16);top:50%;translate:0 -50%}
-.year:first-child [data-pose]{top:62%}
+/* 坊主は雲に乗って、表の左を上から下へついていく。高さは bouzu.js が決める */
+#raireki [data-pose]{--w:calc(var(--g) + var(--col)*1.3);--h:min(16.5vw,36svh,var(--w)*1.08);height:var(--h);left:calc(var(--w)*.52 - var(--h)*.4);top:calc(var(--p)*2 + 66px)}   /* --w は表の左の通り道 */
 
 /* 終わり */
 #end{--m:min(27vw,62svh);background:var(--kesa);height:calc(var(--m) + clamp(70px,7vw,120px));overflow:clip}
@@ -335,7 +334,7 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
   .sheet{margin-right:21vw}   /* 右の朱の帯は、坊主の通り道 */
   .year{grid-template-columns:1fr;gap:12px;padding:22px 12px 22px 16px}
   .year b{font-size:16px}
-  .year [data-pose],.year:first-child [data-pose]{height:29vw;right:-22.5vw;top:50%}
+  #raireki [data-pose]{height:25vw;left:auto;right:.5vw}
   dialog .line{grid-template-columns:1fr auto;padding-block:12px 10px}
   dialog .t,dialog p{grid-column:1/-1}
   dialog a{grid-area:3/1;justify-self:start}
@@ -459,16 +458,17 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
 
 <section id="raireki"><div class="head"><h2 class="t bar"><span>これまで</span></h2></div>
   <div class="sheet">
-    <div class="year"><div data-pose="pray"></div><h3 class="t">2026</h3><ul><li><div><b><a href="https://www.youtube.com/watch?v=zKJHprf1uFA">On B徒</a></b><small>主催</small></div></li><li><div><b><a href="https://www.youtube.com/watch?v=ZQQQV-jPCNY">LAYRA「ハルシネーション」Music Video</a></b><small>VR 空間、撮影</small></div></li><li><div><b>Project Circles -ミクたちとの共振-<i>『きくおミクの誕生とよるとうげ』</i></b><small>監督</small></div></li><li><div><b>Sanrio Virtual Festival 2026「D.D.D.」</b><small>VJ</small></div></li><li><div><b>PULSE DOME『よるとうげ』</b><small>監督</small></div></li><li><div><b>PULSE DOME『FRACTURE: REBORN』</b><small>ディレクション、エンジニアリング</small></div></li></ul></div>
-    <div class="year"><div data-pose="pray"></div><h3 class="t">2025</h3><ul><li><div><b>THE LUV BUGS Vol.3</b><small>VJ</small></div></li><li><div><b><a href="https://www.youtube.com/watch?v=d6XynzpP2_s">Mikkabouzu Festival 2025 Summer Edition <i>-半信半疑-</i></a></b><small>主催</small></div></li><li><div><b><a href="https://www.youtube.com/watch?v=CDTDFKmPdSo">『よるとうげ』まとめ動画</a></b><small>監督、映像</small></div></li><li><div><b><a href="https://www.youtube.com/watch?v=kjqlKn4JySg">Mikkabouzu Festival 2025 -半信半疑-</a></b><small>主催</small></div></li></ul></div>
-    <div class="year"><div data-pose="pray"></div><h3 class="t">2024</h3><ul><li><div><b><a href="https://kikuovr.booth.pm/">Kikuo VR Shop</a></b><small>デジタルアイテムショップの魅力づくり</small></div></li><li><div><b><a href="https://vrchat.com/home/world/wrld_8bbb6f61-61cf-4243-a58e-2000f2740e2b">VRChat ワールド『よるとうげ』</a></b><small>監督、ワールドモデリング</small></div></li><li><div><b>CIEL 1st VIRTUAL LIVE「空想劇-神椿市伍番街-」</b><small>一部空間制作、演出</small></div></li><li><div><b>SANRIO Virtual Festival 2024</b><small>公式アンバサダー、VJ、<i class="q">オリジナルフロートパレード主催</i></small></div></li></ul></div>
-    <div class="year"><div data-pose="pray"></div><h3 class="t">2023</h3><ul><li><div><b>POKOROCK '23『TORIENA VR特化ライブ』</b><small>ディレクション</small></div></li><li><div><b>Hop Step Sing!『ミカミカルーム』</b><small>ワールド更新、Unityエンジニア</small></div></li><li><div><b>SANRIO Virtual Festival 2023「ALT3」</b><small>VJ</small></div></li><li><div><b>講談社VRラボ　VR作品</b><small>プロトタイプ制作</small></div></li></ul></div>
-    <div class="year"><div data-pose="pray"></div><h3 class="t">2022</h3><ul><li><div><b>全天球映画『オワリズム弁慶 幻夢大演舞』</b><small>CG 映像</small></div></li><li><div><b>Nakayoku Connect</b><small>一部モデリング</small></div></li><li><div><b>TORIENA VR特化ライブ</b><small>ディレクション</small></div></li></ul></div>
-    <div class="year"><div data-pose="pray"></div><h3 class="t">2021</h3><ul><li><div><b><a href="https://www.youtube.com/watch?v=3LDoOAyyMsE">0b4k3「voices」feat. kinu</a></b><small>MV 制作</small></div></li><li><div><b>SANRIO Virtual Fes in Sanrio Puroland「ALT3」</b><small>VJ</small></div></li><li><div><b>PAM</b><small>コンセプトアート</small></div></li></ul></div>
-    <div class="year"><div data-pose="pray"></div><h3 class="t">2020</h3><ul><li><div><b><a href="https://www.youtube.com/watch?v=NyfjQTHkK9w">三日坊主を止めるな2</a></b><small>主催</small></div></li><li><div><b>VRAA02 ポータルワールド</b><small>メイン制作</small></div></li><li><div><b><a href="https://www.youtube.com/watch?v=ponUbgB1Fuk">obake「ow」</a></b><small>一部映像</small></div></li></ul></div>
-    <div class="year"><div data-pose="pray"></div><h3 class="t">2019</h3><ul><li><div><b><a href="https://styly.cc/ja/awards_end/vrtotheart-winners-announcement/">VR to the ART　1st prize『kotonoki』、<i>3rd prize『life』</i></a></b><small>制作</small></div></li><li><div><b>Virtual YouTuber 終了</b></div></li></ul></div>
-    <div class="year"><div data-pose="pray"></div><h3 class="t">2018</h3><ul><li><div><b>Virtual YouTuber 開始</b></div></li><li><div><b>三日坊主、誕生</b></div></li></ul></div>
+    <div class="year"><h3 class="t">2026</h3><ul><li><div><b><a href="https://www.youtube.com/watch?v=zKJHprf1uFA">On B徒</a></b><small>主催</small></div></li><li><div><b><a href="https://www.youtube.com/watch?v=ZQQQV-jPCNY">LAYRA「ハルシネーション」Music Video</a></b><small>VR 空間、撮影</small></div></li><li><div><b>Project Circles -ミクたちとの共振-<i>『きくおミクの誕生とよるとうげ』</i></b><small>監督</small></div></li><li><div><b>Sanrio Virtual Festival 2026「D.D.D.」</b><small>VJ</small></div></li><li><div><b>PULSE DOME『よるとうげ』</b><small>監督</small></div></li><li><div><b>PULSE DOME『FRACTURE: REBORN』</b><small>ディレクション、エンジニアリング</small></div></li></ul></div>
+    <div class="year"><h3 class="t">2025</h3><ul><li><div><b>THE LUV BUGS Vol.3</b><small>VJ</small></div></li><li><div><b><a href="https://www.youtube.com/watch?v=d6XynzpP2_s">Mikkabouzu Festival 2025 Summer Edition <i>-半信半疑-</i></a></b><small>主催</small></div></li><li><div><b><a href="https://www.youtube.com/watch?v=CDTDFKmPdSo">『よるとうげ』まとめ動画</a></b><small>監督、映像</small></div></li><li><div><b><a href="https://www.youtube.com/watch?v=kjqlKn4JySg">Mikkabouzu Festival 2025 -半信半疑-</a></b><small>主催</small></div></li></ul></div>
+    <div class="year"><h3 class="t">2024</h3><ul><li><div><b><a href="https://kikuovr.booth.pm/">Kikuo VR Shop</a></b><small>デジタルアイテムショップの魅力づくり</small></div></li><li><div><b><a href="https://vrchat.com/home/world/wrld_8bbb6f61-61cf-4243-a58e-2000f2740e2b">VRChat ワールド『よるとうげ』</a></b><small>監督、ワールドモデリング</small></div></li><li><div><b>CIEL 1st VIRTUAL LIVE「空想劇-神椿市伍番街-」</b><small>一部空間制作、演出</small></div></li><li><div><b>SANRIO Virtual Festival 2024</b><small>公式アンバサダー、VJ、<i class="q">オリジナルフロートパレード主催</i></small></div></li></ul></div>
+    <div class="year"><h3 class="t">2023</h3><ul><li><div><b>POKOROCK '23『TORIENA VR特化ライブ』</b><small>ディレクション</small></div></li><li><div><b>Hop Step Sing!『ミカミカルーム』</b><small>ワールド更新、Unityエンジニア</small></div></li><li><div><b>SANRIO Virtual Festival 2023「ALT3」</b><small>VJ</small></div></li><li><div><b>講談社VRラボ　VR作品</b><small>プロトタイプ制作</small></div></li></ul></div>
+    <div class="year"><h3 class="t">2022</h3><ul><li><div><b>全天球映画『オワリズム弁慶 幻夢大演舞』</b><small>CG 映像</small></div></li><li><div><b>Nakayoku Connect</b><small>一部モデリング</small></div></li><li><div><b>TORIENA VR特化ライブ</b><small>ディレクション</small></div></li></ul></div>
+    <div class="year"><h3 class="t">2021</h3><ul><li><div><b><a href="https://www.youtube.com/watch?v=3LDoOAyyMsE">0b4k3「voices」feat. kinu</a></b><small>MV 制作</small></div></li><li><div><b>SANRIO Virtual Fes in Sanrio Puroland「ALT3」</b><small>VJ</small></div></li><li><div><b>PAM</b><small>コンセプトアート</small></div></li></ul></div>
+    <div class="year"><h3 class="t">2020</h3><ul><li><div><b><a href="https://www.youtube.com/watch?v=NyfjQTHkK9w">三日坊主を止めるな2</a></b><small>主催</small></div></li><li><div><b>VRAA02 ポータルワールド</b><small>メイン制作</small></div></li><li><div><b><a href="https://www.youtube.com/watch?v=ponUbgB1Fuk">obake「ow」</a></b><small>一部映像</small></div></li></ul></div>
+    <div class="year"><h3 class="t">2019</h3><ul><li><div><b><a href="https://styly.cc/ja/awards_end/vrtotheart-winners-announcement/">VR to the ART　1st prize『kotonoki』、<i>3rd prize『life』</i></a></b><small>制作</small></div></li><li><div><b>Virtual YouTuber 終了</b></div></li></ul></div>
+    <div class="year"><h3 class="t">2018</h3><ul><li><div><b>Virtual YouTuber 開始</b></div></li><li><div><b>三日坊主、誕生</b></div></li></ul></div>
   </div>
+  <div data-pose="ride"></div>
 </section>
 
 <section id="end"><svg class="post" viewBox="0 0 150 206" aria-hidden="true"><path fill="#7a4e2c" d="M74 100h14v106H74z"/><path fill="#b93a1a" d="M16 104V56c0-15 8-26 18-26s18 11 18 26v48z"/><path fill="#3a1208" d="M20 101V57c0-13 6-22 14-22s14 9 14 22v44z"/><path class="lid" fill="#e4502b" stroke="#b93a1a" stroke-width="3" d="M18 102V56c0-14 7-24 16-24s16 10 16 24v46z"/></svg>
@@ -628,6 +628,6 @@ dlg.onclose=()=>$('.pic',dlg).replaceChildren();
 $('#close').onclick=()=>dlg.close();
 }
 </script>
-<script type="module" src="bouzu.js?v=e365b575"></script>
+<script type="module" src="bouzu.js?v=acccec0d"></script>
 </body>
 </html>

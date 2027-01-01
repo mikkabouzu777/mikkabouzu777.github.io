@@ -30,6 +30,7 @@ function leap(t){return t<0||t>.95?0:t<.2?-.034*S(Math.PI/2*t/.2):t<.26?lerp(-.0
 function legs(y){const a=y<0?Math.acos(Math.max(-1,1+y/.209))/D:0,u=y>0?Math.min(1,y/.06):0;return{thL:[-a-18*u,0,3],thR:[-a+8*u,0,-3],shL:[2*a+34*u,0,0],shR:[2*a+26*u,0,0],ftL:[-a+20*u,0,-3],ftR:[-a+20*u,0,3]}}
 /* 0→1。終わりに少し行き過ぎて戻る */
 const swell=x=>1+2.4*(x-1)**3+1.4*(x-1)**2;
+let rush=0;                                          /* 雲が追いかける勢い -1〜1 */
 const mix=(a,...l)=>l.reduce((v,[p,w])=>v.map((x,i)=>lerp(x,p[i],w)),a);
 /* 姿勢: 骨は度（x 左右の軸、y 縦の軸、z 前後の軸）、root は体ごと */
 const POSE={
@@ -47,10 +48,10 @@ const POSE={
     return{root:[0,-34,0,0],waist:[2+2*S(t*.9)-3*low,-24+(4*pan+10*you)*1,1.5*S(t*.7)],
     uaL:[0,-60,-40],uaR:[0,60,40],faL:[0,-50,0],faR:[0,50,0],
     thL:[-82,-4,0],thR:[-82,10,0],shL:[62+16*S(t*2),0,0],shR:[62-16*S(t*2),0,0],face:[8*k+(3-4*you)*low+3*S(t*.8)*k+nod*6*S((c-8.2)*12.5),18+3*pan*k+low*(-10+34*you),(-3+6*you)*low]}},
-  /* 合掌して読経しながら、表の年についていく。体は表の方へ向ける */
-  pray:t=>({root:[0,innerWidth>700?30:-26,0,0],waist:[4+3*S(t*1.6),0,0],
+  /* 雲に座って合掌し、表の横を飛んでついていく。rush は追いかける勢い（下へが正） */
+  ride:t=>{const k=innerWidth>700?1:-1;return{root:[3*S(t*1.1)+9*rush,k*30,k*(4*S(t*.9)-13*rush),14*S(t*1.7)],waist:[3+3*S(t*1.6)-9*Math.max(0,rush),0,-k*5*rush],
     uaL:[0,-98,-26],uaR:[0,98,26],faL:[0,-62,4],faR:[0,62,-4],haL:[0,24,96],haR:[0,-24,-96],
-    thL:[0,0,2],thR:[0,0,-2],shL:[0,0,0],shR:[0,0,0],face:[9+4*S(t*1.6),0,2*S(t*.8)]}),
+    thL:[-80-3*S(t*2),0,9],thR:[-80+3*S(t*2),0,-9],shL:[20+12*S(t*2.3),0,0],shR:[20-12*S(t*2.3),0,0],face:[5+4*S(t*1.6)-8*Math.max(0,rush),0,2*S(t*.8)]}},
   /* 席に寝そべって、ドームを見上げる。足をぶらぶらさせる */
   dome:t=>{const {c,wow,you}=sky(t),nod=step(9.6,9.8,c)*(1-step(10.8,11,c)),kick=14*S(t*2.1)*(1-wow)+20*S(c*13)*wow;return{root:[...LIE,70,0],waist:[-3+1.5*S(t*1.2)+15*wow,0,2*S(c*6.5)*wow],
     uaL:[0,-60,-40],uaR:[0,60,40],faL:[0,-50,0],faR:[0,50,0],
@@ -85,8 +86,9 @@ const seats=[...document.querySelectorAll('[data-pose]')];
 const letter=document.querySelector('.mail'),bird=document.querySelector('.bird'),wing=document.querySelector('.wing'),posts=[...document.querySelectorAll('.post')],post=posts[0];let home={x:0,y:0,sx:0,sy:0};   /* 最後のページの左上と、ポストの差し入れ口 */
 let spot=[];
 function survey(){
-  spot=seats.map(s=>{const r=s.getBoundingClientRect();return{x:r.left+scrollX+r.width/2,y:r.top+scrollY+r.height/2,h:r.height,p:s.dataset.pose,e:(s.closest('.year')?.querySelector('h3').textContent-4)%12}});   /* e: 干支の番号 */
+  spot=seats.map(s=>{const r=s.getBoundingClientRect();return{x:r.left+scrollX+r.width/2,y:r.top+scrollY+r.height/2,h:r.height,p:s.dataset.pose}});
   for(const s of spot)s.t=s.y-(s.p==='dome'?innerHeight*.28:0);   /* t: 画面の真ん中がここへ来たら、その居場所にいる。客席は区画の下にあるので、早めに座る */
+  {const r=document.querySelector('.sheet').getBoundingClientRect(),s=spot.find(s=>s.p==='ride');s.t=r.top+scrollY+s.h*.5;s.out=r.bottom+scrollY-s.h*.45}   /* 雲は、表の上の端から下の端まで動く */
   const px=Math.round(Math.min(1200,BOX*Math.max(...spot.map(s=>s.h))/UNIT*Math.min(devicePixelRatio,2)));
   if(cv.width!==px)gl.setSize(px,px,false);
   const e=post.parentElement.getBoundingClientRect(),q=post.parentElement.querySelector('[data-pose]').getBoundingClientRect();
@@ -180,6 +182,13 @@ const chair=new THREE.Group();
  for(const k of [1,-1]){add(box(.065,.36,.03,.03),deep,k*.325,.408,.03,104*D);add(box(.035,.29,.06,.014),red,k*.325,.24,-.02)}   /* 肘掛け */
  const leg=new THREE.Group();leg.position.set(0,.05,-.06);leg.quaternion.setFromEuler(new THREE.Euler(LIE[0]*D,LIE[1]*D,LIE[2]*D)).invert();chair.add(leg);
  add(new THREE.CylinderGeometry(.06,.06,.3,18),iron,0,-.15,0,0,leg);add(new THREE.CylinderGeometry(.24,.26,.04,28),iron,0,-.3,0,0,leg);chair.visible=false;model.add(chair)}
+/* 乗る雲。平たい玉を集めて、横へ尾を引く */
+const cloud=new THREE.Group(),wisps=[];
+{const w=toon(0xffffff),c=toon(0xf6e6d2),puff=(x,y,z,r,m=w)=>{const o=new THREE.Mesh(new THREE.SphereGeometry(r,24,16),m);o.position.set(x,y,z);o.scale.y=.74;cloud.add(o)};
+ for(const p of [[0,-.03,.02,.27],[-.27,-.03,.05,.2],[.28,-.02,.02,.21],[-.46,-.05,.0,.13],[.47,-.05,.03,.14],[-.13,-.03,.22,.19],[.16,-.04,.22,.18],[-.1,-.02,-.2,.2],[.16,-.02,-.18,.2]])puff(...p);
+ for(const p of [[-.02,-.13,.06,.24],[-.27,-.12,.04,.17],[.28,-.12,.04,.18]])puff(...p,c);
+ for(const [x,r] of [[-.5,.1],[.52,.085],[-.4,.065],[.6,.055]]){puff(x,0,-.05,r);wisps.push(cloud.children.at(-1))}   /* 動いている間だけ引く、ちぎれ雲 */
+ cloud.visible=false;model.add(cloud)}
 let face;model.traverse(o=>{if(o.isMesh&&o.morphTargetInfluences)face=o});
 /* 片目をつぶる形。まばたきの形から、左目だけを取り出す */
 const WINK=face.morphTargetInfluences.length;{const m=face.geometry.morphAttributes.position,q=m[face.morphTargetDictionary.close].clone(),p=face.geometry.attributes.position;for(let i=0;i<p.count;i++)if(p.getX(i)<0)q.setXYZ(i,0,0,0);m.push(q);face.morphTargetInfluences.push(0)}
@@ -285,9 +294,9 @@ function wield(t){const {draw,show,dab,line,lift}=easel(t),s=STUDIO,H=HOLD,q=bod
   brush.position.copy(v(0).applyMatrix4(q));brush.quaternion.setFromUnitVectors(V(0,1,0),d);
   return k=>({e:H.e[k>0?1:0],l:H.e[k>0?3:2],...hold(k,k>0?GRIP.L:GRIP.R,brush.position.clone().addScaledVector(d,k>0?-GAP:GAP),0,d.clone().negate(),v(k>0?3:2).applyQuaternion(Qb))})}
 /* 封筒と便せんを動かし、手をその端へ運ぶ */
-function grasp(wWait,wPray,wPaint,t,wSit,wDome){
+function grasp(wWait,wRide,wPaint,t,wSit,wDome){
   for(const a of arms){a.stretch=1;for(const f of a.fingers)f.b.quaternion.copy(f.rest)}
-  if(wPray>.001)for(const a of arms)reach(a,PRAY(a.side),wPray);
+  if(wRide>.001){const up=step(.3,.75,rush);for(const a of arms)reach(a,up>0?between(PRAY(a.side),CHEER(a.side),up,a.side*.12):PRAY(a.side),wRide)}   /* 勢いがつくと両手を上げる */
   if(wPaint>.001){const g=wield(t);for(const a of arms)reach(a,g(a.side),wPaint)}
   if(wDome>.001)for(const a of arms)reach(a,ARMREST(a.side),wDome);
   if(wSit>.001){film(t);for(const a of arms)reach(a,cameraman(a.side,t),wSit)}
@@ -309,43 +318,6 @@ function clear(){
   for(const {up,own,held,sleeve,cloth,side} of arms){const pts=[...own,...held.filter(([o])=>o.scale.x>.5).flatMap(h=>h[1])],body=own.slice(1);
     for(let n=0;n<14&&ease(up,size,pts,body);n++);}
 }
-/* 干支。耳や角を頭の丸みに沿って付ける。番号は子=0 から亥=11。表の年が変わるたびに、くるっと回って付け替わる */
-const CROWN=V(0,1.3,-.03), eto=[];
-{const W=0xffffff,K=0x24232a,C=0xf3e3c4,B=0x8f5632,Y=0xf6a51c,P=0xf0ac97,G=0xcfc8bd,mats={},mat=c=>mats[c]??=toon(c);
- const dir=(az,el)=>V(S(az*D)*Math.cos(el*D),S(el*D),Math.cos(az*D)*Math.cos(el*D)), skin=(az,el,out=0)=>{const d=dir(az,el);return d.clone().multiplyScalar(shell(d)+out).add(HEAD).sub(CROWN)};
- const up=(u,f=V(0,0,1))=>{const y=u.clone().normalize(),z=f.clone().addScaledVector(y,-f.dot(y)).normalize();return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(y.clone().cross(z),y,z))};
- const put=(g,geo,c,p,q)=>{const m=new THREE.Mesh(geo,mat(c));m.position.copy(p);if(q)m.quaternion.copy(q);g.add(m);return m};
- const leaf=(w,h,r=.5,d=.02)=>{const s=new THREE.Shape();if(r>1){s.moveTo(0,0);s.bezierCurveTo(-w*.6,0,-w*.74,h*.8,-w*.2,h*.97);s.quadraticCurveTo(0,h*1.02,w*.2,h*.97);s.bezierCurveTo(w*.74,h*.8,w*.6,0,0,0)}   /* たれ耳は、付け根も丸い */
-   else{s.moveTo(-w*.28,0);s.bezierCurveTo(-w*.75,h*r,-w*.3,h*.95,0,h);s.bezierCurveTo(w*.3,h*.95,w*.75,h*r,w*.28,0)}return new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelSize:.012,bevelThickness:.012,bevelSegments:3,curveSegments:14})};
- const ear=(g,az,el,w,h,c,i,{r=.5,u=dir(az,el),f=V(S(az*D)*.55,0,1),sink=-.03}={})=>{const q=up(u,f),p=skin(az,el,sink);put(g,leaf(w,h,r),c,p,q);if(i!=null)put(g,leaf(w*.56,h*.72,r,.012),i,p.clone().add(V(0,h*.07,.024).applyQuaternion(q)),q)};
- const horn=(g,pts,r,c,thin=x=>1-x*.85,n=26)=>{const k=new THREE.CatmullRomCurve3(pts),geo=new THREE.TubeGeometry(k,n,r,12,false),a=geo.attributes.position,o=V();for(let i=0;i<=n;i++){const q=k.getPointAt(i/n),s=Math.max(.02,thin(i/n));for(let j=0;j<=12;j++){const e=i*13+j;o.fromBufferAttribute(a,e).sub(q).multiplyScalar(s).add(q);a.setXYZ(e,o.x,o.y,o.z)}}geo.computeVertexNormals();return put(g,geo,c,V())};
- const ball=(g,r,c,p,sx=1,sy=1,sz=1)=>put(g,new THREE.SphereGeometry(r,18,14),c,p).scale.set(sx,sy,sz), two=f=>{f(1);f(-1)};
- const make=(n,head,tail)=>{const a=new THREE.Group(),b=new THREE.Group();head(a);carry('face',a,CROWN.toArray());if(tail)tail(b);carry('spine',b,[0,.24,-.15]);a.visible=b.visible=false;eto[n]=[a,b]};
- make(0,g=>two(k=>{const q=up(dir(k*58,46),V(k*.35,0,1)),p=skin(k*52,50,.1);put(g,new THREE.CylinderGeometry(.165,.165,.03,30).rotateX(90*D),G,p,q);put(g,new THREE.CylinderGeometry(.115,.115,.02,30).rotateX(90*D),P,p.clone().add(V(0,0,.018).applyQuaternion(q)),q);for(const y of [-.05,0,.05]){const o=skin(k*26,-9,.0);horn(g,[o,o.clone().add(V(k*.12,y*.7,.05)),o.clone().add(V(k*.24,y*2,.02))],.0065,K,()=>1)}}),
-  g=>horn(g,[V(0,-.06,0),V(.02,-.1,-.14),V(-.16,-.02,-.26),V(-.3,.12,-.24),V(-.38,.1,-.2)],.02,P,x=>1-x*.6));
- make(1,g=>two(k=>{const o=skin(k*52,52,-.02);horn(g,[o,o.clone().add(V(k*.13,.03,.02)),o.clone().add(V(k*.2,.14,.05)),o.clone().add(V(k*.15,.27,.07))],.052,C);ear(g,k*78,34,.13,.2,K,P,{u:V(k,-.12,0)})}),
-  g=>{horn(g,[V(0,-.04,0),V(-.06,-.02,-.12),V(-.2,-.08,-.18),V(-.27,-.2,-.16)],.018,K,()=>1);ball(g,.045,K,V(-.28,-.24,-.155),.8,1.3,.8)});
- make(2,g=>{two(k=>{const q=up(dir(k*42,56),V(k*.3,0,1)),p=skin(k*44,55,.055);put(g,new THREE.CylinderGeometry(.118,.118,.035,28).rotateX(90*D),K,p,q);put(g,new THREE.CylinderGeometry(.084,.084,.02,28).rotateX(90*D),Y,p.clone().add(V(0,-.008,.018).applyQuaternion(q)),q)});
-   for(const [el,w] of [[58,13],[50,10],[42,14]])horn(g,[-1,-.5,0,.5,1].map(x=>skin(x*w,el,.002)),.019,K,()=>1);horn(g,[58,54,50,46,42].map(e=>skin(0,e,.002)),.019,K,()=>1)},
-  g=>{const q=[V(0,-.06,0),V(-.04,-.1,-.14),V(-.2,-.04,-.24),V(-.32,.1,-.22),V(-.32,.24,-.18)],c=new THREE.CatmullRomCurve3(q);horn(g,q,.038,Y,()=>1);for(const t of [.35,.55,.75])put(g,new THREE.TorusGeometry(.034,.011,8,18),K,c.getPointAt(t),new THREE.Quaternion().setFromUnitVectors(V(0,0,1),c.getTangentAt(t)));ball(g,.042,K,q[4])});
- make(3,g=>{ear(g,16,66,.15,.46,W,P,{r:.62,u:V(.2,1,-.1)});ear(g,-16,66,.15,.46,W,P,{r:.62,u:V(-.28,1,-.1)})},g=>ball(g,.08,W,V(0,-.04,-.05)));
- make(4,g=>{two(k=>{const o=skin(k*30,60,-.02),a=(x,y,z)=>o.clone().add(V(k*x,y,z));horn(g,[o,a(.05,.11,-.02),a(.12,.2,-.05),a(.14,.33,-.08)],.034,Y,x=>1-x*.6);horn(g,[a(.05,.11,-.02),a(0,.19,.02),a(-.01,.25,.04)],.025,Y,x=>1-x*.6);horn(g,[a(.115,.2,-.05),a(.2,.25,-.03),a(.24,.32,-.02)],.022,Y,x=>1-x*.6);
-    ear(g,k*72,36,.1,.19,W,null,{u:V(k,.25,-.3)});const w=skin(k*24,-13,.0);horn(g,[w,w.clone().add(V(k*.13,.03,.07)),w.clone().add(V(k*.26,-.05,.06)),w.clone().add(V(k*.36,.02,.0))],.013,W,x=>1-x*.5)});
-    for(const e of [70,90,110,130,150])ear(g,0,e,.13,.15,W,null,{u:dir(0,e).add(V(0,0,-.5)),f:V(1,0,0)})},
-  g=>{horn(g,[V(0,-.06,0),V(-.04,-.12,-.16),V(-.22,-.08,-.24),V(-.36,.04,-.18)],.06,Y)});
- make(5,g=>{const axis=V(.06,1,-.2).normalize(),ex=V(1,0,0).addScaledVector(axis,-axis.x).normalize(),ez=ex.clone().cross(axis),N=46,q=[];
-   for(let i=0;i<=N;i++){const x=i/N,a=(-150+x*530)*D,A=(54-x*24)*D,d=axis.clone().multiplyScalar(Math.cos(A)).addScaledVector(ex,S(A)*S(a)).addScaledVector(ez,S(A)*Math.cos(a)).normalize();q.push(d.clone().multiplyScalar(shell(d)+.03).add(HEAD).sub(CROWN))}
-   const l=q.at(-1),h=l.clone().add(V(.0,.2,.1));q.push(l.clone().add(V(.02,.05,.07)),l.clone().add(V(.03,.13,.05)),h);horn(g,q,.046,W,x=>x<.35?.12+x*2.5:1,110);   /* 頭に巻きつき、額の上で鎌首を上げる */
-   ball(g,.078,W,h.clone().add(V(0,.02,.05)),1.02,.74,1.3);two(k=>ball(g,.017,K,h.clone().add(V(k*.052,.045,.1)),.8,1.15,.8));
-   const t=h.clone().add(V(0,.005,.14));two(k=>horn(g,[t,t.clone().add(V(0,-.004,.05)),t.clone().add(V(k*.016,-.012,.085))],.008,0xe4502b,()=>1,10))});
- make(6,g=>{two(k=>ear(g,k*26,60,.13,.24,B,P,{u:V(k*.28,1,-.05)}));for(const [e,h] of [[62,.15],[74,.19],[88,.21],[103,.21],[118,.2],[133,.18],[148,.16]])ear(g,0,e,.17,h,K,null,{u:dir(0,e).add(V(0,0,-.35)),f:V(1,0,0)});
-   for(const [x,l] of [[-.05,.12],[0,.15],[.05,.11]])horn(g,[skin(0,70,.02),skin(x*120,60,.03),skin(x*200,60-l*130,.012)],.034,K)},
-  g=>{for(const x of [-.03,0,.03])horn(g,[V(x,-.02,0),V(x-.05,.03,-.12),V(x-.15,-.06,-.22),V(x-.2,-.24,-.2)],.045,K,t=>Math.max(.15,.7+.6*t-1.2*t*t))});
- make(10,g=>{two(k=>ear(g,k*50,60,.2,.34,B,null,{u:V(k*.66,-1,.1),f:V(k*.8,.1,1),sink:-.01,r:2}))},
-  g=>horn(g,[V(0,-.04,0),V(-.08,-.02,-.12),V(-.22,.06,-.16),V(-.26,.2,-.1),V(-.18,.26,-.06),V(-.13,.2,-.05)],.058,B,x=>1-x*.3));
- make(11,g=>{two(k=>{ear(g,k*62,48,.17,.18,B,P,{u:V(k*.7,1,-.05)});for(const x of [.17,.34])horn(g,Array.from({length:13},(_,i)=>{const e=(54+i*7)*D,d=V(k*x,S(e),Math.cos(e)).normalize();return d.multiplyScalar(shell(d)-.006).add(HEAD).sub(CROWN)}),.022,B,t=>1-Math.abs(t-.5)*1.1)});   /* うり坊のしま */
-   for(const [e,h] of [[78,.11],[92,.13],[106,.13],[120,.12],[134,.1]])ear(g,0,e,.11,h,K,null,{u:dir(0,e).add(V(0,0,-.5)),f:V(1,0,0)})},
-  g=>horn(g,[V(0,-.06,0),V(-.02,-.05,-.1),V(-.06,-.12,-.15)],.022,B))}
 /* 袖は重さで下へ垂れ、体に入らない */
 function drape(size){for(const {sleeve,cloth,side} of arms){
     piv.setFromMatrixPosition(sleeve.matrixWorld);hitP.copy(cloth[3][1]).applyMatrix4(cloth[3][0].matrixWorld).sub(piv).normalize();RQ.setFromUnitVectors(hitP,DOWN).slerp(NONE,.25);
@@ -357,11 +329,11 @@ const shut=face.morphTargetDictionary.close;
 let next=2;
 const blink=t=>{const d=t-next;if(d<0)return 0;if(d>.3){next=t+(Math.random()<.2?.12:2+Math.random()*4);return 0}
   return d<.08?step(0,.08,d):d<.12?1:1-step(.12,.3,d)};
-const MOUTH={fall:t=>[4,1],vr:t=>[2,.5+.5*S(t*.9)],live:t=>[0,Math.abs(S(t*4.2))],dome:t=>{const {wow,you}=sky(t);return you>.5?[0,.85]:wow>.5?[0,.8+.2*S(t*9)]:[S(t*.7)>.2?1:4,.5]},sit:t=>{const {low,you}=reel(t);return you>.5?[0,.8]:low>.5?[4,.4]:[1,.45]},pray:t=>[S(t*1.1)>0?0:4,.3+.7*Math.abs(S(t*5.2))],paint:t=>{const {draw,show}=easel(t);return show>.5?[0,.75]:draw>.5?[4,.55]:[S(t*.9)>.3?1:4,.45]},hang:t=>[1,.6],wait:t=>{const {joy,see,read,glad}=wait(clock);return joy+glad>.4?[0,.6+.4*Math.abs(S(t*9))]:read>.5?[S(t*1.3)>0?0:4,.15+.45*Math.abs(S(t*4.6))]:see>.5?[4,.8]:[1,.4]}};
+const MOUTH={fall:t=>[4,1],vr:t=>[2,.5+.5*S(t*.9)],live:t=>[0,Math.abs(S(t*4.2))],dome:t=>{const {wow,you}=sky(t);return you>.5?[0,.85]:wow>.5?[0,.8+.2*S(t*9)]:[S(t*.7)>.2?1:4,.5]},sit:t=>{const {low,you}=reel(t);return you>.5?[0,.8]:low>.5?[4,.4]:[1,.45]},ride:t=>rush>.45?[0,.9]:[S(t*1.1)>0?0:4,.3+.7*Math.abs(S(t*5.2))],paint:t=>{const {draw,show}=easel(t);return show>.5?[0,.75]:draw>.5?[4,.55]:[S(t*.9)>.3?1:4,.45]},hang:t=>[1,.6],wait:t=>{const {joy,see,read,glad}=wait(clock);return joy+glad>.4?[0,.6+.4*Math.abs(S(t*9))]:read>.5?[S(t*1.3)>0?0:4,.15+.45*Math.abs(S(t*4.6))]:see>.5?[4,.8]:[1,.4]}};
 
 const E=new THREE.Euler(), Q=new THREE.Quaternion(), U=new THREE.Quaternion();
 const part=(P,k)=>k==='w1'||k==='w2'?P.waist?P.waist.map(v=>v/2):FLAT:P[k]||FLAT;   /* 腰の曲げは背骨の二か所に分ける */
-function pose(a,b,w,t,hop){
+function pose(a,b,w,t){
   const A=POSE[a](t),B=POSE[b](t);
   for(const k in bones){
     const o=bones[k],p=part(A,k),q=part(B,k);
@@ -369,7 +341,7 @@ function pose(a,b,w,t,hop){
     U.copy(o.up).invert();o.b.quaternion.copy(U).multiply(Q).multiply(o.up).multiply(o.rest);
   }
   const r=[0,1,2,3,4].map(i=>lerp(A.root[i]||0,B.root[i]||0,w));
-  turn.rotation.set((r[0]-(hop?0:360*w))*D,(r[1]+(hop?360*w:0))*D,r[2]*D);
+  turn.rotation.set((r[0]-360*w)*D,r[1]*D,r[2]*D);
   return r;
 }
 /* 手紙: 鳥が上から運んできて、郵便受けの真上で落とす。郵便受けは受け取ってはずみ、旗が上がる */
@@ -384,23 +356,23 @@ function send(h,near){
   for(const p of posts)p.style.transform=b?`scale(${(1+b*.6).toFixed(3)},${(1-b).toFixed(3)})`:'';flag.classList.toggle('up',near>.98&&f>0&&f<1.6);const reachIn=near>.98&&f>1.5&&f<3;lid.classList.toggle('open',reachIn);posts[1].classList.toggle('over',reachIn)}
 let since=0;
 let wear=null,ahead=true;                            /* wear: ゴーグルの出ぐあい 0〜1　ahead: 下へ進んでいるか */
+let sky0=null;                                       /* 雲のいる高さ */
 let way=null,last=0;                                 /* way: 何番目の居場所にいるか（1.5 なら 1 と 2 のあいだ） */
 function draw(ms){
   const t=still?0:ms/1000,mid=scrollY+innerHeight/2,n=spot.length;
   let i=0;while(i<n-2&&spot[i+1].t<=mid)i++;
   const end=scrollY+innerHeight>=document.documentElement.scrollHeight-4;
-  let to=end?n-1:i+step(.3,.74,1-(spot[i+1].t-mid)/Math.min(spot[i+1].t-spot[i].t,innerHeight*(innerWidth<=700&&(spot[i].p==='dome'||spot[i+1].p==='dome')?.7:1.35)));   /* 次の居場所の手前でだけ飛ぶ */
-  const year=k=>spot[k]?.p==='pray',go=way!==null&&!end&&year(i)&&year(i+1)&&year(Math.round(way));if(go)to=Math.round(to);   /* 表の中では、年と年の間で止まらない */
+  const to=end?n-1:i+step(.3,.74,1-(spot[i+1].t-mid)/Math.min(spot[i+1].t-(spot[i].out??spot[i].t),innerHeight*(innerWidth<=700&&(spot[i].p==='dome'||spot[i+1].p==='dome')?.7:1.35)));   /* 次の居場所の手前でだけ飛ぶ */
   const dt=Math.min(.1,(ms-last)/1000);if(way!==null&&to!==way)ahead=to>way;
-  way=way===null||still?to:go?way+Math.sign(to-way)*Math.min(Math.abs(to-way),dt*2*Math.max(1,Math.abs(to-way)*2)):to+(way-to)*Math.exp(-dt*13);last=ms;
+  way=way===null||still?to:to+(way-to)*Math.exp(-dt*13);last=ms;
   if(Math.abs(way-to)<.0005)way=to;
+  {const s=spot.find(s=>s.p==='ride'),goal=Math.max(s.t,Math.min(s.out,mid)),there=Math.abs(way-spot.indexOf(s))<1;sky0=sky0===null||still||!there?goal:goal+(sky0-goal)*Math.exp(-dt*3.4*(1+((sky0-goal)/innerHeight*4.5)**2));s.y=sky0;rush=Math.max(-1,Math.min(1,(goal-sky0)/innerHeight*2.6))}   /* 少し遅れて追いかける。離れるほど速い */
   i=Math.min(n-2,Math.floor(way));const w=way-i,a=spot[i],b=spot[i+1],pa=a.p,pb=b.p;
-  const hop=pa==='pray'&&pb==='pray',up=S(Math.PI*w);   /* 年から年へは、立ったままくるっと回って跳ぶ */
-  const h=lerp(a.h,b.h,w)*(1-(hop?0:innerWidth<700?.5:.3)*up),k=h/UNIT,x=lerp(a.x,b.x,w),y=lerp(a.y,b.y,w)-(hop?h*.16*up:0);
+  const h=lerp(a.h,b.h,w)*(1-(innerWidth<700?.5:.3)*S(Math.PI*w)),k=h/UNIT,x=lerp(a.x,b.x,w),y=lerp(a.y,b.y,w);
   cv.style.transform=`translate3d(${x-BOX*k/2}px,${y-BOX*k/2}px,0) scale(${k})`;
   if(y+BOX*k/2<scrollY-200||y-BOX*k/2>scrollY+innerHeight+200)return;
   const near=(pa==='wait'?1-w:0)+(pb==='wait'?w:0);since=near<.98?t:since;clock=t-since;
-  const r=pose(pa,pb,w,t,hop);place.position.set(r[4]*UNIT/600,r[3]*UNIT/600,0);place.scale.setScalar(UNIT/TALL);
+  const r=pose(pa,pb,w,t);place.position.set(r[4]*UNIT/600,r[3]*UNIT/600,0);place.scale.setScalar(UNIT/TALL);
   const on=n=>Math.max(.0001,(pa===n?1-w:0)+(pb===n?w:0));
   /* ゴーグルは、宙返りで顔が向こうを向いたら、頭の中からにゅっと出る。外す時も同じところで引っ込む。速く回る時は、正面を向く前に終わらせる */
   const worn=(w<(ahead?.3:.7)?pa:pb)==='vr',spin=(ahead?w-.3:.7-w)/.5;wear=wear===null||still?+worn:worn?Math.min(1,Math.max(spin-.2,wear+dt/.34)):Math.max(0,Math.min(1-spin,wear-dt/.34));
@@ -408,12 +380,12 @@ function draw(ms){
   const kit=swell(step(.55,1,on('paint')));for(const g of [cap,brush]){g.visible=kit>0;g.scale.setScalar(Math.max(.0001,kit))}   /* かぶり物は、いつも見る人の側へ傾ける */
   {const z=swell(step(.84,1,on('dome')));chair.visible=z>0;chair.scale.setScalar(Math.max(.0001,z));chair.position.set(0,.3*(1-z),-.1*(1-z))}   /* 席は、座る所から広がる */
   {const z=swell(step(.55,1,on('sit')));cine.visible=z>0;cine.scale.setScalar(Math.max(.0001,z))}
-  {const n=(w<.5?a:b).e,z=swell(hop?step(.04,.34,Math.abs(w-.5)):step(.6,1,on('pray')));eto.forEach((g,i)=>g.forEach(o=>{o.visible=i===n&&z>0;o.scale.setScalar(Math.max(.0001,z))}))}   /* 干支は、後ろを向いた時に付け替わる */
+  {const z=swell(step(.6,1,on('ride')));cloud.visible=z>0;cloud.scale.setScalar(Math.max(.0001,z));wisps.forEach((o,i)=>{const s=step(.08,.5,Math.abs(rush))*(.85+.15*S(t*5+i*2));o.position.y=-.02+rush*(.2+.17*i);o.scale.set(s||1e-4,(s||1e-4)*.8,s||1e-4)})}
   hair.color.copy(DRY).lerp(WET,1-step(4.5,11,t%EASEL)*(1-step(12.5,14.5,t%EASEL)));   /* 穂先の群青は、描くうちにかすれる */
   lamp.userData.l.forEach(l=>l.scale.setScalar(on('live')));
   const f=face.morphTargetInfluences;f.fill(0);for(const [n,k] of [[pa,1-w],[pb,w]]){const [i,v]=MOUTH[n](t);f[i]+=v*k}
   f[shut]=still?0:blink(t);f[WINK]=on('sit')>.9?(1-reel(t).low)*(1-f[shut]):0;
-  clear();grasp(near,on('pray'),on('paint'),t,on('sit'),on('dome'));drape(place.scale.x);send(h,near);gl.render(scene,cam);
+  clear();grasp(near,on('ride'),on('paint'),t,on('sit'),on('dome'));drape(place.scale.x);send(h,near);gl.render(scene,cam);
 }
 
 cv.classList.add('on');
