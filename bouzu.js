@@ -19,6 +19,11 @@ function easel(t){const c=t%EASEL,wide=innerWidth>700,on=(a,b,e=.6)=>step(a,a+e,
 /* 映像の一回り。覗いて撮る → 目を離し、カメラの横からこちらを見てうなずく → また覗く */
 const REEL=14;
 function reel(t){const c=t%REEL,low=step(6.6,7.3,c)*(1-step(10.5,11.2,c));return{c,low,you:step(6.9,7.6,c)*(1-step(10.2,10.8,c)),pan:S(t*2*Math.PI/REEL*2),roll:Math.floor(t/REEL)*9.8+(c<6.8?c:Math.max(6.8,c-4.2))}}
+/* プラネタリウムの一回り。見上げる → 身を乗り出して足をばたつかせる → こちらを見てうなずく */
+const SKY=13;
+function sky(t){const c=t%SKY,on=(a,b,e=.55)=>step(a,a+e,c)*(1-step(b-e,b,c));return{c,wow:on(4,7.6,.45),you:on(8.7,11.9)}}
+/* 席の倒れぐあい。体の軸で後ろへ倒してから、絵の方へ向ける */
+const LEAN=[41,-36], LIE=(()=>{const e=new THREE.Euler().setFromQuaternion(new THREE.Quaternion().setFromEuler(new THREE.Euler(-LEAN[0]*D,LEAN[1]*D,0,'YXZ')));return[e.x/D,e.y/D,e.z/D]})();
 /* 一回跳ぶ: 沈む→跳ぶ→着地で沈む。足の裏からの高さ */
 function leap(t){return t<0||t>.95?0:t<.2?-.034*S(Math.PI/2*t/.2):t<.26?lerp(-.034,.0,(t-.2)/.06):t<.68?.13*S(Math.PI*(t-.26)/.42):-.036*S(Math.PI*(t-.68)/.27)}
 /* 足の裏を地面に付けたまま沈む（負）／足を垂らして浮く（正） */
@@ -51,6 +56,11 @@ const POSE={
     return{root:[0,wide?40:-8,0,0],waist:[(wide?5:8)+2*S(t*.8)-5*you,0,2*S(t*.5)],
     uaL:[0,-66,-40],uaR:[0,66,40],faL:[0,-50,0],faR:[0,50,0],
     thL:[0,0,3],thR:[0,0,-3],shL:[0,0,0],shR:[0,0,0],face:[(wide?2:9)+nod*7*S(t*8)-(wide?2:9)*you,lerp((wide?4:0)+9*S(t*.7),wide?-34:4,you),-5+3*S(t*.45)+7*you]}},
+  /* 席に寝そべって、ドームを見上げる。足をぶらぶらさせる */
+  dome:t=>{const {c,wow,you}=sky(t),nod=step(9.6,9.8,c)*(1-step(10.8,11,c)),kick=14*S(t*2.1)*(1-wow)+20*S(c*13)*wow;return{root:[...LIE,70,0],waist:[-3+1.5*S(t*1.2)+15*wow,0,2*S(c*6.5)*wow],
+    uaL:[0,-60,-40],uaR:[0,60,40],faL:[0,-50,0],faR:[0,50,0],
+    thL:[-80-.15*kick,0,7],thR:[-80+.15*kick,0,-7],shL:[22+kick,0,0],shR:[22-kick,0,0],
+    face:[(2+5*S(t*.5))*(1-you)-6*wow+5*you+nod*6*S((c-9.6)*13),(4+10*S(t*.62)*(1-wow))*(1-you)+30*you,3*S(t*.4)*(1-you)-8*you]}},
   /* 絵の横で筆をふるう。手は painter() と board() が決める */
   paint:t=>{const {c,wide,draw,back,show,dab,line}=easel(t),k=wide?1:-1,hop=x=>leap(x/.8)*.55,near=step(2.6,2.95,c)*(1-step(8.1,8.45,c)),sway=S(t*1.3),nod=step(8.6,8.9,c)*(1-step(9.5,9.8,c)),y=(wide?hop(c-2.4)+hop(c-7.9):0)-.010*dab*draw;
     return{root:[0,k*(wide?40-26*show:36-24*show),0,420*y,wide?56*near:0],...legs(y),waist:[1.5*S(t*1.1)+(wide?11:14)*draw+2.5*dab-7*back-3*show,k*(3*sway*(1-draw)+(6+3*line)*draw),k*(-2*sway-3*back)],
@@ -166,6 +176,14 @@ const EW=.25,EH=.165,PW=.125,PH=.15,envl=new THREE.Group(),flap=new THREE.Group(
  for(const k of [1,-1]){const h=new THREE.Group(),up=new THREE.Group(),page=(g,y)=>{const p=paper(PW,PH,0xffffff);p.position.set(k*PW/2,y,0);g.add(p);for(let i=0;i<3;i++)line(g,k*(PW/2-.008),y+.04-.042*i,PW-.016,0,.0012,0xc9c1b4,.006);line(g,k*PW,y,PH,90*D,.0012,0xd8d0c2,.003)};
   page(h,0);up.position.y=PH/2;page(up,PH/2);line(up,k*PW/2,PH,PW,0,.0012,0xd8d0c2,.003);h.add(up);sheet.add(h);halves.push(h);tops.push(up)}
  envl.visible=sheet.visible=false;model.add(envl,sheet)}   /* 足元が原点 */
+/* プラネタリウムの席。背は頭まであり、手は肘掛けに置く。脚だけは傾かずに床へ立つ */
+const chair=new THREE.Group();
+{const red=toon(0xe4502b),deep=toon(0xb93a1a),iron=toon(0x6b6f78),add=(g,m,x,y,z,rx=0,p=chair)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.rotation.x=rx;p.add(o);return o};
+ add(box(.58,.6,.05,.1),red,0,.37,-.262,-18*D);add(box(.72,.56,.05,.16),red,0,.96,-.39,8*D);add(box(.5,.32,.05,.13),deep,0,.94,-.34,14*D);   /* 背、頭の後ろ、枕 */
+ add(box(.58,.36,.05,.08),red,0,.075,.0,90*D);                                                     /* 座面 */
+ for(const k of [1,-1]){add(box(.065,.36,.03,.03),deep,k*.325,.408,.03,104*D);add(box(.035,.29,.06,.014),red,k*.325,.24,-.02)}   /* 肘掛け */
+ const leg=new THREE.Group();leg.position.set(0,.05,-.06);leg.quaternion.setFromEuler(new THREE.Euler(LIE[0]*D,LIE[1]*D,LIE[2]*D)).invert();chair.add(leg);
+ add(new THREE.CylinderGeometry(.06,.06,.3,18),iron,0,-.15,0,0,leg);add(new THREE.CylinderGeometry(.24,.26,.04,28),iron,0,-.3,0,0,leg);chair.visible=false;model.add(chair)}
 let face;model.traverse(o=>{if(o.isMesh&&o.morphTargetInfluences)face=o});
 /* 片目をつぶる形。まばたきの形から、左目だけを取り出す */
 const WINK=face.morphTargetInfluences.length;{const m=face.geometry.morphAttributes.position,q=m[face.morphTargetDictionary.close].clone(),p=face.geometry.attributes.position;for(let i=0;i<p.count;i++)if(p.getX(i)<0)q.setXYZ(i,0,0,0);m.push(q);face.morphTargetInfluences.push(0)}
@@ -250,6 +268,8 @@ const CHEER=k=>({l:1.25,p:V(k*.43,.78,.08),q:aim(k,V(k*.22,1,0),V(0,0,1)),c:same
 /* 握った手をあごの下に当てる。体に付き、頭の動きには半分だけ付いていく */
 function chin(k){const M=model.matrixWorld.clone().invert(),A=M.clone().multiply(outB),B=M.multiply(out),at=V(k*.055,.595,.265),q=new THREE.Quaternion().setFromRotationMatrix(A);
   const h=at.clone().applyMatrix4(B),p=at.applyMatrix4(A);p.y=lerp(p.y,h.y,.8);p.x=lerp(p.x,h.x,.25);return{l:1.2,p,q:q.multiply(aim(k,V(-k*.2,1,.12),V(0,.1,-1))),c:same([-30,-70,-40],[-24,-14,0])}}
+/* 肘掛けに置く手 */
+const ARMREST=k=>({p:V(k*.29,.43,.13),q:aim(k,V(k*.25,-.34,1),V(0,-1,-.3)),c:same([-8,-26,-22],[-8,-6,0])});
 /* おなかに手を添える。体の曲げに付いていく */
 function belly(k){const m=model.matrixWorld.clone().invert().multiply(outB),q=new THREE.Quaternion().setFromRotationMatrix(m);return{p:V(k*.17,.5,.235).applyMatrix4(m),q:q.multiply(aim(k,V(-k*.72,-.62,.12),V(0,.1,-1))),c:REST5}}
 /* 棒を持つ手。棒の上で、つまむ所から l だけ先の点を P に置き、棒を u、指を f の向きへ */
@@ -273,11 +293,12 @@ function wield(t){const {wide,draw,show,dab,line,lift}=easel(t),s=STUDIO[wide?'w
   brush.position.copy(v(0).applyMatrix4(q));brush.quaternion.setFromUnitVectors(V(0,1,0),d);
   return k=>({e:H.e[k>0?1:0],l:H.e[k>0?3:2],...hold(k,k>0?GRIP.L:GRIP.R,brush.position.clone().addScaledVector(d,k>0===wide?GAP:-GAP),0,d.clone().negate(),v(k>0?3:2).applyQuaternion(Qb))})}
 /* 封筒と便せんを動かし、手をその端へ運ぶ */
-function grasp(wWait,wPray,wLook,wPaint,t,wSit){
+function grasp(wWait,wPray,wLook,wPaint,t,wSit,wDome){
   for(const a of arms){a.stretch=1;for(const f of a.fingers)f.b.quaternion.copy(f.rest)}
   if(wPray>.001)for(const a of arms)reach(a,PRAY(a.side),wPray);
   if(wLook>.001)for(const a of arms)reach(a,a.side<0?chin(-1):belly(1),wLook);
   if(wPaint>.001){const g=wield(t);for(const a of arms)reach(a,g(a.side),wPaint)}
+  if(wDome>.001)for(const a of arms)reach(a,ARMREST(a.side),wDome);
   if(wSit>.001){film(t);for(const a of arms)reach(a,cameraman(a.side,t),wSit)}
   envl.visible=sheet.visible=false;if(wWait<.001)return;
   const {T,joy,grab,pull,flap:open,slide,rTo,ahead,front,lTo,mid,spread,thumbs,shut,pray}=wait(clock),lean=14*D*pull,n=V(0,-S(lean),Math.cos(lean)),u=V(0,Math.cos(lean),S(lean));
@@ -308,7 +329,7 @@ const shut=face.morphTargetDictionary.close;
 let next=2;
 const blink=t=>{const d=t-next;if(d<0)return 0;if(d>.3){next=t+(Math.random()<.2?.12:2+Math.random()*4);return 0}
   return d<.08?step(0,.08,d):d<.12?1:1-step(.12,.3,d)};
-const MOUTH={fall:t=>[4,1],vr:t=>[2,.5+.5*S(t*.9)],live:t=>[0,Math.abs(S(t*4.2))],sit:t=>{const {low,you}=reel(t);return you>.5?[0,.8]:low>.5?[4,.4]:[1,.45]},pray:t=>[S(t*1.1)>0?0:4,.3+.7*Math.abs(S(t*5.2))],look:t=>[S(t*.9)>.3?1:4,.45],paint:t=>{const {draw,show}=easel(t);return show>.5?[0,.75]:draw>.5?[4,.55]:[S(t*.9)>.3?1:4,.45]},hang:t=>[1,.6],wait:t=>{const {joy,see,read,glad}=wait(clock);return joy+glad>.4?[0,.6+.4*Math.abs(S(t*9))]:read>.5?[S(t*1.3)>0?0:4,.15+.45*Math.abs(S(t*4.6))]:see>.5?[4,.8]:[1,.4]}};
+const MOUTH={fall:t=>[4,1],vr:t=>[2,.5+.5*S(t*.9)],live:t=>[0,Math.abs(S(t*4.2))],dome:t=>{const {wow,you}=sky(t);return you>.5?[0,.85]:wow>.5?[0,.8+.2*S(t*9)]:[S(t*.7)>.2?1:4,.5]},sit:t=>{const {low,you}=reel(t);return you>.5?[0,.8]:low>.5?[4,.4]:[1,.45]},pray:t=>[S(t*1.1)>0?0:4,.3+.7*Math.abs(S(t*5.2))],look:t=>[S(t*.9)>.3?1:4,.45],paint:t=>{const {draw,show}=easel(t);return show>.5?[0,.75]:draw>.5?[4,.55]:[S(t*.9)>.3?1:4,.45]},hang:t=>[1,.6],wait:t=>{const {joy,see,read,glad}=wait(clock);return joy+glad>.4?[0,.6+.4*Math.abs(S(t*9))]:read>.5?[S(t*1.3)>0?0:4,.15+.45*Math.abs(S(t*4.6))]:see>.5?[4,.8]:[1,.4]}};
 
 const E=new THREE.Euler(), Q=new THREE.Quaternion(), U=new THREE.Quaternion();
 const part=(P,k)=>k==='w1'||k==='w2'?P.waist?P.waist.map(v=>v/2):FLAT:P[k]||FLAT;   /* 腰の曲げは背骨の二か所に分ける */
@@ -340,7 +361,7 @@ function draw(ms){
   const t=still?0:ms/1000,mid=scrollY+innerHeight/2,n=spot.length;
   let i=0;while(i<n-2&&spot[i+1].y<=mid)i++;
   const end=scrollY+innerHeight>=document.documentElement.scrollHeight-4;
-  const to=end?n-1:i+step(.3,.74,1-(spot[i+1].y-mid)/Math.min(spot[i+1].y-spot[i].y,innerHeight*1.35));   /* 次の居場所の手前でだけ飛ぶ */
+  const to=end?n-1:i+step(.3,.74,1-(spot[i+1].y-mid)/Math.min(spot[i+1].y-spot[i].y,innerHeight*(spot[i].p==='dome'&&innerWidth<=700?.7:1.35)));   /* 次の居場所の手前でだけ飛ぶ */
   const dt=Math.min(.1,(ms-last)/1000);if(way!==null&&to!==way)ahead=to>way;
   way=way===null||still?to:to+(way-to)*Math.exp(-dt*13);last=ms;
   if(Math.abs(way-to)<.0005)way=to;
@@ -355,12 +376,13 @@ function draw(ms){
   const worn=(w<(ahead?.3:.7)?pa:pb)==='vr',spin=(ahead?w-.3:.7-w)/.5;wear=wear===null||still?+worn:worn?Math.min(1,Math.max(spin-.2,wear+dt/.34)):Math.max(0,Math.min(1-spin,wear-dt/.34));
   goggles.visible=wear>0;goggles.scale.setScalar(lerp(.7,1,swell(step(0,1,wear))));peg.scale.setScalar(Math.max(.0001,step(.9,1,on('hang'))));   /* 紐から離れたら洗濯ばさみは外れる */
   const kit=swell(step(.55,1,on('paint')));for(const g of [cap,brush]){g.visible=kit>0;g.scale.setScalar(Math.max(.0001,kit))}if(innerWidth>700)cap.scale.x*=-1;   /* かぶり物は、いつも見る人の側へ傾ける */
+  {const z=swell(step(.84,1,on('dome')));chair.visible=z>0;chair.scale.setScalar(Math.max(.0001,z));chair.position.set(0,.3*(1-z),-.1*(1-z))}   /* 席は、座る所から広がる */
   {const z=swell(step(.55,1,on('sit')));cine.visible=z>0;cine.scale.setScalar(Math.max(.0001,z))}
   hair.color.copy(DRY).lerp(WET,1-step(4.5,11,t%EASEL)*(1-step(12.5,14.5,t%EASEL)));   /* 穂先の群青は、描くうちにかすれる */
   lamp.userData.l.forEach(l=>l.scale.setScalar(on('live')));
   const f=face.morphTargetInfluences;f.fill(0);for(const [n,k] of [[pa,1-w],[pb,w]]){const [i,v]=MOUTH[n](t);f[i]+=v*k}
   f[shut]=still?0:blink(t);f[WINK]=on('sit')>.9?(1-reel(t).low)*(1-f[shut]):0;
-  clear();grasp(near,on('pray'),on('look'),on('paint'),t,on('sit'));drape(place.scale.x);send(h,near);gl.render(scene,cam);
+  clear();grasp(near,on('pray'),on('look'),on('paint'),t,on('sit'),on('dome'));drape(place.scale.x);send(h,near);gl.render(scene,cam);
 }
 
 cv.classList.add('on');
