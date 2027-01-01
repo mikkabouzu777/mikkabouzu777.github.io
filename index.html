@@ -34,10 +34,11 @@ section{position:relative;overflow-x:clip}
 #top{font-weight:500}
 #top .t{font-family:"Kaisei Tokumin","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:800;letter-spacing:.02em}
 .t{font-size:clamp(34px,4.3vw,66px);line-height:1.12}
-.n{display:block;font-size:clamp(17px,1.6vw,23px);line-height:1.35;word-break:auto-phrase}
-.by{font-size:14px;line-height:1.5;word-break:auto-phrase}
+.n{display:block;font-size:clamp(17px,1.6vw,23px);line-height:1.35}
+.by{font-size:14px;line-height:1.5}
+k-w{white-space:nowrap}   /* 言葉のかたまり。この中では改行しない */
 [style*="--lead"]{margin-left:var(--lead)}
-.q{font-style:normal}
+.q{font-style:normal;white-space:nowrap}
 .v{writing-mode:vertical-rl;display:flex;flex-direction:column;gap:10px;width:max-content}
 .v .by{padding-top:.4em}
 .bar{display:flex;align-items:center;gap:.35em}
@@ -81,8 +82,9 @@ h2 .by{display:block;margin-top:8px;font-weight:400}
 .prize{display:flex;flex-wrap:wrap;gap:18px clamp(28px,4vw,64px);margin-top:34px;font-size:15px}
 .prize a{text-decoration:none}
 .prize span{text-decoration:underline;text-decoration-thickness:1px}
-.many{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,5vw,76px) clamp(20px,3.4vw,56px);align-items:start;margin-top:clamp(64px,9vw,150px)}
-.many .visor::before{content:"";position:absolute;left:-5%;right:-5%;top:27%;height:24%;background:var(--sumi)}
+.many{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,5vw,76px) clamp(36px,5vw,84px);align-items:start;margin-top:clamp(64px,9vw,150px)}
+.many .visor{width:105%;margin-left:-5%}   /* 角が丸く引っ込む分だけ左へ出して、下の文字と左をそろえて見せる */
+.many .visor::before{content:"";position:absolute;left:-3.5%;right:-3.5%;top:27%;height:24%;background:var(--sumi)}
 .many .n{margin-top:12px}
 @media(min-width:701px){.prize+.many{grid-template-columns:1fr 1fr;column-gap:7.5vw;width:calc(var(--c) + var(--w)*1.075)}.many .visor::before{inset-inline:calc(clamp(20px,3.4vw,56px)*-.4)}}   /* 仕事は 2 つずつ、右端をよるとうげにそろえる。ベルトは隣に触れない長さ */
 
@@ -110,7 +112,7 @@ img[src$="bfes2.jpg"]{object-position:50% 12%}
 #film{background:var(--hada);padding:15vw 0 7vw;overflow:clip}
 #film>.t{position:absolute;inset-inline:var(--g) 24vw;top:clamp(24px,3.4vw,54px)}
 #film .sit{position:relative;margin-inline:-4vw;rotate:3.2deg}
-.strip{display:flex;gap:14px;padding:40px calc(4vw + var(--g)) 36px;background:var(--sumi);color:var(--kesa);position:relative}
+.strip{display:flex;gap:14px;padding:40px calc(4vw + var(--g)) 36px;background:var(--sumi);color:#fff;position:relative}
 .strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:18px;background:repeating-linear-gradient(90deg,var(--hada) 0 24px,transparent 24px 48px)}
 .strip::before{top:11px}.strip::after{bottom:11px}
 .strip button{flex:1 1 0}
@@ -182,10 +184,10 @@ img[src$="bfes2.jpg"]{object-position:50% 12%}
 .year:nth-child(even){background:#efeeeb}
 .year h3{margin-block:0;font-size:clamp(30px,3vw,46px);line-height:1.15;font-feature-settings:normal}
 .year ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:20px 28px}
-.year b{display:block;font-weight:500;font-size:17px;line-height:1.45;word-break:auto-phrase}
+.year b{display:block;font-weight:500;font-size:17px;line-height:1.45}
 .year i{font-style:normal;white-space:nowrap}
 .year b:has(a):not(:focus-within){clip-path:inset(-.4em 0 -.4em calc(var(--lead,0em)*-1))}
-.year small{display:block;word-break:auto-phrase;margin-top:2px;font-size:14px;color:#5b5653}
+.year small{display:block;margin-top:2px;font-size:14px;color:#5b5653}
 #raireki [data-pose]{height:min(21vw,44svh);left:calc(var(--g)*.35);top:calc(var(--p) + 8.4vw + 20px)}
 
 /* 終わり */
@@ -216,16 +218,26 @@ dialog .line{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline;paddi
 dialog .t{font-size:clamp(22px,2.5vw,38px)}
 dialog p{color:#b5b5b5}
 dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decoration:underline}
+/* 狭い画面では、題と注を左に積み、行き先と閉じるの場所を題の長さで動かさない */
+@media(max-width:1000px){
+  dialog .line{display:grid;grid-template-columns:1fr auto auto;gap:2px 24px;padding-block:12px 14px}
+  dialog .t{font-size:20px}
+  dialog p{grid-area:2/1;font-size:14px}
+  dialog a,dialog .x{align-self:center;grid-row:1/3;font-size:15px;line-height:44px}
+  dialog a{grid-column:2}
+  dialog .x{grid-column:3;padding-inline:12px 0}
+}
 
 
 @media(max-width:700px){
   .t{font-size:clamp(30px,9vw,44px)}
   .n{font-size:17px}
-  #top{--s:min(46vw,45svh)}
+  /* X の中で開くと高さが 600px を切る。題字は、下の文字と坊主の分を残した高さに収める */
+  #top{--H:max(584px,100svh);--s:min(46vw,(var(--H) - 278px)/1.94)}
   #top header{justify-content:flex-end;padding-block:4px}
   #top header span{display:none}
-  #top h1{right:4vw;top:54px;translate:none}
-  #top [data-pose]{height:min(92vw,max(130px,100svh - var(--s)*2 - 106px));left:auto;right:4vw;top:auto;bottom:10px;translate:none}
+  #top h1{right:auto;left:4vw;top:54px;translate:none}
+  #top [data-pose]{height:min(92vw,max(130px,var(--H) - var(--s)*2 - 106px));left:auto;right:4vw;top:auto;bottom:10px;translate:none}
   #top p{left:16px;bottom:22px;font-size:13px}
   #top p span{display:block}
   #top p br{display:none}
@@ -236,7 +248,7 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
   #vr [data-pose]{height:50vw;left:auto;right:-3vw;bottom:-34vw;translate:none}
   .lens .v .by{max-width:60vw}
   .prize{margin:30vw 0 0;flex-direction:column;gap:14px}
-  .many{grid-template-columns:1fr 1fr;gap:34px 26px;margin-top:56px}
+  .many{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 30px;margin-top:56px}
   #tickets{overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;padding:48px 20px 64px;gap:20px}
   #tickets::-webkit-scrollbar{display:none}
   #tickets button{flex:none;width:76vw;scroll-snap-align:center}
@@ -257,7 +269,7 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
   #art>.t{padding-right:44vw;height:50vw;white-space:nowrap}
   #art>.t::after{display:none}
   #art [data-pose]{height:50vw;right:3vw;bottom:calc(100% + 4px)}
-  .maki::before{width:44vw;right:1vw;bottom:calc(100% + 4px + 3vw)}
+  .maki::before{width:34vw;right:6vw;bottom:calc(100% + 4px + 2vw)}
   #art .more{margin-left:16px}
   .ropes{grid-template-columns:1fr;row-gap:44px}
   .rope svg,.rope+.rope svg{left:calc(var(--g)*-1);width:calc(100% + var(--g)*2)}
@@ -274,6 +286,10 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
   .year{grid-template-columns:1fr;gap:12px;padding:22px 16px}
   .year b{font-size:16px}
   #raireki [data-pose]{height:46vw;left:auto;right:8vw;top:44px}
+  dialog .line{grid-template-columns:1fr auto;padding-block:12px 10px}
+  dialog .t,dialog p{grid-column:1/-1}
+  dialog a{grid-area:3/1;justify-self:start}
+  dialog .x{grid-area:3/2}
   #end{--m:52vw;height:auto;padding:calc(var(--m) + 40px) 16px 28px}
   #end>div:last-child{position:relative;inset:auto;translate:none}
   #end .t{margin-bottom:8px}
@@ -424,8 +440,8 @@ const W={
  katawaredoki:['katawaredoki',2019,'ワールド制作',{href:VRC+'wrld_fdbf4725-3dc2-4fff-b085-c7161c97dad7',go:'VRChat でひらく'}],
  kotonoki:['kotonoki',2018,'ワールド制作',{img:1,href:VRC+'wrld_2a8b2421-d162-4e04-bd77-e721f3397edc',go:'VRChat でひらく'}],
  onbsumi:['On B徒',2026,'主催',{img:1,href:YT+'zKJHprf1uFA',go:'YouTube で見る'}],
- bfes2:['Mikkabouzu Festival 2025 Summer Edition -\u2060半信半疑-',2025,'主催',{img:1,href:YT+'d6XynzpP2_s',go:'YouTube で見る'}],
- bfes:['Mikkabouzu Festival 2025 -\u2060半信半疑-',2025,'主催',{img:1,href:YT+'kjqlKn4JySg',go:'YouTube で見る'}],
+ bfes2:['Mikkabouzu Festival 2025 Summer Edition -半信半疑-',2025,'主催',{img:1,href:YT+'d6XynzpP2_s',go:'YouTube で見る'}],
+ bfes:['Mikkabouzu Festival 2025 -半信半疑-',2025,'主催',{img:1,href:YT+'kjqlKn4JySg',go:'YouTube で見る'}],
  ciel:['CIEL 1st VIRTUAL LIVE「空想劇-神椿市伍番街-」',2024,'一部空間制作、演出',{img:1}],
  nakayoku:['Nakayoku Connect',2022,'一部モデリング',{img:1}],
  toriena:['TORIENA VR特化ライブ',2022,'ディレクション',{img:1}],
@@ -463,6 +479,16 @@ all('[data-for]').forEach(e=>e.textContent=W[e.dataset.for][0]);
 const by=id=>W[id][1]+'　'+W[id][2];
 all('[data-by]').forEach(e=>{const id=e.dataset.by;e.textContent=e.closest('.stub')?W[id][2]:e.closest('.v')?by(id).replace(/、/g,'　'):by(id)});
 
+/* 改行は言葉のかたまりの間だけにする。かたまりは下に登録した言葉。ほかは、字の種類の変わり目と読点・かっこで分ける */
+const KATAMARI=['CIEL 1st','VIRTUAL LIVE','Summer Edition','-半信半疑-','三日坊主を','止めるな2','三日坊主本','On B徒','VR特化ライブ','『TORIENA VR特化ライブ』','『オワリズム弁慶 幻夢大演舞』','『よるとうげ』','Tシャツ','Music Video','feat. kinu','in Sanrio Puroland',
+  '-ミクたちとの共振-','『きくおミクの誕生と','まとめ動画','魅力づくり','デジタル','アイテムショップの','オリジナル','フロートパレード','Unityエンジニア','VRラボ','VR作品','VR 空間','VR 部門','Best of Worlds','Trippy Mention','1st prize『kotonoki』','3rd prize『life』','MV 制作','CG 映像','一部','もっと見る'];
+const WORD=KATAMARI.sort((a,b)=>b.length-a.length).join('|'),CHUNK=new RegExp(`(?:${WORD}|[「『]*(?:${WORD}|[ァ-ヺー-ヿ]+・?[ぁ-ゟ]*|[一-鿿々]+[ぁ-ゟ]*|[ぁ-ゟ]+|[^ \\u3000\\n「『」』、ぁ-ヿ一-鿿]+))[」』、-]*|[ \\u3000\\n]+|.`,'g');
+function chunk(e){
+  if($('k-w',e))return;const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),l=[];while(w.nextNode())l.push(w.currentNode);
+  for(const n of l){const i=n.parentElement.closest('i');if(i){i.before(document.createElement('wbr'));continue}   /* i は、それで一つのかたまり */
+    const o=[];for(const [c] of n.data.matchAll(CHUNK)){if(/^\s+$/.test(c)){o.push(c);continue}
+    if(o.length&&o.at(-1).tagName)o.push(document.createElement('wbr'));o.push(Object.assign(document.createElement('k-w'),{textContent:c}))}n.replaceWith(...o)}
+}
 /* 文字組。字の見えている幅を測り、和字のすきまを詰め、左端をそろえる */
 const pen=document.createElement('canvas').getContext('2d'),JA=/([\u3001-\u30ff\u4e00-\u9fff])/,YAKU=/[「」『』、・]/;
 const edge=(c,f,v)=>{pen.font=`${f.fontWeight} 100px ${f.fontFamily}`;const m=pen.measureText(c);   /* 字の枠と見えている字のあいだ（em）。縦組みは上下 */
@@ -473,16 +499,23 @@ function kern(e){
   const f=getComputedStyle(e),v=f.writingMode!=='horizontal-tb',w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let p,pe,out;
   while(w.nextNode()){const k=w.currentNode.parentElement.closest('k-n'),t=w.currentNode.data,a=edge(t[0],f,v),b=t.length>1?edge(t.at(-1),f,v):a;
     if(k)k.style.cssText='';
-    if(p!==undefined&&(k||pe)&&t[0].trim()&&p.trim()){const gap=out[1]+a[0],d=Math.min(0,((YAKU.test(p+t[0])?.2:.1)-gap)*.7);if(pe)pe.style.letterSpacing=d.toFixed(3)+'em';else if(k.previousSibling)k.style.marginInlineStart=d.toFixed(3)+'em'}
+    if(p!==undefined&&(k||pe)&&t[0].trim()&&p.trim()){const gap=out[1]+a[0],d=Math.min(0,((YAKU.test(p+t[0])?.2:.1)-gap)*.7);if(pe)pe.style.letterSpacing=d.toFixed(3)+'em';else if(k.previousSibling||k.parentElement.matches('k-w'))k.style.marginInlineStart=d.toFixed(3)+'em'}
     p=t.at(-1);pe=k;out=b}
 }
 const flush=()=>all('#top span,.t,.n,.by,.q,.prize span,.year h3,.year b,.year i,.year small,#end a span,#dlg p').forEach(e=>{
   const c=e.textContent.trim()[0];if(!c||e.closest('#top .t,.year a'))return;
   const up=e.matches('.q,.year i')?parseFloat(e.parentElement.style.getPropertyValue('--lead'))||0:0;
   e.style.setProperty('--lead',(-edge(c,getComputedStyle(e))[0]-up).toFixed(3)+'em')});
+/* かっこで始まる行は、かっこの前の空きを詰めて左をそろえる */
+const hang=()=>all('k-w').forEach(e=>{
+  const c=e.textContent[0];if(!/[「『]/.test(c))return;e.style.marginLeft='';const b=e.parentElement.closest('.t,.n,.by,.prize span,b,small,p'),f=b.getBoundingClientRect(),y=e.getBoundingClientRect().top;
+  if(e.getBoundingClientRect().left-f.left>6||y<f.top+parseFloat(getComputedStyle(b).fontSize))return;
+  e.style.marginLeft=(-edge(c,getComputedStyle(b))[0]-(parseFloat($('k-n',e)?.style.marginInlineStart)||0)-(parseFloat(b.style.getPropertyValue('--lead'))||0)).toFixed(3)+'em';if(Math.abs(e.getBoundingClientRect().top-y)>4)e.style.marginLeft=''});
+addEventListener('resize',hang);
 function compose(){
+  all('.t:not(#top .t),.n,.by,.prize span,.year b,.year small,#dlg p').forEach(chunk);
   all('.t:not(#top .t),.n,.year b').forEach(e=>e.textContent&&kern(e));
-  flush();
+  flush();hang();
 }
 compose();document.fonts.addEventListener('loadingdone',compose);matchMedia('(max-width:700px)').addEventListener('change',compose);
 
@@ -516,6 +549,6 @@ dlg.onclose=()=>$('.pic',dlg).replaceChildren();
 $('#close').onclick=()=>dlg.close();
 }
 </script>
-<script type="module" src="bouzu.js?v=f44af3df"></script>
+<script type="module" src="bouzu.js?v=1ccf34fb"></script>
 </body>
 </html>

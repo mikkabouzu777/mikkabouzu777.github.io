@@ -14,6 +14,8 @@ function wait(c){c%=LOOP;const T=c-HIT,on=(a,b,e=.45)=>step(a,a+e,T)*(1-step(b-e
 function leap(t){return t<0||t>.95?0:t<.2?-.034*S(Math.PI/2*t/.2):t<.26?lerp(-.034,.0,(t-.2)/.06):t<.68?.13*S(Math.PI*(t-.26)/.42):-.036*S(Math.PI*(t-.68)/.27)}
 /* 足の裏を地面に付けたまま沈む（負）／足を垂らして浮く（正） */
 function legs(y){const a=y<0?Math.acos(Math.max(-1,1+y/.209))/D:0,u=y>0?Math.min(1,y/.06):0;return{thL:[-a-18*u,0,3],thR:[-a+8*u,0,-3],shL:[2*a+34*u,0,0],shR:[2*a+26*u,0,0],ftL:[-a+20*u,0,-3],ftR:[-a+20*u,0,3]}}
+/* 0→1。終わりに少し行き過ぎて戻る */
+const swell=x=>1+2.4*(x-1)**3+1.4*(x-1)**2;
 const mix=(a,...l)=>l.reduce((v,[p,w])=>v.map((x,i)=>lerp(x,p[i],w)),a);
 /* 姿勢: 骨は度（x 左右の軸、y 縦の軸、z 前後の軸）、root は体ごと */
 const POSE={
@@ -207,11 +209,10 @@ function grasp(wWait,wPray,wLook){
   const {T,joy,grab,pull,flap:open,slide,rTo,ahead,front,lTo,mid,spread,thumbs,shut,pray}=wait(clock),lean=14*D*pull,n=V(0,-S(lean),Math.cos(lean)),u=V(0,Math.cos(lean),S(lean));
   envl.position.set(0,lerp(.52,.45-.03*step(4.28,4.75,T),pull),lerp(.47,.315,pull)-.03*step(4.6,4.9,T));envl.rotation.set(lean,0,0);flap.rotation.x=Math.PI*.96*open;
   const out=envl.position.clone().addScaledVector(u,slide),rd=V(0,lerp(.405,.495,shut),lerp(.325,.355,shut));sheet.position.copy(out).addScaledVector(n,.035*ahead).lerp(rd,front);sheet.rotation.set(lean+8*D*spread,0,0);
-  const w=lerp(.9,1,step(4.35,4.7,T)),ps=step(.3,1,shut)*88*D;
-  /* 左右に閉じる時は、端を動かさず中央を本人側へ引く */
-  halves.forEach((h,i)=>{h.rotation.y=(i?1:-1)*ps;h.position.z=-PW*S(ps)});sheet.scale.set(w,1,1);for(const u of tops)u.rotation.x=-Math.PI*.985*(1-spread);
-  const near=wWait>.98;envl.visible=near&&T>1.5&&T<5.2;envl.scale.setScalar(1-.1*step(5.04,5.18,T));sheet.visible=near&&T>3.4&&T<10.98;
-  for(const a of arms){const k=a.side,half=PW*w*Math.cos(ps),onEnv=edgeGrip(k,envl,EW/2,k>0?-.01:.01),onSheet=edgeGrip(k,sheet,half,k>0?0:lerp(.045,0,mid),.0015);
+  const left=swell(1-step(.12,1,shut)),w=lerp(.9,1,step(4.35,4.7,T))*left,ps=step(.1,.8,shut)*38*D;   /* 読み終えたら、寄せた両手の間で縮んで消える */
+  halves.forEach((h,i)=>{h.rotation.y=(i?1:-1)*ps;h.position.z=-PW*S(ps)});sheet.scale.set(w||1e-4,left||1e-4,left||1e-4);for(const u of tops)u.rotation.x=-Math.PI*.985*(1-spread);
+  const near=wWait>.98;envl.visible=near&&T>1.5&&T<5.36;envl.scale.setScalar(Math.max(1e-4,1-step(4.98,5.36,T)));sheet.visible=near&&T>3.4&&T<11;   /* 空の封筒は便せんの後ろで縮む */
+  for(const a of arms){const k=a.side,half=Math.max(.006,PW*w*Math.cos(ps)),onEnv=edgeGrip(k,envl,EW/2,k>0?-.01:.01),onSheet=edgeGrip(k,sheet,half,k>0?0:lerp(.045,0,mid),.0015);
     let g=k>0?between(onEnv,onSheet,lTo,.035,.8):between(onEnv,onSheet,rTo,-.035,.8);
     g.c=g.c.map((f,i)=>i<4?f:f.map((v,j)=>lerp(v,AWAY[j],thumbs)));if(shut>0)g.e=shut;if(shut>0)g.c=g.c.map((f,i)=>i<4?f.map((v,j)=>lerp(v,FLAT5[i][j],step(0,.3,shut))):shut<.3?[lerp(f[0],-366,step(.02,.3,shut)),f[1],f[2]]:FLAT5[4]);   /* 親指は外側を回して伸ばす */
     g=T<8?between(joy>0?between(belly(k),CHEER(k),joy,k*.15):belly(k),g,grab,k*.07,1):pray<.999||T<11.6?(T<11.6?between(g,PRAY(k),pray):between(belly(k),PRAY(k),pray,k*.055,.3)):PRAY(k);
@@ -259,13 +260,15 @@ function send(h,near){
   letter.style.transform=`translate(${lerp(d?home.sx:x,home.sx,d).toFixed(1)}px,${(d?lerp(home.sy-h*.37,home.sy+h*.08,d*d):y+h*.13).toFixed(1)}px) rotate(${(5*S(c*5)*(1-d)).toFixed(1)}deg) translate(-50%,-50%)`;
   for(const p of posts)p.style.transform=b?`scale(${(1+b*.6).toFixed(3)},${(1-b).toFixed(3)})`:'';flag.classList.toggle('up',near>.98&&f>0&&f<1.6);const reachIn=near>.98&&f>1.5&&f<3;lid.classList.toggle('open',reachIn);posts[1].classList.toggle('over',reachIn)}
 let since=0;
+let wear=null,ahead=true;                            /* wear: ゴーグルの出ぐあい 0〜1　ahead: 下へ進んでいるか */
 let way=null,last=0;                                 /* way: 何番目の居場所にいるか（1.5 なら 1 と 2 のあいだ） */
 function draw(ms){
   const t=still?0:ms/1000,mid=scrollY+innerHeight/2,n=spot.length;
   let i=0;while(i<n-2&&spot[i+1].y<=mid)i++;
   const end=scrollY+innerHeight>=document.documentElement.scrollHeight-4;
   const to=end?n-1:i+step(.3,.74,1-(spot[i+1].y-mid)/Math.min(spot[i+1].y-spot[i].y,innerHeight*1.35));   /* 次の居場所の手前でだけ飛ぶ */
-  way=way===null||still?to:to+(way-to)*Math.exp(-Math.min(.1,(ms-last)/1000)*13);last=ms;
+  const dt=Math.min(.1,(ms-last)/1000);if(way!==null&&to!==way)ahead=to>way;
+  way=way===null||still?to:to+(way-to)*Math.exp(-dt*13);last=ms;
   if(Math.abs(way-to)<.0005)way=to;
   i=Math.min(n-2,Math.floor(way));const w=way-i,a=spot[i],b=spot[i+1],pa=a.p,pb=b.p;
   const h=lerp(a.h,b.h,w)*(1-(innerWidth<700?.5:.3)*S(Math.PI*w)),k=h/UNIT,x=lerp(a.x,b.x,w),y=lerp(a.y,b.y,w);
@@ -274,8 +277,9 @@ function draw(ms){
   const near=(pa==='wait'?1-w:0)+(pb==='wait'?w:0);since=near<.98?t:since;clock=t-since;
   const r=pose(pa,pb,w,t);place.position.set(r[4]*UNIT/600,r[3]*UNIT/600,0);place.scale.setScalar(UNIT/TALL);
   const on=n=>Math.max(.0001,(pa===n?1-w:0)+(pb===n?w:0));
-  /* ゴーグルは、宙返りで背中がこちらを向いた時に掛け替える */
-  goggles.visible=(w<.5?pa:pb)==='vr';peg.scale.setScalar(Math.max(.0001,step(.9,1,on('hang'))));   /* 紐から離れたら洗濯ばさみは外れる */
+  /* ゴーグルは、宙返りで顔が向こうを向いたら、頭の中からにゅっと出る。外す時も同じところで引っ込む。速く回る時は、正面を向く前に終わらせる */
+  const worn=(w<(ahead?.3:.7)?pa:pb)==='vr',spin=(ahead?w-.3:.7-w)/.5;wear=wear===null||still?+worn:worn?Math.min(1,Math.max(spin-.2,wear+dt/.34)):Math.max(0,Math.min(1-spin,wear-dt/.34));
+  goggles.visible=wear>0;goggles.scale.setScalar(lerp(.7,1,swell(step(0,1,wear))));peg.scale.setScalar(Math.max(.0001,step(.9,1,on('hang'))));   /* 紐から離れたら洗濯ばさみは外れる */
   lamp.userData.l.forEach(l=>l.scale.setScalar(on('live')));
   const f=face.morphTargetInfluences;f.fill(0);for(const [n,k] of [[pa,1-w],[pb,w]]){const [i,v]=MOUTH[n](t);f[i]+=v*k}
   f[shut]=still?0:blink(t);
