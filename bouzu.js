@@ -10,12 +10,15 @@ function wait(c){c%=LOOP;const T=c-HIT,on=(a,b,e=.45)=>step(a,a+e,T)*(1-step(b-e
   return{T,peek:on(-4.9,-2.9),away:on(-2.7,-1.1),see:on(-1.2,.2),joy:on(.1,1,.2),air:hop(.05,1,1)+hop(1,.65,.6)+hop(2.75,.65,.6),face:up(1.18,1.42)*(1-up(2.93,3.17)),lean:on(1.55,2.7,.45),
     grab:up(1.6,2)*(1-up(10.35,10.9)),pull:up(2.1,2.65),flap:up(3.45,3.85),slide:.055*up(3.55,3.85)+.12*up(4.28,4.75),rTo:up(3.85,4.25),ahead:up(4.72,4.9),front:up(4.9,5.2),lTo:up(4.84,5.5),mid:up(5.2,5.5),
     spread:up(5.7,6.1)*(1-up(9.9,10.25)),thumbs:Math.max(on(5.58,6.22,.1),up(9.78,9.9)),read:on(6.1,9.2),glad:on(9.1,9.95,.25),shut:up(10.3,11),pray:up(10.95,11.35)*(1-up(12.3,12.8)),bow:on(11.1,12.4,.4)}}
-/* 画家の一回り。眺める → パレットで絵の具を取る → 二筆引いて、とんとん置く → 身を引いて見る → こちらへ見せる。canvas は絵のある向き */
+/* 絵師の一回り。眺める → 左手の扇に「三」と書く → 巻物に二筆引いて、とんとん置く → 身を引いて見る → 扇をこちらへ見せる。canvas は絵のある向き */
 const EASEL=15;
 function easel(t){const c=t%EASEL,wide=innerWidth>700,on=(a,b,e=.6)=>step(a,a+e,c)*(1-step(b-e,b,c)),up=(a,b)=>step(a,b,c);
   const dab=c>8.3&&c<9.8?S(Math.PI*(c-8.3)/.5)**2:0;
   return{c,wide,dip:on(2.2,5.1),draw:on(4.5,10.5),back:on(9.9,12.3),show:on(11.7,15,.7),dab,
-    swirl:on(2.9,4.5,.3),line:lerp(1,-1,up(5.2,6.3)-up(6.5,7)+up(7.1,8.1))*(1-up(8.1,8.4)),lift:on(6.25,7.1,.25)+on(8,8.4,.2)}}
+    line:lerp(1,-1,up(5.2,6.3)-up(6.5,7)+up(7.1,8.1))*(1-up(8.1,8.4)),lift:on(6.25,7.1,.25)+on(8,8.4,.2)}}
+/* 扇に書く三本。[書き始め, 書き終わり, 要からの高さ, 長さ] */
+const SAN=[[2.85,3.3,.215,.135],[3.45,3.85,.168,.105],[4,4.55,.118,.16]];
+function write(c){let x=-SAN[0][3]/2,y=SAN[0][2],z=.05*(1-step(2.55,2.85,c));SAN.forEach(([a,b,h,l],i)=>{const k=step(a,b,c),n=SAN[i+1];if(c>=a){x=l*(k-.5);y=h}if(c>b){if(n){const m=step(b,n[0],c);x=lerp(l/2,-n[3]/2,m);y=lerp(h,n[2],m);z=.03*S(Math.PI*m)}else z=.05*step(b,b+.35,c)}});return[x,y,z]}
 /* 映像の一回り。覗いて撮る → 目を離し、カメラの横からこちらを見てうなずく → また覗く */
 const REEL=14;
 function reel(t){const c=t%REEL,low=step(6.6,7.3,c)*(1-step(10.5,11.2,c));return{c,low,you:step(6.9,7.6,c)*(1-step(10.2,10.8,c)),pan:S(t*2*Math.PI/REEL*2),roll:Math.floor(t/REEL)*9.8+(c<6.8?c:Math.max(6.8,c-4.2))}}
@@ -53,9 +56,9 @@ const POSE={
     thL:[0,0,3],thR:[0,0,-3],shL:[0,0,0],shR:[0,0,0],face:[(wide?2:9)+nod*7*S(t*8)-(wide?2:9)*you,lerp((wide?4:0)+9*S(t*.7),wide?-34:4,you),-5+3*S(t*.45)+7*you]}},
   /* 絵の横で筆をふるう。手は painter() と board() が決める */
   paint:t=>{const {c,wide,dip,draw,back,show,dab,line}=easel(t),k=wide?1:-1,hop=x=>leap(x/.8)*.55,near=step(4.6,4.95,c)*(1-step(10.1,10.45,c)),sway=S(t*1.3),nod=step(10.6,10.9,c)*(1-step(11.5,11.8,c)),y=(wide?hop(c-4.4)+hop(c-9.9):0)-.010*dab*draw;
-    return{root:[0,k*(wide?40:34)-k*(wide?26:22)*show,0,420*y,wide?56*near:0],...legs(y),waist:[1.5*S(t*1.1)+4*dip+(wide?11:15)*draw+2.5*dab-7*back-3*show,k*(3*sway*(1-draw)+(6+3*line)*draw),k*(-2*sway-3*back)],
+    return{root:[0,wide?40-26*show:18-42*draw-6*show,0,420*y,wide?56*near:0],...legs(y),waist:[1.5*S(t*1.1)+4*dip+(wide?11:10)*draw+2.5*dab-7*back-3*show,k*(3*sway*(1-draw)+(6+3*line)*draw),k*(-2*sway-3*back)],
     uaL:[0,-50,-40],uaR:[0,50,40],faL:[0,-50,0],faR:[0,50,0],
-    face:[(wide?0:8)+18*dip+(wide?-9:4)*draw-4*line*draw-3*back+nod*7*S((c-10.6)*13)+2*show,k*((wide?6:8)+5*sway*(1-dip)*(1-draw)-4*dip+4*draw-(wide?20:16)*show),k*(-3+2*S(t*.6)-5*draw+10*back+9*show)]}},
+    face:[(wide?0:8)+18*dip+(wide?-9:4)*draw-4*line*draw-3*back+nod*7*S((c-10.6)*13)+2*show,k*((wide?6:8)+5*sway*(1-dip)*(1-draw)-(wide?4:14)*dip+4*draw-(wide?20:16)*show),k*(-3+2*S(t*.6)-5*draw+10*back+9*show)]}},
   /* 洗濯ばさみで頭のてっぺんを留められて揺れる。root の 5 つ目は横のずれで、留めた所を動かさない */
   hang:t=>{const a=7*S(t*1.7);return{root:[0,16,a,300*(1-Math.cos(a*D)),300*S(a*D)],
     uaL:[0,0,-62-a],uaR:[0,0,62-a],faL:[0,0,-6-a],faR:[0,0,6-a],
@@ -130,21 +133,20 @@ const peg=new THREE.Group();
 for(const s of [1,-1]){const m=new THREE.Mesh(box(.012,.12,.05,.004),toon(0xe4502b));m.position.set(.062*s,0,-.025);peg.add(m)}
 carry('face',peg,[0,1.44,0]);
 
-/* 画家の道具。筆は右手、パレットは左手の、つまむ所を原点にして付ける。手の中の向きは、x=指の向き y=手の甲 z=親指の側（右手は左右を返す） */
+/* 絵師の道具。毛筆は右手、扇は左手の、つまむ所を原点にして付ける。手の中の向きは、x=指の向き y=手の甲 z=親指の側（右手は左右を返す） */
 const PEN={at:[0.0724,-0.0554,0.0351],u:[0.7863,-0.6035,-0.1324],tip:.34,c:[[[0,-13.8,-14.4],-45.2,-45.7],[[0,9.1,-45],-31.8,-40.4],[-61,-47.8,-54.4],[-65,-45.8,-45.4],[[8.3,-21.5,-41.1],[0,2.5,-26.6],-5.9]]};
-const brush=new THREE.Group(),hair=toon(0xe4502b),board3=new THREE.Group(),PAINT=[0xe4502b,0xf6a51c,0x2f7fc1];
+const brush=new THREE.Group(),hair=toon(0x1d1b20),fan=new THREE.Group(),PIVOT=.066,WET=new THREE.Color(0x1d1b20),DRY=new THREE.Color(0x85808a),PAPER=new THREE.Color(0xfffaf0);
 {const put=(g,m,y)=>{m.position.y=y;g.add(m)},wood=toon(0xf3e3c4);
- const rod=(a,b,y0,y1,m)=>put(brush,new THREE.Mesh(new THREE.CylinderGeometry(b,a,y1-y0,14),m),(y0+y1)/2);   /* 下の太さ、上の太さ、下の端、上の端 */
- rod(.007,.0115,-.07,-.03,wood);rod(.0115,.0115,-.03,.05,wood);rod(.0115,.018,.05,PEN.tip-.16,wood);rod(.019,.023,PEN.tip-.16,PEN.tip-.108,toon(0xbfc4c9));   /* 握る所の太さは、指の形に合わせてある */
- put(brush,new THREE.Mesh(new THREE.LatheGeometry([[.023,0],[.029,.022],[.0295,.046],[.022,.078],[.01,.1],[0,.11]].map(p=>new THREE.Vector2(...p)),16),hair),PEN.tip-.11);
+ const rod=(a,b,y0,y1,m)=>put(brush,new THREE.Mesh(new THREE.CylinderGeometry(b,a,y1-y0,14),m),(y0+y1)/2),bamboo=toon(0xe3bd6e),knot=toon(0xb98a3c),T=PEN.tip;   /* 下の太さ、上の太さ、下の端、上の端 */
+ rod(.0115,.0115,-.058,T-.135,bamboo);for(const y of [-.04,.06,T-.15])rod(.0128,.0128,y-.003,y+.003,knot);rod(.0115,.0165,T-.14,T-.118,toon(0x3a2a22));   /* 竹の軸と節、根もとの留め。握る所の太さは、指の形に合わせてある */
+ const tuft=(a,m,y)=>put(brush,new THREE.Mesh(new THREE.LatheGeometry(a.map(p=>new THREE.Vector2(...p)),16),m),y);
+ tuft([[.0165,0],[.0225,.016],[.0235,.034],[.0205,.052]],toon(0xfbf6ea),T-.118);tuft([[.0205,0],[.0155,.022],[.009,.044],[.0035,.06],[0,.066]],hair,T-.066);   /* 白い毛と、墨を含む穂先 */
+ const loop=new THREE.Mesh(new THREE.TorusGeometry(.0085,.0026,6,16),toon(0xe4502b));put(brush,loop,-.066);
  brush.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(-PEN.u[0],PEN.u[1],PEN.u[2]).normalize());
  carry('handR',brush,[-.4023-PEN.at[0],.6154+PEN.at[1],.0277+PEN.at[2]]);
- /* パレット。板は手のひらの下、穴に親指が通る */
- const e=new THREE.Shape();e.absellipse(.112,-.045,.152,.12,0,Math.PI*2);const hole=new THREE.Path();hole.absellipse(0,0,.026,.0255,0,Math.PI*2);e.holes.push(hole);
- const d=new THREE.Mesh(new THREE.ExtrudeGeometry(e,{depth:.006,bevelEnabled:true,bevelSize:.002,bevelThickness:.002,bevelSegments:2,curveSegments:40}),toon(0xd9a262));d.rotation.x=90*D;d.position.y=.008;board3.add(d);
- [[0xe4502b,.045,-.105,.023],[0xf6a51c,.11,-.13,.025],[0x2f7fc1,.175,-.11,.023],[0xffffff,.222,-.06,.021]].forEach(([c,x,z,r])=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r,14,8),toon(c));m.scale.y=.32;m.position.set(x,-.002,z);board3.add(m)});
- carry('handL',board3,[.3992+.061,.6166-.0302,.0254+.047])}
+}
 /* フィルムカメラ。覗き窓の目が当たる所が原点、レンズは +z。取っ手は両手で重ねて握る。f と g は、覗く時と下ろした時の指の向き。e はひじの出し方とゆとり */
+const FANTURN={wide:-.305,slim:-.302};
 const cine=new THREE.Group(),spools=[],GRIP={up:[-.432,.873,.228],R:{o:[-.006,-.38,.007],f:[.781,-.353,.514],g:[.481,-.433,.762],e:[.341,1],at:[.0467,-.0192,0],u:[-.1797,-.1642,.9699],c:[[-66.7,-47.6,-17.4],[-59.3,-61.1,-21.2],[-49.5,-66.3,-18.8],[-57,-54.4,-11.9],[[2.4,-19.8,-30.1],[0,-12.9,-43.9],-15.4]]},
   L:{o:[.036,-.463,-.015],f:[-.567,-.823,-.034],g:[-.164,-.92,.356],e:[.65,1.036],at:[.0584,-.0234,0],u:[-.1536,-.1627,.9747],c:[[-61.8,-59.3,-12.3],[-57.6,-63.8,-12],[-57.6,-56.4,-11.8],[-50.1,-50.7,-12],[[-6.9,-21.6,-31.7],[0,19.7,-38.1],-5]]}};
 {const ink=toon(0x24232a),grey=toon(0x5b606b),gold=toon(0xf6a51c),add=(g,m,x,y,z,rx=0,rz=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.rotation.set(rx,0,rz);cine.add(o);return o},tube=(a,b,z0,z1,m,x=0,y=0)=>add(new THREE.CylinderGeometry(b,a,z1-z0,22),m,x,y,(z0+z1)/2,90*D);
@@ -158,6 +160,15 @@ const cine=new THREE.Group(),spools=[],GRIP={up:[-.432,.873,.228],R:{o:[-.006,-.
  const cap=new THREE.Mesh(new THREE.SphereGeometry(.0155,14,10),ink);cap.position.copy(b);cine.add(cap);
  const red=new THREE.Mesh(new THREE.SphereGeometry(.014,10,8),new THREE.MeshBasicMaterial({color:0xe4502b}));red.position.set(.03,.03,.34);cine.add(red);cine.userData.red=red;
  cine.visible=false;model.add(cine)}
+/* 扇。要の下を左手で握る。x=横 y=上 z=表。「三」は筆の動きに合わせて左から伸びる */
+const marks=[];
+{const h=toon(0x7a4a24),gold=toon(0xe2b64a),paperC=new THREE.MeshToonMaterial({color:0xfffaf0,gradientMap:tones,side:THREE.DoubleSide}),R0=.082,R1=.262,A=64*D,put=(g,m,x,y,z,rz=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.rotation.z=rz;fan.add(o);return o};
+ put(new THREE.CylinderGeometry(.0115,.0105,PIVOT+.04,12),h,0,(PIVOT-.04)/2,0);put(new THREE.CylinderGeometry(.0085,.0085,.03,12),gold,0,PIVOT,0).rotation.x=90*D;   /* 握る所と要 */
+ for(let k=0;k<=8;k++){const a=(k/4-1)*A,e=k%8===0;put(new THREE.BoxGeometry(e?.011:.0065,e?R1:R0+.02,.003),h,-S(a)*(e?R1:R0+.02)/2,PIVOT+Math.cos(a)*(e?R1:R0+.02)/2,e?.0015:-.002,a)}   /* 骨。両端の親骨は長い */
+ const sec=(a,b)=>{const g=new THREE.RingGeometry(a,b,32,1,90*D-A,2*A);return g};put(sec(R0,R1),paperC,0,PIVOT,0);put(sec(R1-.007,R1+.002),new THREE.MeshToonMaterial({color:0xe2b64a,gradientMap:tones,side:THREE.DoubleSide}),0,PIVOT,.0006);
+ for(let k=1;k<8;k++){const a=(k/4-1)*A,l=R1-R0-.01;put(new THREE.PlaneGeometry(.0016,l),new THREE.MeshBasicMaterial({color:0xded3bd}),-S(a)*(R0+l/2),PIVOT+Math.cos(a)*(R0+l/2),.0008,a)}   /* 折り目 */
+ for(const [,,y,l] of SAN){const e=new THREE.Shape();e.moveTo(0,.006);e.quadraticCurveTo(.012,.0115,.024,.0075);e.lineTo(l-.022,.0055);e.quadraticCurveTo(l-.006,.0125,l,.001);e.quadraticCurveTo(l-.008,-.0105,l-.024,-.0062);e.lineTo(.022,-.0055);e.quadraticCurveTo(.006,-.0115,0,-.004);const m=put(new THREE.ShapeGeometry(e,6),new THREE.MeshBasicMaterial({color:0x1d1b20}),-l/2,PIVOT+y,.0016);marks.push(m)}
+ const g=GRIP.L,u=new THREE.Vector3(...g.u).normalize(),q=[.3992+g.at[0],.6166+g.at[1],.0254+g.at[2]];fan.userData.turn=a=>{const e=new THREE.Vector3(1,0,0).addScaledVector(u,-u.x).normalize(),n=e.clone().multiplyScalar(Math.cos(a)).addScaledVector(u.clone().cross(e),S(a));fan.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(u.clone().cross(n),u,n))};carry('handL',fan,q)}
 /* 封筒と便せん。封筒は、相手に見える面・便せん・本人側の面の順に重なり、ふたは本人側から上へ開く。便せんは上下と左右に折れる */
 const paper=(w,h,c)=>new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshToonMaterial({color:c,gradientMap:tones,side:THREE.DoubleSide}));
 const EW=.25,EH=.165,PW=.125,PH=.15,envl=new THREE.Group(),flap=new THREE.Group(),sheet=new THREE.Group(),halves=[],tops=[];
@@ -195,22 +206,17 @@ const girth=q=>{const y=(q.y-BY0)/(BY1-BY0)*BV-.5;if(y<-.5||y>BV-.5)return 0;con
 /* ゴーグルのベルトは頭の表面に沿わせる */
 {const q=[];for(let n=0;n<28;n++){const t=n/28*2*Math.PI,d=V(S(t),.36,Math.cos(t)).normalize();q.push(d.multiplyScalar(shell(d)-.004).add(HEAD).sub(V(0,1.07,0)).setY(.0))}
  const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(q,true),96,.026,8,true),toon(0x1c1a19));goggles.add(m)}
-/* ベレー帽。頭のてっぺんの少し前に、軽く傾けて、頭に沿わせてかぶせる。ふちは頭の丸みをならした輪、ふくらみは片側へ寄る */
-const beret=new THREE.Group();
-{const axis=V(.14,1,.2).normalize(),ex=V(1,0,0).addScaledVector(axis,-axis.x).normalize(),ez=ex.clone().cross(axis),N=56,M=22,pos=[],ix=[],rim=[],o=V(0,1.34,-.03),top=shell(axis)+.054;
- const at=a=>ex.clone().multiplyScalar(S(a)).addScaledVector(ez,Math.cos(a)),ring=a=>{const e=at(a),d=axis.clone().multiplyScalar(Math.cos(17*D)).addScaledVector(e,S(17*D)).normalize();return shell(d)*S(17*D)};
- let m0=0,mc=0,ms=0;for(let k=0;k<64;k++){const a=k/32*Math.PI,r=ring(a)/64;m0+=r;mc+=2*r*Math.cos(a);ms+=2*r*S(a)}   /* 頭の凹凸を拾わない、なめらかな輪 */
- for(let i=0;i<N;i++){const a=i/N*2*Math.PI,e=at(a),b=.5+.5*Math.cos(a-1.9),r=m0+mc*Math.cos(a)+ms*S(a)-.002,h=r/Math.tan(17*D)-.02;
-  const p=(x,y)=>e.clone().multiplyScalar(x).addScaledVector(axis,y).add(HEAD).sub(o);rim.push(p(r+.003,h+.004));
-  const q=new THREE.CatmullRomCurve3([p(r-.012,h-.004),p(r+.006,h+.004),p(r+.03+.022*b,h+.002-.022*b),p(r+.05+.028*b,h+.028-.03*b),p(r+.036+.022*b,h+.064-.028*b),p(r*.8,lerp(h+.08,top,.58)),p(r*.42,top-.007),p(0,top)]);
-  for(const c of q.getPoints(M))pos.push(...c.toArray())}
- for(let i=0;i<N;i++)for(let j=0;j<M;j++){const a=i*(M+1)+j,b=((i+1)%N)*(M+1)+j;ix.push(a,b,a+1,b,b+1,a+1)}
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(ix);g.computeVertexNormals();
- const n=g.attributes.normal;for(let i=0;i<N;i++)n.setXYZ(i*(M+1)+M,...axis.toArray());
- const felt=toon(0xc8690a),dark=toon(0x8f4706);felt.side=THREE.DoubleSide;
- const s=new THREE.Mesh(new THREE.CapsuleGeometry(.0125,.03,5,10),dark);s.position.copy(axis).multiplyScalar(top+.014).add(HEAD).sub(o);s.quaternion.setFromUnitVectors(V(0,1,0),axis.clone().add(V(.25,0,0)).normalize());
- beret.add(new THREE.Mesh(g,felt),new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rim,true),72,.0125,8,true),dark),s);
- carry('face',beret,o.toArray())}
+/* ねじり鉢巻。頭の丸みに沿う輪を二本よじり、額の横で結ぶ */
+const cap=new THREE.Group();
+{const axis=V(.1,1,-.16).normalize(),ex=V(1,0,0).addScaledVector(axis,-axis.x).normalize(),ez=ex.clone().cross(axis),o=V(0,1.3,-.03),A=42*D,N=160,TW=11;
+ const at=a=>ex.clone().multiplyScalar(S(a)).addScaledVector(ez,Math.cos(a)),dir=a=>axis.clone().multiplyScalar(Math.cos(A)).addScaledVector(at(a),S(A)).normalize();
+ const mid=a=>{let r=0;for(let k=-4;k<5;k++)r+=shell(dir(a+k*5*D))/9;return dir(a).multiplyScalar(r+.004)};   /* 頭の丸みをならして、ぴったり沿わせる */
+ for(const [f,c] of [[0,0xffffff],[Math.PI,0x3f63a8]]){const q=[];for(let i=0;i<N;i++){const a=i/N*2*Math.PI,d=dir(a),u=axis.clone().addScaledVector(d,-axis.dot(d)).normalize(),w=a*TW+f;q.push(mid(a).addScaledVector(u,.017*Math.cos(w)).addScaledVector(d,.012*S(w)).add(HEAD).sub(o))}
+  cap.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(q,true),260,.0185,8,true),toon(c)))}
+ const ka=-38*D,k=mid(ka).add(HEAD).sub(o),d=dir(ka),kn=new THREE.Mesh(new THREE.SphereGeometry(.036,14,10),toon(0xffffff));kn.scale.set(1,.92,.9);kn.position.copy(k).addScaledVector(d,.016);cap.add(kn);
+ const side=d.clone().cross(axis).normalize();for(const [x,z,t] of [[.9,.75,0],[-.5,1,1]]){const e=new THREE.Mesh(new THREE.LatheGeometry([[.008,0],[.02,.03],[.034,.075],[.036,.092],[.026,.1],[0,.098]].map(p=>new THREE.Vector2(...p)),14),toon(t?0x3f63a8:0xffffff)),v=axis.clone().multiplyScalar(z).addScaledVector(side,x).addScaledVector(d,.25).normalize();
+  e.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(v.clone().cross(d).normalize(),v,v.clone().cross(d).normalize().cross(v)));e.scale.z=.38;e.position.copy(kn.position).addScaledVector(v,.014);cap.add(e)}   /* 結び目から出た端 */
+ carry('face',cap,o.toArray())}
 /* 当たりを見る点: [骨か物, 位置, 太さ] */
 const arms=['L','R'].map(s=>{const k=s==='L'?1:-1,fa=bind('forearm'+s),ha=bind('hand'+s),at=(o,x,y,z,r)=>[o.b,V(k*x,y,z).applyMatrix4(o.m),r];
   return{side:k,up:bones['ua'+s].b,fa:bones['fa'+s],ha:bones['ha'+s],fingers:['f_index','f_middle','f_ring','f_pinky','thumb'].flatMap((n,m)=>[1,2,3].map(i=>{const b=model.getObjectByName(`${n}0${i}${s}`);return{b,i:i-1,n:m,rest:b.quaternion.clone(),up:inv.clone().multiply(b.parent.getWorldQuaternion(new THREE.Quaternion()))}})),palm:at(ha,.5,.612,.03),own:[at(fa,.31,.62,.02,.05),at(fa,.37,.62,.025,.045),at(ha,.43,.62,.03,.035),at(ha,.5,.622,.03,.035),at(ha,.57,.616,.035,.02)],
@@ -276,24 +282,25 @@ const STUDIO={wide:{c:V(.77,0,.64),v:V(-.64,0,.77)},slim:{c:V(-.82,0,.57),v:V(.5
 const put=(s,a)=>V(0,a[1],0).addScaledVector(s.c,a[0]).addScaledVector(s.v,a[2]), blend=l=>l[0][0].map((_,i)=>l.reduce((n,[a,w])=>n+a[i]*w,0));
 const body=()=>model.matrixWorld.clone().invert().multiply(outB);
 /* 筆先の場所 tip、筆の向き u、指の向き f から、筆を持つ右手を決める。体の曲げに付いていく */
-const HOLD={wide:{see:[[.467,.785,.338],[.947,.311,.077],[.797,.456,.396]],dip:[[.3,.475,.3],[.776,-.631,.021],[.741,-.261,.619]],draw:[[.5,.654,.281],[.998,-.022,.065],[-.066,.438,.897]],show:[[.416,.75,.214],[.921,.249,-.299],[.053,.589,.807]]},
-  slim:{see:[[.66,.514,.233],[.769,-.213,.602],[.805,.088,.587]],dip:[[.1,.455,.37],[-.502,-.637,.585],[.755,.326,.569]],draw:[[.564,.262,.174],[.492,-.828,.267],[.704,-.449,.55]],show:[[.713,.756,-.066],[.95,.306,-.057],[-.995,.016,.102]]}};
-function painter(t){const {wide,c,dip,draw,show,dab,swirl,line,lift}=easel(t),s=STUDIO[wide?'wide':'slim'],H=HOLD[wide?'wide':'slim'],l=i=>[[H.see[i],1-draw-show],[H.draw[i],draw],[H.show[i],show]];
+const HOLD={wide:{see:[[.474,.822,.284],[.932,.361,.042],[-.682,.075,.728]],dip:[[.3,.475,.3],[.803,-.1,-.587],[.88,-.037,.474]],draw:[[.482,.66,.302],[.997,.026,.07],[-.956,.115,.27]],show:[[.41,.792,.228],[.911,.299,-.285],[.67,.615,.416]]},
+  slim:{see:[[.749,.587,.097],[.981,-.082,.173],[.792,.48,.376]],dip:[[.21,.475,.37],[-.597,.005,.802],[.766,.179,.618]],draw:[[.602,.264,.207],[.629,-.664,.405],[.787,-.038,.616]],show:[[.627,.906,-.104],[.578,.572,-.582],[.691,.721,-.061]]}};
+function painter(t){const {wide,c,dip,draw,show,dab,line,lift}=easel(t),s=STUDIO[wide?'wide':'slim'],H=HOLD[wide?'wide':'slim'],l=i=>[[H.see[i],1-draw-show],[H.draw[i],draw],[H.show[i],show]];
   const a=blend(l(0)),q=body(),Qb=new THREE.Quaternion().setFromRotationMatrix(q);
   if(wide){a[0]+=draw*(.03*dab-.04*lift+.012*(1-line*line));a[1]+=draw*.05*line}else{a[0]+=draw*(.045*line+.02*dab);a[1]+=draw*(-.028*dab+.035*lift)}
-  const mixing=model.worldToLocal(board3.localToWorld(V(.13+.02*Math.cos(c*9)*swirl,-(wide?.013:.021)-.03*(1-step(.85,1,dip)),-.045+.02*S(c*9)*swirl))),tip=put(s,a).applyMatrix4(q).lerp(mixing,dip);   /* 絵の具を取る時は、筆先を板の上へ */
+  const [wx,wy,wz]=write(c),paperTip=model.worldToLocal(fan.localToWorld(V(wx,PIVOT+wy,.003+wz))),tip=put(s,a).applyMatrix4(q).lerp(paperTip,dip);   /* 書く時は、穂先を扇の上へ */
   const way=i=>put(s,blend([[blend(l(i)),1-dip],[H.dip[i],dip]])).applyQuaternion(Qb);
   return hold(-1,PEN,tip,PEN.tip,way(1),way(2))}
-/* パレットを支える左手。絵の具の面をこちらへ傾ける */
-const BOARD={wide:[[.228,.472,.11],[.037,-.843,.536],[.043,.662,.748],[-.394,-.671,.628],[.395,.426,.814]],slim:[[-.013,.438,.267],[.662,-.749,-.034],[.176,.744,.644],[.135,-.716,.685],[-.014,.938,-.346]]}, UNDER=[[[0,3,2],0,0],[[0,1,2],0,0],[[0,-2,2],0,0],[[0,-6,2],0,0],[-74,-4,26]];
-function board(t){const {wide,dip,show}=easel(t),s=STUDIO[wide?'wide':'slim'],[p,f,n,g,m]=BOARD[wide?'wide':'slim'],q=body(),a=put(s,p);   /* g と m: こちらへ見せる時の、指と面の向き */a.y+=.008*S(t*1.3)+.012*dip;
-  return{p:a.applyMatrix4(q),q:new THREE.Quaternion().setFromRotationMatrix(q).multiply(aim(1,put(s,blend([[f,1-show],[g,show]])),put(s,blend([[n,1-show],[m,show]])))),c:UNDER}}
+/* 扇を持つ左手。[握る所, 扇の上, 指の向き] を、ふだんと、こちらへ見せる時の二組。FANTURN は手の中での扇の向き */
+let TURN=null;
+const FAN={wide:[[.292,.387,.045],[.228,.945,.234],[.35,-.753,.557],[.242,.42,.159],[.193,.966,.169],[.412,-.73,.545]],slim:[[-.015,.429,.348],[.418,.863,.282],[.401,-.855,.329],[.003,.507,.376],[.088,.91,.404],[.417,-.854,.312]]};
+function fanner(t){const {wide,show,dip}=easel(t),s=STUDIO[wide?'wide':'slim'],F=FAN[wide?'wide':'slim'],q=body(),_=fan.userData.turn(TURN??FANTURN[wide?'wide':'slim']),Qb=new THREE.Quaternion().setFromRotationMatrix(q),v=i=>put(s,blend([[F[i],1-show],[F[i+3],show]])),a=v(0);a.y+=.006*S(t*1.3)*(1-dip);
+  return hold(1,GRIP.L,a.applyMatrix4(q),0,v(1).applyQuaternion(Qb),v(2).applyQuaternion(Qb))}
 /* 封筒と便せんを動かし、手をその端へ運ぶ */
 function grasp(wWait,wPray,wLook,wPaint,t,wSit){
   for(const a of arms){a.stretch=1;for(const f of a.fingers)f.b.quaternion.copy(f.rest)}
   if(wPray>.001)for(const a of arms)reach(a,PRAY(a.side),wPray);
   if(wLook>.001)for(const a of arms)reach(a,a.side<0?chin(-1):belly(1),wLook);
-  if(wPaint>.001)for(const a of arms)reach(a,a.side<0?painter(t):board(t),wPaint);
+  if(wPaint>.001)for(const a of arms)reach(a,a.side<0?painter(t):fanner(t),wPaint);
   if(wSit>.001){film(t);for(const a of arms)reach(a,cameraman(a.side,t),wSit)}
   envl.visible=sheet.visible=false;if(wWait<.001)return;
   const {T,joy,grab,pull,flap:open,slide,rTo,ahead,front,lTo,mid,spread,thumbs,shut,pray}=wait(clock),lean=14*D*pull,n=V(0,-S(lean),Math.cos(lean)),u=V(0,Math.cos(lean),S(lean));
@@ -370,9 +377,9 @@ function draw(ms){
   /* ゴーグルは、宙返りで顔が向こうを向いたら、頭の中からにゅっと出る。外す時も同じところで引っ込む。速く回る時は、正面を向く前に終わらせる */
   const worn=(w<(ahead?.3:.7)?pa:pb)==='vr',spin=(ahead?w-.3:.7-w)/.5;wear=wear===null||still?+worn:worn?Math.min(1,Math.max(spin-.2,wear+dt/.34)):Math.max(0,Math.min(1-spin,wear-dt/.34));
   goggles.visible=wear>0;goggles.scale.setScalar(lerp(.7,1,swell(step(0,1,wear))));peg.scale.setScalar(Math.max(.0001,step(.9,1,on('hang'))));   /* 紐から離れたら洗濯ばさみは外れる */
-  const kit=swell(step(.55,1,on('paint')));for(const g of [beret,brush,board3]){g.visible=kit>0;g.scale.setScalar(Math.max(.0001,kit))}if(innerWidth>700)beret.scale.x*=-1;   /* 帽子は、いつも見る人の側へ傾ける */
+  const kit=swell(step(.55,1,on('paint')));for(const g of [cap,brush,fan]){g.visible=kit>0;g.scale.setScalar(Math.max(.0001,kit))}if(innerWidth>700)cap.scale.x*=-1;   /* かぶり物は、いつも見る人の側へ傾ける */
   {const z=swell(step(.55,1,on('sit')));cine.visible=z>0;cine.scale.setScalar(Math.max(.0001,z))}
-  {const n=t/EASEL,i=Math.floor(n)%3;hair.color.set(PAINT[(i+2)%3]).lerp(new THREE.Color(PAINT[i]),step(3,4.2,t%EASEL))}   /* 取った色に染まる */
+  {const c=t%EASEL;hair.color.copy(DRY).lerp(WET,c<2.8?1:1-step(5.5,13,c)*(1-step(13.2,14.8,c)));marks.forEach((m,i)=>{const k=step(SAN[i][0],SAN[i][1],c);m.visible=k>0;m.scale.set(Math.max(.001,k),1.6,1);m.material.color.copy(WET).lerp(PAPER,step(14.1,14.9,c))})}   /* 穂先の墨は、描くうちにかすれる。「三」は、次の一回りの前に消える */
   lamp.userData.l.forEach(l=>l.scale.setScalar(on('live')));
   const f=face.morphTargetInfluences;f.fill(0);for(const [n,k] of [[pa,1-w],[pb,w]]){const [i,v]=MOUTH[n](t);f[i]+=v*k}
   f[shut]=still?0:blink(t);f[WINK]=on('sit')>.9?(1-reel(t).low)*(1-f[shut]):0;

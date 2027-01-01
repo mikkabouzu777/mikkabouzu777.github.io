@@ -144,15 +144,15 @@ img[src$="bfes2.jpg"]{object-position:50% 12%}
 #art{isolation:isolate;background:var(--sumi);color:#fff;padding-block:clamp(28px,4vw,64px) clamp(44px,5vw,84px)}
 #art>.t{padding-inline:var(--g)}
 .maki::before{content:"";position:absolute;z-index:-1;width:25vw;aspect-ratio:1;border-radius:50%;background:var(--shu);right:calc(100% + .4vw + min(24vw,58svh)*.4 - 12.5vw);bottom:calc(min(24vw,58svh)*.5 - 14px - 12.5vw)}   /* 坊主が黒に溶けないように敷く丸 */
-.maki{--h:clamp(200px,24vw,50svh);--r:clamp(44px,3.6vw,58px);position:relative;margin:clamp(34px,4vw,64px) var(--g) 0 21vw}
-.paper{margin-inline:4px;display:flex;gap:clamp(8px,1vw,16px);padding:clamp(14px,1.7vw,28px) calc(var(--r) + 12px);background:#fff;overflow-x:auto;scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
+.maki{--k:clamp(10px,1.05vw,16px);--kin:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' viewBox='0 0 16 8'%3E%3Cg fill='%23b9851f' stroke='%23ecc96d' stroke-width='1'%3E%3Cg transform='translate(0 0)'%3E%3Ccircle r='8'/%3E%3Ccircle r='5'/%3E%3Ccircle r='2'/%3E%3C/g%3E%3Cg transform='translate(16 0)'%3E%3Ccircle r='8'/%3E%3Ccircle r='5'/%3E%3Ccircle r='2'/%3E%3C/g%3E%3Cg transform='translate(8 4)'%3E%3Ccircle r='8'/%3E%3Ccircle r='5'/%3E%3Ccircle r='2'/%3E%3C/g%3E%3Cg transform='translate(0 8)'%3E%3Ccircle r='8'/%3E%3Ccircle r='5'/%3E%3Ccircle r='2'/%3E%3C/g%3E%3Cg transform='translate(16 8)'%3E%3Ccircle r='8'/%3E%3Ccircle r='5'/%3E%3Ccircle r='2'/%3E%3C/g%3E%3Cg transform='translate(8 12)'%3E%3Ccircle r='8'/%3E%3Ccircle r='5'/%3E%3Ccircle r='2'/%3E%3C/g%3E%3Cg transform='translate(-8 12)'%3E%3Ccircle r='8'/%3E%3Ccircle r='5'/%3E%3Ccircle r='2'/%3E%3C/g%3E%3Cg transform='translate(24 12)'%3E%3Ccircle r='8'/%3E%3Ccircle r='5'/%3E%3Ccircle r='2'/%3E%3C/g%3E%3Cg transform='translate(0 16)'%3E%3Ccircle r='8'/%3E%3Ccircle r='5'/%3E%3Ccircle r='2'/%3E%3C/g%3E%3Cg transform='translate(16 16)'%3E%3Ccircle r='8'/%3E%3Ccircle r='5'/%3E%3Ccircle r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");--h:clamp(200px,24vw,50svh);--r:clamp(44px,3.6vw,58px);position:relative;margin:clamp(34px,4vw,64px) var(--g) 0 21vw}
+.paper{margin-inline:4px;display:flex;gap:clamp(8px,1vw,16px);padding:calc(var(--k) + clamp(14px,1.5vw,24px)) calc(var(--r) + 12px);background:var(--kin) 0 0/auto 8px repeat-x local,#fffdf6;background:linear-gradient(#a8321b 0 0) 0 var(--k)/100% 2px no-repeat,linear-gradient(#a8321b 0 0) 0 calc(100% - var(--k))/100% 2px no-repeat,linear-gradient(#fffdf6 0 0) 0 50%/100% calc(100% - var(--k)*2) no-repeat local,var(--kin) 0 0 local;overflow-x:auto;scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
 .paper::-webkit-scrollbar{display:none}
 .paper.held{cursor:grabbing;user-select:none}
 .paper button{flex:none;cursor:inherit}
 .paper img{display:block;height:var(--h);width:auto;background:#222}
 .roll{--w:calc(22px + (var(--r) - 22px)*var(--p));position:absolute;z-index:1;top:-8px;bottom:-8px;left:0;width:var(--r)}
 .roll+.paper+.roll{--w:calc(22px + (var(--r) - 22px)*(1 - var(--p)));left:auto;right:0}
-.roll::before{content:"";position:absolute;inset:-14px auto;left:calc(var(--w)/2 - 6px);width:12px;border-radius:3px;background:#cfc8bb}
+.roll::before{content:"";position:absolute;inset:-14px auto;left:calc(var(--w)/2 - 6px);width:13px;border-radius:4px;background:linear-gradient(#b8301c 0 9px,#e2b64a 9px 13px,#cfc8bb 13px calc(100% - 13px),#e2b64a calc(100% - 13px) calc(100% - 9px),#b8301c calc(100% - 9px))}   /* 朱塗りの軸先 */
 .roll::after{content:"";position:absolute;inset:0 auto;left:0;width:var(--w);background:repeating-linear-gradient(90deg,#fff 0 9px,#cfc8bb 9px 11px);background-position-x:calc(var(--x)*-.35);border-inline:2px solid var(--sumi)}
 .roll+.paper+.roll::before{left:auto;right:calc(var(--w)/2 - 6px)}
 .roll+.paper+.roll::after{left:auto;right:0}
@@ -581,6 +581,6 @@ dlg.onclose=()=>$('.pic',dlg).replaceChildren();
 $('#close').onclick=()=>dlg.close();
 }
 </script>
-<script type="module" src="bouzu.js?v=1021292f"></script>
+<script type="module" src="bouzu.js?v=3336177b"></script>
 </body>
 </html>
