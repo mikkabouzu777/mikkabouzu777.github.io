@@ -261,6 +261,8 @@ function reach(a,{p,q,c,e:fore=0,l:slack=1},w){   /* fore: ひじを前へ出す
 const PRAY=k=>({e:1,p:V(k*.021,.5,.262),q:aim(k,V(0,.34,.94),V(-k,0,0)),c:FLAT5});
 /* 両手を上げる。ひじを曲げ、手のひらは正面 */
 const CHEER=k=>({l:1.25,p:V(k*.43,.78,.08),q:aim(k,V(k*.22,1,0),V(0,0,1)),c:same([-4,-4,-2],[6,0,0])});
+/* 肘掛けに置く手 */
+const ARMREST=k=>({p:V(k*.29,.43,.13),q:aim(k,V(k*.25,-.34,1),V(0,-1,-.3)),c:same([-8,-26,-22],[-8,-6,0])});
 /* おなかに手を添える。体の曲げに付いていく */
 function belly(k){const m=model.matrixWorld.clone().invert().multiply(outB),q=new THREE.Quaternion().setFromRotationMatrix(m);return{p:V(k*.17,.5,.235).applyMatrix4(m),q:q.multiply(aim(k,V(-k*.72,-.62,.12),V(0,.1,-1))),c:REST5}}
 /* 棒を持つ手。棒の上で、つまむ所から l だけ先の点を P に置き、棒を u、指を f の向きへ */
