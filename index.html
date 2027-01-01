@@ -19,10 +19,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 a{color:inherit}
 /* 下線は、g や p の足より下を切れずに通す */
 a,.prize span,dialog .x{text-underline-offset:.32em;text-decoration-skip-ink:none}
-/* 選んでいる場所の印は、キーボードで動かす時だけ出す */
+/* 選んでいる場所の印は、キーボードで動かす時だけ出す。スマホでは出さない */
 :focus-visible{outline:0}
-html:not(.yubi) :focus-visible{outline:3px solid currentColor;outline-offset:4px}
-html:not(.yubi) dialog .line :focus-visible{outline:0;text-decoration-thickness:4px}
+@media(hover:hover){
+  html:not(.yubi) :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+  html:not(.yubi) dialog .line :focus-visible{outline:0;text-decoration-thickness:4px}
+}
 h1,h2,p{margin:0;font-weight:inherit}
 .hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 video,.pic img,.pic canvas{display:block;width:100%;height:100%;object-fit:cover;background:#222}
@@ -214,7 +216,7 @@ img[src$="bfes2.jpg"]{object-position:50% 12%}
 #end b{font-weight:500;font-size:clamp(16px,1.35vw,20px);font-feature-settings:normal;font-kerning:none}
 #end a:hover b{text-decoration:underline;text-underline-offset:5px}
 
-dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#000;color:#fff}
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#000;color:#fff;-webkit-tap-highlight-color:transparent}
 dialog .col{height:100%;display:flex;flex-direction:column}
 dialog .pic{flex:1;min-height:0}
 dialog .pic>*{object-fit:contain;background:#000}
@@ -425,7 +427,7 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
   <a href="https://x.com/mikkabouzu777"><span>X</span><b>@mikkabouzu777</b></a>
   <a href="https://www.instagram.com/mikkabouzu777"><span>Instagram</span><b>@mikkabouzu777</b></a></div></section>
 
-<dialog id="dlg" aria-labelledby="dlg-name"><div class="col"><div class="pic"></div><div class="line"><h2 class="t" id="dlg-name"></h2><p></p><a hidden></a><button class="x" id="close">閉じる</button></div></div></dialog>
+<dialog id="dlg" aria-labelledby="dlg-name"><div class="col"><div class="pic"></div><div class="line"><h2 class="t" id="dlg-name" tabindex="-1" autofocus></h2><p></p><a hidden></a><button class="x" id="close">閉じる</button></div></div></dialog>
 
 <script>
 {
