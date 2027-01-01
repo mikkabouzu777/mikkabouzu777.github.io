@@ -50,7 +50,7 @@ h2 .by{display:block;margin-top:8px;font-weight:400}
 #top{--m:min(73svh,46vw);--s:calc(var(--m)*.487);height:calc(100svh - 44px);min-height:540px;overflow:clip}
 #top header{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:14px var(--g);font-weight:700}
 #top header a{display:inline-block;padding-block:10px;margin-left:22px}
-#top h1{position:absolute;z-index:1;right:calc(var(--g) - .04em);top:50%;translate:0 calc(-50% - .094em);display:grid;grid-template-columns:repeat(2,1fr);font-size:var(--s);line-height:.97}
+#top h1{position:absolute;z-index:1;right:calc(var(--g) - .04em + min(4vw,(100vw - var(--m)*2)*.3));top:50%;translate:0 calc(-50% - .094em);display:grid;grid-template-columns:repeat(2,1fr);font-size:var(--s);line-height:.97}
 #top [data-pose]{height:var(--m);left:calc((100vw - var(--s)*2)*.5);top:51%;translate:-50% -50%}
 /* 落ちていく風。坊主のまわりを下から上へ流れる */
 #top i{position:absolute;top:0;left:var(--x);width:2px;height:var(--h);border-radius:1px;background:#fff;opacity:0;animation:wind var(--t) linear var(--d) infinite}
