@@ -116,7 +116,7 @@ img[src$="bfes2.jpg"]{object-position:50% 12%}
 
 /* 映像 */
 #film{background:var(--hada);padding:15vw 0 7vw;overflow:clip}
-#film>.t{position:absolute;inset-inline:var(--g) 24vw;top:clamp(24px,3.4vw,54px)}
+#film>.t{position:absolute;inset-inline:var(--g) 27vw;top:clamp(24px,3.4vw,54px)}
 #film .sit{position:relative;margin-inline:-4vw;rotate:3.2deg}
 .strip{display:flex;gap:14px;padding:40px calc(4vw + var(--g)) 36px;background:var(--sumi);color:#fff;position:relative}
 .strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:18px;background:repeating-linear-gradient(90deg,var(--hada) 0 24px,transparent 24px 48px)}
@@ -274,8 +274,8 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
   .maki{--h:46vw;margin:0 0 0}
   #art>.t{padding-right:44vw;height:50vw;white-space:nowrap}
   #art>.t::after{display:none}
-  #art [data-pose]{height:50vw;right:3vw;bottom:calc(100% + 4px)}
-  .maki::before{width:34vw;right:6vw;bottom:calc(100% + 4px + 2vw)}
+  #art [data-pose]{height:50vw;right:0;bottom:calc(100% + 4px)}
+  .maki::before{width:34vw;right:3vw;bottom:calc(100% + 4px + 2vw)}
   #art .more{margin-left:16px}
   .ropes{grid-template-columns:1fr;row-gap:44px}
   .rope svg,.rope+.rope svg{left:calc(var(--g)*-1);width:calc(100% + var(--g)*2)}
@@ -387,7 +387,7 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
     <button data-post="CHl5Y_RHoeo" data-year="2020"><img src="m/art-CHl5Y_RHoeo.jpg" width="1024" height="1024" alt="崩れた塔が並ぶ白黒の景色" loading="lazy" decoding="async" draggable="false"></button>
     <button data-post="CCPY2ykni2X" data-year="2020"><img src="m/art-CCPY2ykni2X.jpg" width="1024" height="1024" alt="逆さの街に浮かぶ立方体" loading="lazy" decoding="async" draggable="false"></button>
     <button data-post="CByOeU0Hk9g" data-year="2020"><img src="m/art-CByOeU0Hk9g.jpg" width="1024" height="1024" alt="坊主の頭と、根のような体" loading="lazy" decoding="async" draggable="false"></button>
-  </div><button class="roll" aria-label="次の絵へ"><svg viewBox="0 0 12 20"><path d="M2 1l8 9-8 9"/></svg></button><div data-pose="look"></div></div>
+  </div><button class="roll" aria-label="次の絵へ"><svg viewBox="0 0 12 20"><path d="M2 1l8 9-8 9"/></svg></button><div data-pose="paint"></div></div>
   <a class="n more" href="https://www.instagram.com/mikkabouzu777">Instagram でもっと見る</a>
 </section>
 
@@ -563,6 +563,6 @@ dlg.onclose=()=>$('.pic',dlg).replaceChildren();
 $('#close').onclick=()=>dlg.close();
 }
 </script>
-<script type="module" src="bouzu.js?v=1ccf34fb"></script>
+<script type="module" src="bouzu.js?v=1021292f"></script>
 </body>
 </html>
