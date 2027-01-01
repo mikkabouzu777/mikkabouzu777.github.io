@@ -19,7 +19,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 a{color:inherit}
 /* 下線は、g や p の足より下を切れずに通す */
 a,.prize span,dialog .x{text-underline-offset:.32em;text-decoration-skip-ink:none}
-:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+/* 選んでいる場所の印は、キーボードで動かす時だけ出す */
+:focus-visible{outline:0}
+html:not(.yubi) :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+html:not(.yubi) dialog .line :focus-visible{outline:0;text-decoration-thickness:4px}
 h1,h2,p{margin:0;font-weight:inherit}
 .hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 video,.pic img,.pic canvas{display:block;width:100%;height:100%;object-fit:cover;background:#222}
@@ -536,6 +539,7 @@ for(const [n,y,k,o] of [[17,62,.86,46],[13,100,1.12,0]])for(let i=0;i<=n;i++){
 $('#crowd').innerHTML=s;
 
 
+addEventListener('pointerdown',()=>document.documentElement.classList.add('yubi'),true);addEventListener('keydown',()=>document.documentElement.classList.remove('yubi'),true);
 const dlg=$('#dlg');
 function show(m,name,note,link){
   $('.pic',dlg).replaceChildren(m);$('h2',dlg).textContent=name;$('p',dlg).textContent=note;
