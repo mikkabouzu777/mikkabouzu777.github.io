@@ -114,10 +114,9 @@ img[src$="bfes2.jpg"]{object-position:50% 12%}
 #tickets .t{position:absolute;right:clamp(12px,1.3vw,18px);bottom:clamp(12px,1.2vw,16px);font-size:clamp(20px,2.2vw,36px);line-height:1}
 #tickets .by{display:block;margin-top:clamp(8px,1vw,14px)}
 
-/* ドームは、半円の中に映す。星の出た夜の、地面の帯の上に三つ建つ */
-#dome{--shell:#3a4274;--b:clamp(120px,16vw,300px);--d:clamp(20px,2.6vw,48px);isolation:isolate;background:#0e1128;color:#fff;padding:clamp(28px,4vw,64px) var(--g) clamp(56px,6.5vw,110px)}
-.domes{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--d);margin-top:clamp(24px,3.2vw,60px);padding-right:var(--b)}
-#dome>.t{margin-right:var(--b)}
+/* ドームは、半円の中に映す。下はプラネタリウムの客席で、坊主はその一席から見上げる */
+#dome{--shell:#3a4274;--h:clamp(96px,10.4vw,230px);isolation:isolate;background:#0e1128;color:#fff;padding:clamp(28px,4vw,64px) var(--g) 0}
+.domes{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,4.4vw,92px);margin-top:clamp(24px,3.2vw,60px)}
 .domes a{text-decoration:none}
 .domes a:hover .n{text-decoration:underline;text-decoration-thickness:1px}
 .arch{--r:50% 50% 0 0/100% 100% 0 0;display:block;position:relative;aspect-ratio:2;border-radius:var(--r);background:var(--shell);padding:1.6% 1.6% 0}
@@ -129,7 +128,10 @@ img[src$="bfes2.jpg"]{object-position:50% 12%}
 .sky i{position:absolute;width:var(--d);aspect-ratio:1;margin:calc(var(--d)/-2);border-radius:50%;background:var(--c,#fff);animation:twinkle var(--t) ease-in-out var(--o) infinite alternate}
 .sky .k{border-radius:0;clip-path:polygon(50% 0,57% 43%,100% 50%,57% 57%,50% 100%,43% 57%,0 50%,43% 43%)}   /* 大きい星は、四方に光がのびる */
 @keyframes twinkle{0%,20%{opacity:1;transform:none}100%{opacity:.15;transform:scale(.5)}}
-#dome [data-pose]{--h:calc(var(--b)*1.1);height:var(--h);right:calc(var(--b)*.02);top:calc((100vw - var(--g)*2 - var(--b) - 2*var(--d))/6 - var(--h))}
+/* 客席。影絵の席は坊主の席と同じ形で、ちょうど重なる。--q は右端から坊主まで */
+.hall{--q:5vw;--f:clamp(6px,.7vw,11px);position:relative;margin:0 calc(var(--g)*-1);height:calc(var(--h)*1.34 + var(--f));background:linear-gradient(#2a3268 0 0) 0 100%/100% var(--f) no-repeat}
+.hall::before{content:"";position:absolute;inset:auto 0 calc(var(--f)*.5);height:calc(var(--h)*.805);background:url(m/seki.png) right calc(var(--q) - var(--h)*.1) bottom 0/var(--h) calc(var(--h)*.805) repeat-x;will-change:transform}
+#dome [data-pose]{height:var(--h);right:var(--q);bottom:calc(var(--h)*.045 + var(--f)*.5)}
 
 /* 映像 */
 #film{background:var(--hada);padding:15vw 0 7vw;overflow:clip}
@@ -292,10 +294,10 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
   #live{padding-bottom:56vw}
   #live svg{width:220%;left:-60%}
   #live [data-pose]{height:54vw;right:2vw;bottom:-2vw}
-  .domes{grid-template-columns:1fr;gap:40px;margin-top:26px;padding-right:0}
-  #dome>.t{margin-right:0}
+  .domes{grid-template-columns:1fr;gap:40px;margin-top:26px}
   .domes .n{font-size:17px}
-  #dome [data-pose]{--h:28vw;right:4.5vw;top:calc((100vw - var(--g)*2)*.5 - 28vw)}
+  #dome{--h:30vw}
+  .hall{--q:16vw}
   #film{padding:38vw 0 56px}
   #film>.t{right:46vw}
   #film .sit{width:86vw;margin:0 auto;rotate:2deg}
@@ -406,8 +408,8 @@ dialog .x{margin-inline-start:auto;min-height:44px;padding-inline:8px;text-decor
     <a href="https://pjcircles.com/planetaria-yokohama.html"><span class="arch"><img src="m/tanjou-hiki.jpg" alt="" loading="lazy"></span><span class="n">きくおミクの誕生とよるとうげ</span><span class="by">2026　監督</span><span class="by">Project Circles -ミクたちとの共振-</span><span class="by">コニカミノルタプラネタリアYOKOHAMA</span></a>
     <a href="https://stagecrowd.live/pulsedome/"><span class="arch"><img src="m/fracture.jpg" alt="" loading="lazy"></span><span class="n">TORIENA「FRACTURE: REBORN」</span><span class="by">2026　ディレクション、エンジニアリング</span><span class="by">PULSE DOME　新宿</span></a>
     <a href="https://stagecrowd.live/pulsedome/"><span class="arch"><img src="m/hoshikun.jpg" alt="" loading="lazy"></span><span class="n">よるとうげ</span><span class="by">2026　監督、ワールドモデリング</span><span class="by">PULSE DOME　新宿</span></a>
-    <div data-pose="dome"></div>
   </div>
+  <div class="hall"><div data-pose="dome"></div></div>
 </section>
 
 <section id="film"><div class="light" aria-hidden="true"><i></i><i></i><svg viewBox="0 0 100 60"><circle cx="46" cy="33" r="0.6"/><circle cx="58" cy="13" r="0.5"/><circle cx="62" cy="46" r="0.4"/><circle cx="32" cy="8" r="0.6"/><circle cx="68" cy="5" r="0.6"/><circle cx="94" cy="38" r="0.5"/><circle cx="18" cy="4" r="0.5"/><circle cx="9" cy="13" r="0.4"/><circle cx="6" cy="28" r="0.5"/></svg><svg viewBox="0 0 100 60"><circle cx="82" cy="31" r="1.0"/><circle cx="50" cy="39" r="0.9"/><circle cx="29" cy="57" r="1.1"/><circle cx="33" cy="15" r="0.8"/><circle cx="10" cy="44" r="0.9"/><circle cx="93" cy="49" r="0.7"/></svg></div><h2 class="t bar"><span>映像</span></h2>
@@ -592,9 +594,10 @@ $('#crowd').innerHTML=s;
 const sky=$('.sky');
 function stars(){
   const q=sky.getBoundingClientRect(),off=all('#dome .t,#dome .n,#dome .by,#dome .arch').map(e=>{const r=e.getBoundingClientRect(),a=e.matches('.arch'),o=document.createRange();o.selectNodeContents(e);const b=a?r:e.matches('.bar')?r:o.getBoundingClientRect();return{a,x:b.left-q.left,y:b.top-q.top,w:b.width,h:b.height}});
+  const hall=$('.hall').getBoundingClientRect(),floor=hall.top-q.top+hall.height*.32;   /* 客席の段には、星を置かない */
   const n=Math.round(Math.min(240,Math.max(90,q.width*q.height/7000)));let h='';
   for(let i=1;i<=n;i++){const x=(i*.7548776662)%1*q.width,y=(i*.5698402910)%1*q.height,r=(i*.6180339887)%1,k=i%8===0,d=k?(q.width>700?20:16)+r*16:2+r*r*4,m=d/2+11;
-    if(off.some(o=>{if(!o.a)return x>o.x-m-50&&x<o.x+o.w+m+50&&y>o.y-m&&y<o.y+o.h+m;if(y>o.y+o.h-m&&y<o.y+o.h+m+14)return true;const u=(x-o.x-o.w/2)/(o.w/2+m),v=(y-o.y-o.h)/(o.h+m);return v<=0&&u*u+v*v<1}))continue;
+    if(y>floor||off.some(o=>{if(!o.a)return x>o.x-m-50&&x<o.x+o.w+m+50&&y>o.y-m&&y<o.y+o.h+m;if(y>o.y+o.h-m&&y<o.y+o.h+m+14)return true;const u=(x-o.x-o.w/2)/(o.w/2+m),v=(y-o.y-o.h)/(o.h+m);return v<=0&&u*u+v*v<1}))continue;
     h+=`<i${k?' class="k"':''} style="left:${(x/q.width*100).toFixed(2)}%;top:${y.toFixed(0)}px;--d:${d.toFixed(1)}px;--t:${(1.1+((i*.381966)%1)*2.3).toFixed(2)}s;--o:-${((i*.2764)%1*5).toFixed(2)}s${i%5===0?';--c:#ffd98a':i%7===0?';--c:#a9c4ff':''}"></i>`}
   sky.innerHTML=h;
 }
@@ -622,6 +625,6 @@ dlg.onclose=()=>$('.pic',dlg).replaceChildren();
 $('#close').onclick=()=>dlg.close();
 }
 </script>
-<script type="module" src="bouzu.js?v=f77b8170"></script>
+<script type="module" src="bouzu.js?v=3669dbd5"></script>
 </body>
 </html>

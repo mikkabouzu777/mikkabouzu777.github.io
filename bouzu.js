@@ -60,7 +60,7 @@ const POSE={
   dome:t=>{const {c,wow,you}=sky(t),nod=step(9.6,9.8,c)*(1-step(10.8,11,c)),kick=14*S(t*2.1)*(1-wow)+20*S(c*13)*wow;return{root:[...LIE,70,0],waist:[-3+1.5*S(t*1.2)+15*wow,0,2*S(c*6.5)*wow],
     uaL:[0,-60,-40],uaR:[0,60,40],faL:[0,-50,0],faR:[0,50,0],
     thL:[-80-.15*kick,0,7],thR:[-80+.15*kick,0,-7],shL:[22+kick,0,0],shR:[22-kick,0,0],
-    face:[(2+5*S(t*.5))*(1-you)-6*wow+5*you+nod*6*S((c-9.6)*13),(4+10*S(t*.62)*(1-wow))*(1-you)+30*you,3*S(t*.4)*(1-you)-8*you]}},
+    face:[(4+5*S(t*.5))*(1-you)-6*wow+5*you+nod*6*S((c-9.6)*13),(4+10*S(t*.62)*(1-wow))*(1-you)+30*you,3*S(t*.4)*(1-you)-8*you]}},
   /* 絵の横で筆をふるう。手は painter() と board() が決める */
   paint:t=>{const {c,wide,draw,back,show,dab,line}=easel(t),k=wide?1:-1,hop=x=>leap(x/.8)*.55,near=step(2.6,2.95,c)*(1-step(8.1,8.45,c)),sway=S(t*1.3),nod=step(8.6,8.9,c)*(1-step(9.5,9.8,c)),y=(wide?hop(c-2.4)+hop(c-7.9):0)-.010*dab*draw;
     return{root:[0,k*(wide?40-26*show:36-24*show),0,420*y,wide?56*near:0],...legs(y),waist:[1.5*S(t*1.1)+(wide?11:14)*draw+2.5*dab-7*back-3*show,k*(3*sway*(1-draw)+(6+3*line)*draw),k*(-2*sway-3*back)],
@@ -91,6 +91,7 @@ const letter=document.querySelector('.mail'),bird=document.querySelector('.bird'
 let spot=[];
 function survey(){
   spot=seats.map(s=>{const r=s.getBoundingClientRect();return{x:r.left+scrollX+r.width/2,y:r.top+scrollY+r.height/2,h:r.height,p:innerWidth<=700&&s.dataset.narrow||s.dataset.pose}});
+  for(const s of spot)s.t=s.y-(s.p==='dome'?innerHeight*.28:0);   /* t: 画面の真ん中がここへ来たら、その居場所にいる。客席は区画の下にあるので、早めに座る */
   const px=Math.round(Math.min(1200,BOX*Math.max(...spot.map(s=>s.h))/UNIT*Math.min(devicePixelRatio,2)));
   if(cv.width!==px)gl.setSize(px,px,false);
   const e=post.parentElement.getBoundingClientRect(),q=post.parentElement.querySelector('[data-pose]').getBoundingClientRect();
@@ -359,9 +360,9 @@ let wear=null,ahead=true;                            /* wear: ゴーグルの出
 let way=null,last=0;                                 /* way: 何番目の居場所にいるか（1.5 なら 1 と 2 のあいだ） */
 function draw(ms){
   const t=still?0:ms/1000,mid=scrollY+innerHeight/2,n=spot.length;
-  let i=0;while(i<n-2&&spot[i+1].y<=mid)i++;
+  let i=0;while(i<n-2&&spot[i+1].t<=mid)i++;
   const end=scrollY+innerHeight>=document.documentElement.scrollHeight-4;
-  const to=end?n-1:i+step(.3,.74,1-(spot[i+1].y-mid)/Math.min(spot[i+1].y-spot[i].y,innerHeight*(spot[i].p==='dome'&&innerWidth<=700?.7:1.35)));   /* 次の居場所の手前でだけ飛ぶ */
+  const to=end?n-1:i+step(.3,.74,1-(spot[i+1].t-mid)/Math.min(spot[i+1].t-spot[i].t,innerHeight*(innerWidth<=700&&(spot[i].p==='dome'||spot[i+1].p==='dome')?.7:1.35)));   /* 次の居場所の手前でだけ飛ぶ */
   const dt=Math.min(.1,(ms-last)/1000);if(way!==null&&to!==way)ahead=to>way;
   way=way===null||still?to:to+(way-to)*Math.exp(-dt*13);last=ms;
   if(Math.abs(way-to)<.0005)way=to;
